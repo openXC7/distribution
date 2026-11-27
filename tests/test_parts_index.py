@@ -113,9 +113,6 @@ class PartsIndexTests(unittest.TestCase):
 
     def test_write_env_puts_the_document_in_the_chipdb_directory(self):
         index_path, _, _ = self.make_index()
-        (self.root / "config").mkdir()
-        (self.root / "config" / "environment").write_text(
-            "OPENXC7=1\n", encoding="utf-8")
         (self.root / "dist").mkdir()
 
         old_cwd = Path.cwd()
@@ -134,6 +131,7 @@ class PartsIndexTests(unittest.TestCase):
         # next to the chipdb files, and not at the root any more
         self.assertEqual(PACKAGE_PATH, f"{CHIPDB_SUBDIR}/{PACKAGE_FILE}")
         self.assertFalse((self.root / "dist" / PACKAGE_FILE).exists())
+        self.assertFalse((self.root / "dist" / "environment").exists())
 
     def test_accepts_the_chipdb_files_it_describes(self):
         index_path, chipdb, _ = self.make_index()

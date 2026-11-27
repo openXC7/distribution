@@ -274,6 +274,13 @@ in pkgs.runCommand "openxc7-toolchain-windows-amd64-tools" {
   chmod -R u+w $out/lib/python3.12/site-packages
   find $out/lib/python3.12/site-packages \
        \( -name '*.so' -o -name '*.dylib' -o -name '*.pyd' -o -name 'libparse_fasm*' \) -delete
+  # -- Strip Nix's Linux-host Python artifacts from site-packages: neither
+  # -- sitecustomize.py (NIX_PYTHONPATH hook) nor the build host's Linux
+  # -- _sysconfigdata belongs in a Windows package.
+  rm -f $out/lib/python3.12/site-packages/sitecustomize.py \
+        $out/lib/python3.12/site-packages/_sysconfigdata__*.py \
+        $out/lib/python3.12/site-packages/__pycache__/sitecustomize.cpython-*.pyc \
+        $out/lib/python3.12/site-packages/__pycache__/_sysconfigdata__*.pyc
   leftover=$(find $out/lib/python3.12/site-packages \( -name '*.so' -o -name '*.pyd' \) -print -quit)
   [ -z "$leftover" ] || { echo "native extension survived the strip: $leftover"; exit 1; }
   # -- With the antlr natives gone, fasm's parser __init__ would emit a
@@ -302,6 +309,17 @@ PYEOF
   chmod -R u+w $out/lib/python3.12/site-packages/prjxray
   cp ${prjxray}/bin/fasm2frames ${prjxray}/bin/bit2fasm $out/libexec/
   chmod u+w $out/libexec/fasm2frames $out/libexec/bit2fasm
+  # -- Nix's patchShebangs rewrote these scripts' #! line to /nix/store/...
+  # -- during the Linux prjxray build. Replace with a portable shebang so no
+  # -- build-host store path ships in the Windows package.
+  for pyscript in \
+      $out/libexec/fasm2frames \
+      $out/libexec/bit2fasm \
+      $out/lib/python3.12/site-packages/prjxray/lms_solver.py; do
+    if [ -f "$pyscript" ]; then
+      sed -i '1s|^#!/nix/store/.*|#!/usr/bin/env python3|' "$pyscript"
+    fi
+  done
   # The Windows fixes to the python tools (fasm2frames defaulting to
   # sys.stdout instead of /dev/stdout, bit2fasm closing its temporary file
   # before bitread writes it, and OpenSafeFile working without fcntl) are

@@ -150,9 +150,10 @@ def run_phase1(name: str):
     # -- Get its directory
     executable_path_dir = executable_path.parent
 
-    # -- Read all the files in that directory
+    # -- Read all non-hidden files in that directory (Nix buildPythonPackage
+    # -- places hidden .<name>-wrapped scripts next to makeWrapper shims).
     list_exec = [entry for entry in executable_path_dir.iterdir()
-                 if entry.is_file()]
+                 if entry.is_file() and not entry.name.startswith(".")]
 
     # -- Walk all the files
     for entry in list_exec:
@@ -232,9 +233,10 @@ def run_phase2(name: str):
     # -- Get its directory
     executable_path_dir = executable_path.parent
 
-    # -- Read all the files in that directory
+    # -- Read all non-hidden files in that directory (Nix buildPythonPackage
+    # -- places hidden .<name>-wrapped scripts next to makeWrapper shims).
     list_exec = [entry for entry in executable_path_dir.iterdir()
-                 if entry.is_file()]
+                 if entry.is_file() and not entry.name.startswith(".")]
 
     mark = ""
     info = ""
@@ -621,8 +623,10 @@ def install_components():
     process_binaries("nextpnr-xilinx")
     run_phase3_nextpnr_xilinx()
 
-    # --- fasm
-    process_binaries("fasm")
+    # --- fasm (Python library used by fasm2frames/bit2fasm, not a shipped CLI;
+    # --- Windows ships no fasm CLI either. Calling process_binaries("fasm")
+    # --- copied Nix's makeWrapper bin/fasm and hidden .fasm-wrapped, both
+    # --- hardcoding /nix/store paths.)
     run_phase3_fasm()
 
     # -------- prjxray tool

@@ -9,7 +9,6 @@ from pathlib import Path
 import ansi
 
 from . import PRIVATE_LIB
-from .components import copy_file
 from .parts_index import CHIPDB_SUBDIR, PACKAGE_PATH
 from .platform import plat_token
 
@@ -72,8 +71,7 @@ def distribution_init():
 
 # ------------------------------------------------------
 # -- Final configuration
-# -- * Copy the environment file into the root of the
-# -- distribution
+# -- * Embed BUILD-INFO.json and XILINX-PARTS-INVENTORY.json
 # ------------------------------------------------------
 def write_env():
     # -- Final configuration
@@ -84,13 +82,7 @@ def write_env():
     print(ansi.DEFAULT, end='', flush=True)
     print()
 
-    # -- Include the environment file
-    # -- config/environment --> dist
-    src = Path.cwd() / "config/environment"
     dst = Path.cwd() / "dist"
-    msg = copy_file(src, dst)
-    print(msg)
-    print()
 
     # -- Ecosystem convention: every apio package carries a BUILD-INFO.json
     # -- at its root. CI composes it (scripts/build-info.sh) and points

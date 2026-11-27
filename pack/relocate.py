@@ -9,10 +9,12 @@ signing must come after relocation.
 """
 
 import importlib.util
+import py_compile
 import re
 import shutil
 import stat
 import subprocess
+import sys
 from pathlib import Path
 
 import ansi
@@ -280,6 +282,7 @@ def copy_python():
         shutil.copytree(src, dst, dirs_exist_ok=True)
         mark = "✅"
     write_access(dst)
+    sanitize_python_tree(dst)
     print(f"➡️  Dep: {mark}lib/{src.name}/")
 
     # The interpreter's own shared libraries. tabbypy3 runs it through
@@ -458,6 +461,7 @@ def copy_python_dep(modname: str):
         else:
             dst_site_pack.mkdir(parents=True, exist_ok=True)
             shutil.copy2(src, dst)
+        sanitize_site_packages_shebangs(dst)
         mark = "✅"
 
     print(f"➡️  Dep: {mark}{modname} <- {src}")
@@ -533,54 +537,100 @@ def is_shell_script(path: Path) -> bool:
     return ("bash script" in output) or ("bash -e script" in output)
 
 
+_NIX_SH_RE = re.compile(r"(['\"])/nix/store/[^'\"]+/bin/sh\1")
+
+
+def sanitize_python_tree(python_dir: Path):
+    """Remove build-host Nix traces from the bundled CPython stdlib tree.
+
+    1. nixpkgs patches CPython's subprocess.py to use /nix/store/.../bin/sh
+       for shell=True; restore standard /bin/sh and refresh its bytecode.
+    2. nixpkgs installs site-packages/sitecustomize.py (reads NIX_PYTHONPATH
+       and NIX_PYTHONEXECUTABLE from a Nix host) and a duplicate
+       site-packages/_sysconfigdata__*.py; remove both and their .pyc files.
+    """
+    sub = python_dir / "subprocess.py"
+    if sub.is_file():
+        text = sub.read_text(encoding="utf-8")
+        new_text = _NIX_SH_RE.sub(r"\1/bin/sh\1", text)
+        if new_text != text:
+            write_access(python_dir)
+            write_access(sub)
+            sub.write_text(new_text, encoding="utf-8")
+            pycache = python_dir / "__pycache__"
+            if pycache.is_dir():
+                write_access(pycache)
+                for pyc in pycache.glob("subprocess.cpython-*.pyc"):
+                    write_access(pyc)
+                    pyc.unlink()
+                if sys.version_info[:2] == (3, 12):
+                    for opt in (0, 1, 2):
+                        py_compile.compile(
+                            str(sub), dfile="subprocess.py", optimize=opt
+                        )
+
+    site_packages = python_dir / "site-packages"
+    if site_packages.is_dir():
+        write_access(site_packages)
+        pycache = site_packages / "__pycache__"
+        if pycache.is_dir():
+            write_access(pycache)
+        for pattern in ("sitecustomize.py", "_sysconfigdata__*.py"):
+            for path in site_packages.glob(pattern):
+                write_access(path)
+                path.unlink()
+        if pycache.is_dir():
+            for pattern in ("sitecustomize.cpython-*.pyc",
+                            "_sysconfigdata__*.pyc"):
+                for pyc in pycache.glob(pattern):
+                    write_access(pyc)
+                    pyc.unlink()
+
+
+def sanitize_site_packages_shebangs(target: Path):
+    """Replace any #!/nix/store/... shebang in copied site-packages .py files."""
+    files = [target] if target.is_file() else sorted(target.rglob("*.py"))
+    for py_file in files:
+        if not py_file.is_file() or py_file.is_symlink():
+            continue
+        try:
+            raw = py_file.read_bytes()
+        except OSError:
+            continue
+        if not raw.startswith(b"#!") or b"/nix/store/" not in raw.splitlines()[0]:
+            continue
+        write_access(py_file)
+        python_shebang_add(py_file)
+
+
+def _set_shebang(file_path: Path, shebang: str):
+    """Replace any leading #! line(s) in *file_path* with *shebang*."""
+    try:
+        contents = file_path.read_text(encoding="utf-8")
+        lines = contents.splitlines(keepends=True)
+        idx = 0
+        while idx < len(lines) and lines[idx].startswith("#!"):
+            idx += 1
+        new_contents = shebang + "".join(lines[idx:])
+        file_path.write_text(new_contents, encoding="utf-8")
+    except PermissionError:
+        print(f"❌ Error: Sin permisos '{file_path}'.")
+    except Exception as e:
+        print(f"❌ Ocurrió un error inesperado: {e}")
+
+
 # -----------------------------------------
-# --  Add a shebang to a python file
+# --  Set a portable python shebang
 # -----------------------------------------
 def python_shebang_add(file_path: Path):
-
-    try:
-        # -- Read python file
-        contents = file_path.read_text(encoding="utf-8")
-
-        # -- Shebang to add
-        shebang = "#!/usr/bin/env python3\n"
-
-        # -- Add shebang!
-        contents = shebang + contents
-
-        # -- Write new contents
-        file_path.write_text(contents, encoding="utf-8")
-        # print(f"✔️ Shebang añadido con éxito a: {file_path}")
-
-    except PermissionError:
-        print(f"❌ Error: Sin permisos '{file_path}'.")
-    except Exception as e:
-        print(f"❌ Ocurrió un error inesperado: {e}")
+    _set_shebang(file_path, "#!/usr/bin/env python3\n")
 
 
 # -----------------------------------------
-# -- Add a shebang to a bash file
+# -- Set a portable bash shebang
 # -----------------------------------------
 def bash_shebang_add(file_path: Path):
-
-    try:
-        # -- Read bash file
-        contents = file_path.read_text(encoding="utf-8")
-
-        # -- Shebang to add
-        shebang = "#!/usr/bin/env bash\n"
-
-        # -- Add shebang!
-        contents = shebang + contents
-
-        # -- Write new contents
-        file_path.write_text(contents, encoding="utf-8")
-        # print(f"✔️ Shebang añadido con éxito a: {file_path}")
-
-    except PermissionError:
-        print(f"❌ Error: Sin permisos '{file_path}'.")
-    except Exception as e:
-        print(f"❌ Ocurrió un error inesperado: {e}")
+    _set_shebang(file_path, "#!/usr/bin/env bash\n")
 
 
 # -----------------------------------------
