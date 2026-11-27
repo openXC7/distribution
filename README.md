@@ -1,77 +1,79 @@
 # openXC7 toolchain distribution
 
-Binary releases of the [openXC7](https://github.com/openXC7) toolchain for
-**Xilinx 7-series FPGAs** (Artix-7, Spartan-7, Zynq-7000 PL): place and
-route, bitstream generation and the device databases, as one package per
-platform (Linux x86-64, macOS on Apple Silicon, Windows x64), built
-reproducibly with [Nix](https://nixos.org) and validated end to end on
-every platform before they are published.
+Ready-to-use packages of the [openXC7](https://github.com/openXC7)
+toolchain for **Xilinx 7-series FPGAs**: Artix-7, Kintex-7, Spartan-7 and
+the programmable logic of Zynq-7000.
 
-Two release lines come out of here:
+A package takes a synthesised design to a bitstream. It holds place and
+route, bitstream generation and the device databases those tools need.
 
-- **Dated releases** (`2026-09-30`): built every night from the revisions
-  this repository records, and promoted by hand to **stable** once they
-  are validated. The repository's `latest` release is always the newest
-  stable one: the one to install, by hand or through any system that
-  distributes toolchains. [apio](https://github.com/FPGAwars/apio) is one
-  such consumer (see [Consumers](#consumers)); nothing here is specific to
-  it.
-- **Upstream rolling releases** (`upstream-2026-10-01`): built every night
-  from the HEAD of every openXC7 repository, with the regression suite in
-  report mode, so that a change upstream is measured here the day after it
-  lands. Never promoted, never `latest`: for following the project, not for
-  real work.
+There is one package per platform: Linux x86-64, macOS on Apple Silicon
+and Windows x64. Every package is built with [Nix](https://nixos.org) and
+tested before it is published.
 
-This repository does not develop the toolchain: it **builds, validates and
-releases** it. Bugs in the tools themselves belong upstream (openXC7);
-issues about the packages, their contents or the releases belong here.
+This repository does not develop the tools. It builds, tests and
+publishes them.
 
-## What is inside a package
+- [What is in a package](#what-is-in-a-package)
+- [Supported devices](#supported-devices)
+- [Install](#install)
+- [Use](#use)
+- [Report a problem](#report-a-problem)
+- [For packagers: the release contract](#for-packagers-the-release-contract)
+- [Contributing](#contributing)
+- [Credits](#credits)
 
-One tarball per platform, `openxc7-toolchain-<platform>-<YYYYMMDD>.tgz`:
+## What is in a package
 
-| Component | Upstream | Role in the flow |
+| Tool | What it does | From |
 |---|---|---|
-| `nextpnr-xilinx`, `bbasm` | [openXC7/nextpnr](https://github.com/openXC7/nextpnr) (the xilinx uarch) | Place & route and FASM output; `bbasm` assembles chipdb files |
-| `xc7frames2bit`, `bitread`, `xc7patch` | [openXC7/prjxray](https://github.com/openXC7/prjxray) | Frames → bitstream, and bitstream inspection |
-| `fasm2frames` + the `fasm` Python library | [openxc7/fasm](https://github.com/openxc7/fasm) | FASM → configuration frames |
-| `xc7pll` | this repository | PLL parameter calculator (PLLE2_BASE): a ready-to-instantiate Verilog module, or the table with `--report` |
-| `share/nextpnr/himbaechel/xilinx/` | built here | The device databases nextpnr reads, where it looks for them: one `chipdb-<die>.bin` per die, plus the identity stamp `chipdb-id.txt` and the parts inventory |
-| `share/nextpnr/external/prjxray-db` | [openXC7/prjxray-db](https://github.com/openXC7/prjxray-db) | Part data (`part.yaml`, `package_pins.csv`, …) and the segbits `fasm2frames` writes; every chipdb is generated from it |
-| `share/nextpnr/himbaechel/xilinx/XILINX-PARTS-INVENTORY.json` | built here | Every part the database supports, and which of them this release built |
-| `BUILD-INFO.json` | built here | What this package is and how it was built: revisions, the yosys it was validated with, chipdb identity, commit and run |
+| `nextpnr-xilinx` | Places and routes the netlist; writes the FASM file and a JSON report with timing and utilisation | [openXC7/nextpnr](https://github.com/openXC7/nextpnr) |
+| `fasm2frames` | Turns the FASM file into configuration frames | [openXC7/prjxray](https://github.com/openXC7/prjxray), with [openxc7/fasm](https://github.com/openxc7/fasm) |
+| `xc7frames2bit` | Turns the frames into a bitstream | openXC7/prjxray |
+| `bitread`, `bit2fasm` | Read a bitstream back, as frames or as FASM | openXC7/prjxray |
+| `xc7patch` | Applies frame changes to an existing bitstream | openXC7/prjxray |
+| `xc7pll` | Computes PLL settings and writes a ready-to-use Verilog module | this repository |
+| `bbasm` | Assembles chipdb files, which only a build of the package needs (Linux and macOS packages only) | openXC7/nextpnr |
 
-| Platform | Built on | Notes |
+The package also carries data:
+
+- **The chipdb files**, in `share/nextpnr/himbaechel/xilinx/`. There is one
+  `chipdb-<die>.bin` per die. `nextpnr-xilinx` finds the right one from
+  the part name alone.
+- **The Project X-Ray database**, in `share/nextpnr/external/prjxray-db/`,
+  from [openXC7/prjxray-db](https://github.com/openXC7/prjxray-db).
+  `fasm2frames` and `xc7frames2bit` read it.
+- **`XILINX-PARTS-INVENTORY.json`**, next to the chipdb files: every part
+  the database knows, and whether this release builds it.
+- **`BUILD-INFO.json`**, at the root: the revisions the package was built
+  from and the yosys release it was tested with.
+
+Synthesis is not in the package. It comes from yosys (see
+[Install](#install)).
+
+| Platform | Package | Notes |
 |---|---|---|
-| `linux-x86-64` | Linux, natively | Carries its own Python for `fasm2frames`, `bit2fasm` and `xc7pll` |
-| `darwin-arm64` | macOS on Apple Silicon, natively | Carries its own Python for `fasm2frames`, `bit2fasm` and `xc7pll`; Mach-O libraries relocated and ad-hoc signed (`macpack.py`) |
-| `windows-amd64` | cross-compiled from Linux (mingw) | No Python in the package. `bin/*.cmd` try `OPENXC7_PYTHON`, then `python3`, `python` and `py -3`. With apio, `python3` is oss-cad-suite's (`{oss-cad-suite}\lib` is on `PATH`) |
+| Linux x86-64 | `linux-x86-64` | Carries its own Python for `fasm2frames`, `bit2fasm` and `xc7pll` |
+| macOS, Apple Silicon | `darwin-arm64` | Carries its own Python, like Linux. The binaries are ad-hoc signed |
+| Windows x64 | `windows-amd64` | Carries no Python. Its Python tools need one on the `PATH` (see [Windows](#windows)) |
 
-On Linux and macOS the shared libraries the tools load live in
-`lib/openxc7/`, not at the first level of `lib/`. `lib/` itself holds
-only directories (`lib/python3.12/` and `lib/openxc7/`), which is what
-keeps those names out of a PATH scan that looks at `lib/`
-([apio#1116](https://github.com/FPGAwars/apio/issues/1116)). The Linux
-wrappers exec `libexec/ld-linux-x86-64.so.2` with `--library-path`
-pointed at `lib/openxc7/`. The loader sits next to the binaries because
-it is the file the kernel executes: nextpnr reads `/proc/self/exe` and
-looks for `../share/nextpnr`. On macOS each Mach-O carries an
-`LC_RPATH` to `lib/openxc7/`, at its own depth, and is ad-hoc signed
-after the relocation.
+The Linux package of release `2026-11-27` is a 171 MB download and takes
+1.7 GB once extracted.
 
-The linux package is about 145 MB, most of it the twelve chipdb files.
+## Supported devices
 
-### Supported parts
+Each package ships the Project X-Ray database of four families and one
+chipdb file per die. All the devices and packages of a die share its file:
+an xc7a35t, for example, is an xc7a50t die.
 
-Every package ships the prjxray database of three families and one chipdb
-file per die below. Every device and package of a die shares that file (an
-xc7a35t is an xc7a50t die):
-
-| Family | Die (chipdb) | Devices | Footprints |
+| Family | Die (chipdb) | Devices | Packages |
 |---|---|---|---|
 | Artix-7 | xc7a50t | xc7a35t, xc7a50t | `cpg236`, `csg324`, `csg325`, `fgg484`, `ftg256` |
 | Artix-7 | xc7a100t | xc7a100t | `csg324`, `fgg484`, `fgg676`, `ftg256` |
 | Artix-7 | xc7a200t | xc7a200t | `fbg484`, `fbg676`, `fbv484`, `fbv676`, `ffg1156`, `ffv1156`, `sbg484`, `sbv484` |
+| Kintex-7 | xc7k70t | xc7k70t | `fbg484`, `fbg676`, `fbv484`, `fbv676` |
+| Kintex-7 | xc7k160t | xc7k160t | `fbg484`, `fbg676`, `fbv484`, `fbv676`, `ffg676`, `ffv676` |
+| Kintex-7 | xc7k325t | xc7k325t | `ffg676`, `ffg900` |
 | Spartan-7 | xc7s25 | xc7s25 | `csga225`, `csga324`, `ftgb196` |
 | Spartan-7 | xc7s50 | xc7s50 | `csga324`, `fgga484`, `ftgb196` |
 | Spartan-7 | xc7s100 | xc7s75, xc7s100 | `fgga484`, `fgga676` |
@@ -82,409 +84,384 @@ xc7a35t is an xc7a50t die):
 | Zynq-7000 (PL) | xc7z045 | xc7z035, xc7z045 | `fbg676`, `fbv676`, `ffg676`, `ffg900`, `ffv676`, `ffv900` |
 | Zynq-7000 (PL) | xc7z100 | xc7z100 | `ffg900`, `ffg1156`, `ffv900`, `ffv1156` |
 
-Zynq support is **PL only**: the toolchain produces the fabric bitstream
-(loaded over JTAG); the ARM PS boots on its own. Kintex-7 is work in
-progress upstream. `chipdb-parts.json` is the single source of truth for
-this list: the packer, the Windows build and the CI assertions all read it.
-The parts inventory of a release counts what that gives today: 239 parts
-(device, package and speed grade) supported by the packaged database, 215
-of them built, over 12 chipdb files.
+The speed grades of each part are in `XILINX-PARTS-INVENTORY.json`. In
+release `2026-11-27` it lists 313 parts, and 257 of them are built.
 
-**Boards.** A board is supported when its part is in the index with
-`"generated": true`. Every Xilinx board apio defines (23 of them) maps to a
-part of the table above; among them: Digilent Arty A7-35T and A7-100T,
-Basys 3, Cmod A7-35T, Nexys A7-50T and A7-100T, Arty S7-25 and S7-50, Zybo
-Z7-10 and Z7-20; PYNQ-Z1, PYNQ-Z2 and ZedBoard (PL); Alchitry Au and Au+;
-Alinx AX7035; Colorlight i9+; Numato Mimas A7; QMTech XC7A100T; Microphase
-A7-Lite; ZXTRES, ZXTRES+ and ZXTRES++.
+A part with `"generated": false` in the inventory is known to the database
+but not built by this release.
 
-## The yosys these packages require
+Zynq-7000 support covers the programmable logic (PL) only. The toolchain
+writes the fabric bitstream, which you load over JTAG. The ARM processor
+system boots on its own.
 
-Synthesis is **not** in the packages: it comes from
-[yosys](https://github.com/YosysHQ/yosys), through a release of
-[YosysHQ's oss-cad-suite](https://github.com/YosysHQ/oss-cad-suite-build).
-Every release is validated with exactly one such release, and says which:
+The list comes from one file, `chipdb-parts.json`. The packer, the
+Windows build and the CI checks all read it.
 
-- the release text starts with **"Requires yosys: YosysHQ oss-cad-suite
+**Boards.** A board works when its part is built. Every Xilinx board that
+[apio](https://github.com/FPGAwars/apio) defines has a built part. Among
+them:
+
+- Digilent Arty A7-35T and A7-100T, Arty S7-25 and S7-50, Basys 3,
+  Cmod A7-35T, Nexys A7-50T and A7-100T;
+- Digilent Zybo Z7-10 and Z7-20, PYNQ-Z1, PYNQ-Z2 and ZedBoard (PL only);
+- Alchitry Au and Au+, Alinx AX7035, Colorlight i9+, MicroPhase A7-Lite,
+  Numato Mimas A7, QMTECH XC7A100T, ZXTRES, ZXTRES+ and ZXTRES++.
+
+## Install
+
+### Which release
+
+Take the release marked **Latest** on the
+[releases page](https://github.com/openXC7/distribution/releases). It is
+always a stable release.
+
+The other releases are:
+
+- **Dated pre-releases** (tag `YYYY-MM-DD`): built every night. Only the
+  newest five are kept.
+- **Upstream builds** (tag `upstream-YYYY-MM-DD`): built every night from
+  the newest code of every openXC7 repository. They are for following the
+  project, not for real work.
+
+### The yosys you need
+
+Synthesis comes from [yosys](https://github.com/YosysHQ/yosys), through a
+release of [YosysHQ's oss-cad-suite](https://github.com/YosysHQ/oss-cad-suite-build).
+
+Each release is tested with one oss-cad-suite release, and names it:
+
+- the release text says **"Requires yosys: YosysHQ oss-cad-suite
   `<tag>`"**;
-- every package declares it as `yosys-release-tag` in its `BUILD-INFO.json`.
+- each package's `BUILD-INFO.json` gives it as `yosys-release-tag`.
 
-It is declared because the result of place and route depends on the
-netlist yosys hands it: another yosys may synthesise differently, and the
-regression baselines (below) were measured with this one. A consumer can
-check it: apio compares the tag with the one its own oss-cad-suite package
-names, at run time. The tag is written in exactly one place,
-`YOSYS_RELEASE_TAG` in `.github/workflows/build-pre-release.yaml`.
+Use that release. Place and route depends on the netlist that yosys
+writes, and another yosys may write a different one.
 
-## Manual install
+### Linux and macOS
 
-1. From a release, download the tarball of your platform and `SHA256SUMS`,
-   and check it: `sha256sum -c --ignore-missing SHA256SUMS` (macOS:
-   `shasum -a 256 -c --ignore-missing SHA256SUMS`).
-2. Extract it anywhere: `mkdir openxc7 && tar xzf openxc7-toolchain-<platform>-<date>.tgz -C openxc7`.
-3. Put `openxc7/bin` on your `PATH`.
-4. Install the YosysHQ oss-cad-suite release the release text names, and put
-   its `bin` on your `PATH` too (on Windows `fasm2frames` runs with its
-   Python).
+1. Download the package for your platform and `SHA256SUMS` from the
+   release. For example, for Linux and release `2026-11-27`:
 
-## Using it
+   ```sh
+   curl -LO https://github.com/openXC7/distribution/releases/download/2026-11-27/openxc7-toolchain-linux-x86-64-20261127.tgz
+   curl -LO https://github.com/openXC7/distribution/releases/download/2026-11-27/SHA256SUMS
+   ```
 
-For a part such as `xc7a35tcsg324-1` (family `artix7`; nextpnr-xilinx finds
-the chipdb of its die by itself), with the package extracted in `openxc7/`:
+2. Check the download:
 
-```bash
+   ```sh
+   sha256sum -c --ignore-missing SHA256SUMS            # Linux
+   shasum -a 256 -c --ignore-missing SHA256SUMS        # macOS
+   ```
+
+3. Extract it into a new directory:
+
+   ```sh
+   mkdir openxc7
+   tar xzf openxc7-toolchain-linux-x86-64-20261127.tgz -C openxc7
+   ```
+
+4. Put its `bin` directory on your `PATH`:
+
+   ```sh
+   export PATH="$PWD/openxc7/bin:$PATH"
+   ```
+
+5. Install the oss-cad-suite release that the release text names, and put
+   its `bin` directory on your `PATH` too.
+
+6. Check that the tools answer:
+
+   ```sh
+   nextpnr-xilinx --version
+   ```
+
+On macOS, download with `curl` as above. A browser marks the download as
+quarantined, `tar` passes the mark on to every extracted file, and macOS
+then refuses to run the tools. To clear the mark:
+
+```sh
+xattr -dr com.apple.quarantine openxc7
+```
+
+### Windows
+
+1. Download `openxc7-toolchain-windows-amd64-<YYYYMMDD>.tgz` and
+   `SHA256SUMS` from the release.
+
+2. Check the download. In `cmd`, this prints the SHA-256, which must match
+   the line of `SHA256SUMS` for that file:
+
+   ```bat
+   certutil -hashfile openxc7-toolchain-windows-amd64-20261127.tgz SHA256
+   ```
+
+3. Extract it into a new directory, with the `tar` that comes with
+   Windows:
+
+   ```bat
+   mkdir openxc7
+   tar xzf openxc7-toolchain-windows-amd64-20261127.tgz -C openxc7
+   ```
+
+4. Put the package's `bin` directory on your `PATH`.
+
+5. Install the oss-cad-suite release that the release text names. Put its
+   `bin` **and `lib`** directories on your `PATH`.
+
+6. Check that the tools answer:
+
+   ```bat
+   nextpnr-xilinx --version
+   ```
+
+The Windows package carries no Python. Its `fasm2frames`, `bit2fasm` and
+`xc7pll` are `.cmd` launchers that look for one, in this order:
+
+1. the program named by the `OPENXC7_PYTHON` environment variable;
+2. `python3`;
+3. `python`;
+4. `py -3`.
+
+The Python must be 3.8 or newer. The oss-cad-suite has a `python3.exe` in
+its `lib` directory: that is the one the launchers find when `lib` is on
+the `PATH`.
+
+## Use
+
+This example blinks an LED on a Digilent Arty A7-35T, whose part is
+`xc7a35tcsg324-1`. Run it in the directory where you made `openxc7/`.
+
+`top.v`:
+
+```verilog
+module top(input wire clk, output wire led);
+    reg [24:0] count = 0;
+    always @(posedge clk) count <= count + 1;
+    assign led = count[24];
+endmodule
+```
+
+`top.xdc` (the board's 100 MHz clock is on E3, its LED LD4 on H5):
+
+```
+set_property PACKAGE_PIN E3 [get_ports clk]
+set_property IOSTANDARD LVCMOS33 [get_ports clk]
+create_clock -period 10.000 [get_ports clk]
+set_property PACKAGE_PIN H5 [get_ports led]
+set_property IOSTANDARD LVCMOS33 [get_ports led]
+```
+
+The four steps:
+
+```sh
+# 1. Synthesis (yosys)
 yosys -p 'synth_xilinx -arch xc7 -top top; write_json top.json' top.v
 
+# 2. Place and route
 nextpnr-xilinx --device xc7a35tcsg324-1 \
   -o xdc=top.xdc -o fasm=top.fasm --json top.json --report report.json
 
+# 3. FASM to configuration frames
 DB=openxc7/share/nextpnr/external/prjxray-db/artix7
 fasm2frames --part xc7a35tcsg324-1 --db-root $DB top.fasm > top.frames
+
+# 4. Frames to bitstream
 xc7frames2bit --part_file $DB/xc7a35tcsg324-1/part.yaml \
   --part_name xc7a35tcsg324-1 --frm_file top.frames --output_file top.bit
 ```
 
-`--report` writes the timing (fmax) and utilisation as JSON. `xc7pll`
-computes PLL parameters: `xc7pll -i 100 -o 25` prints a Verilog module,
-`--report` the table.
+Notes:
+
+- `--device` takes the full part name, speed grade included.
+  `nextpnr-xilinx` finds the chipdb file by itself.
+- `DB` points at the database directory of the part's family: `artix7`,
+  `kintex7`, `spartan7` or `zynq7`.
+- `report.json` holds the maximum frequency of each clock and the
+  utilisation.
+- The commands are written for a POSIX shell. In Windows `cmd`, write
+  `set DB=...` and `%DB%`, and end a continued line with `^` instead of
+  `\`.
+- The package has no programmer. To load `top.bit`, use a tool such as
+  [openFPGALoader](https://github.com/trabucayre/openFPGALoader).
+
+`xc7pll` writes a PLL module for you. For a 25 MHz clock from the 100 MHz
+input:
+
+```sh
+xc7pll -i 100 -o 25            # a Verilog module
+xc7pll -i 100 -o 25 --report   # the settings as a table
+```
+
+## Report a problem
+
+- A problem with a package, its contents or a release: open an issue
+  [here](https://github.com/openXC7/distribution/issues).
+- A problem in a tool itself (a crash, a wrong bitstream, a missing
+  feature): open it in the tool's repository, such as
+  [openXC7/nextpnr](https://github.com/openXC7/nextpnr/issues) or
+  [openXC7/prjxray](https://github.com/openXC7/prjxray/issues).
+
+If you are not sure, open it here. Include the release tag, your platform
+and the commands you ran.
+
+Known issues of a release are listed in its release text. They come from
+[`KNOWN-ISSUES.md`](KNOWN-ISSUES.md).
+
+## For packagers: the release contract
+
+Anything that can download a GitHub release asset can use these releases.
+Nothing here depends on a particular consumer.
+
+### Assets
+
+Each release has six assets:
+
+| Asset | What it is |
+|---|---|
+| `openxc7-toolchain-linux-x86-64-<YYYYMMDD>.tgz` | The Linux package |
+| `openxc7-toolchain-darwin-arm64-<YYYYMMDD>.tgz` | The macOS package |
+| `openxc7-toolchain-windows-amd64-<YYYYMMDD>.tgz` | The Windows package |
+| `XILINX-PARTS-INVENTORY.json` | The parts inventory, the same document every package carries |
+| `BUILD-INFO.json` | What the three packages share (revisions, yosys tag, chipdb identity, commit, run), plus each package's file name and build time |
+| `SHA256SUMS` | The SHA-256 of the other five assets |
+
+### Naming
+
+Every name comes from the tag. Tag `2026-11-27` gives the assets
+`openxc7-toolchain-<platform>-20261127.tgz` at that release. The tag is
+the UTC date of the run that built the release.
+
+An upstream build, tag `upstream-2026-11-27`, has the same six assets,
+named by the same date.
+
+### Stable and latest
+
+- A dated release starts as a pre-release. Only the newest five dated
+  pre-releases are kept; the upstream builds keep their own five.
+- A release is kept by marking it **stable**. The
+  `make-pre-release-stable` workflow checks every asset again before it
+  does that.
+- **Latest** is a separate choice, made by hand. It is always the newest
+  release a consumer should use.
+- Upstream builds are never stable and never latest.
+
+Name a stable release in your configuration. A pre-release disappears
+after five newer ones.
+
+### The yosys tag
+
+Each release names the oss-cad-suite release it was tested with, as
+described in [The yosys you need](#the-yosys-you-need). A consumer that
+installs yosys too should install that release.
 
 ### The parts inventory
 
-`XILINX-PARTS-INVENTORY.json` sits in the chipdb directory of every
-package, `share/nextpnr/himbaechel/xilinx/`, next to the chipdb files it
-describes, and is published with each release under the same name. It is keyed by the full
-part (`xc7a200tfbg484-3`: device, package, speed grade); each entry gives
-its `family`, `base-part` and `speed`, whether this release built it
-(`generated`) and, for information only, its `part-num` and `size`. The
-`part-num` is the part in the form of apio's fpga definitions
-(`XC7A35T-1CSG324` for `xc7a35tcsg324-1`, `XC7A200T-2LFBV484` for
-`xc7a200tfbv484-2L`), upper case, without the temperature letter of the
-ordering code. The `size` is the size of the device in the same form
-(`35k` for every xc7a35t part): the number of the device name for Artix-7
-and Spartan-7, the Programmable Logic Cells of DS190 for Zynq-7000
-(`xc7z020`: `85k`). The key stays the part name the tools read; documents
-published before `part-num` and `size` have none. A part with `"generated": false` is supported by the
-packaged database but not built: "not built" rather than "unknown part"
-(this includes the speed grades the engine's `--device` pattern rejects,
-such as `xc7s50csga324-1IL`). Which chipdb file serves a part is the
-engine's business and the inventory does not say. The top level carries the
-`chipdb-id` and the counts. Its `schema` number is the contract with a
-reader: schema 8 is today's (the xilinx uarch installed as `nextpnr-xilinx`,
-one chipdb file per die inside the package). Since the chipdb lives in the
-engine's share directory, `share/nextpnr/himbaechel/xilinx/`, the inventory
-names no file and the command line has no `--chipdb`; packages up to
-2026-10-01 kept the bins in `chipdb/`, named each file in it and
-passed it with `--chipdb`, under the same number. Any other change to its
-keys is a new schema. `pack/parts_index.py` is the only code that writes
-it and the validator every reader here goes through.
+`XILINX-PARTS-INVENTORY.json` lives in the package at
+`share/nextpnr/himbaechel/xilinx/`, next to the chipdb files.
 
-Packages published before carry the same document at their root: as
-`XILINX-PARTS-INVENTORY.json` from the 2026-10-05 release, and, same
-content, as `XILINX-PARTS-INDEX.json` before (the releases up to then
-publish it under that name too). The scripts here still read both places,
-in that order after the chipdb directory, and say which one they found
-("legacy location", "legacy name").
+Its `parts` are keyed by the full part name, such as `xc7a200tfbg484-3`
+(device, package and speed grade). Each entry has:
 
-## Building from source
-
-The build is reproducible with **Nix**: every flake input at a fixed
-revision. Linux and macOS are built natively on their own machines; Windows
-is cross-compiled from Linux, because Nix does not run on Windows.
-
-### Linux / macOS
-
-```bash
-nix develop .#pack                        # packaging shell
-python3.12 openxc7-pack.py                # -> openxc7-toolchain-<platform>-<date>.tgz
-python3.12 openxc7-pack.py --no-chipdb    # local tools-only tree, no chipdb
-```
-
-The default pack is the release pack: it generates the chipdb of every die
-of the manifest, or copies one already generated (`OPENXC7_CHIPDB_SEED`,
-which must carry this toolchain's `chipdb-id.txt`), and ships those files in
-`share/nextpnr/himbaechel/xilinx/`, next to the parts inventory.
-`--no-chipdb` (or `OPENXC7_NO_CHIPDB=1`) leaves a `README.txt` there and
-no bins, for local iteration. The first `nix develop` builds the
-whole toolchain (tens of minutes); later ones take seconds.
-
-Generating the chipdb is the slow part: one run of the uarch's generator
-(`himbaechel/uarch/xilinx/gen/xilinx_gen.py`, from the nextpnr source the
-package is built from; the packaging shell exports it as
-`NEXTPNR_XILINX_CHIPDB_GEN`) and one `bbasm` per die: about 14 minutes for
-the ten dies one at a time, 9 with `OPENXC7_CHIPDB_JOBS=10`, and from 1 to
-12.4 GB of memory each (`xc7z100` is the biggest). The `.bin` files are
-**platform independent and byte-identical**, so they are generated once and
-reused:
-
-| Variable | Meaning |
-|---|---|
-| `OPENXC7_PACK_DATE` | Force the package date (`YYYY-MM-DD`), instead of today |
-| `OPENXC7_CHIPDB_SEED` | Directory of prebuilt `.bin` files to reuse (with the `chipdb-id.txt` of this toolchain) |
-| `OPENXC7_CHIPDB_JOBS` | Dies generated at once (default 1) |
-| `OPENXC7_CHIPDB_MEM_GB` | Memory budget of those jobs (default 14: `xc7z045` and `xc7z100` never run together) |
-| `OPENXC7_NO_CHIPDB` | `1` packs a local tools-only tree (same as `--no-chipdb`) |
-| `OPENXC7_PARTS_INDEX` | The document to embed as `share/nextpnr/himbaechel/xilinx/XILINX-PARTS-INVENTORY.json` |
-| `OPENXC7_BUILD_INFO` | The `BUILD-INFO.json` to embed (`scripts/build-info.sh`) |
-
-> **Caveat:** when you change a toolchain revision, remove `dist/` before
-> packing (`chmod -R u+w dist && rm -rf dist`). A chipdb file built against
-> another revision of nextpnr or of the database is incompatible, and
-> nextpnr cannot always tell; the identity stamp is what keeps the packer
-> from reusing one.
-
-Apple clang rejects one call in the xilinx FASM writer that GCC accepts (a
-`std::string` passed to a variadic `log_error`); the derivation adds
-`-Wno-non-pod-varargs` on Darwin only, so the sources stay as upstream
-wrote them.
-
-### Windows (cross-compiled from Linux)
-
-```bash
-nix build .#packages.x86_64-linux.openxc7-windows-amd64-tools
-```
-
-The result is a **tools-only tree** without the chipdb. CI copies in the bins
-and `chipdb-id.txt` from the single `chipdb.yml` job, embeds the parts
-inventory that job wrote, writes `BUILD-INFO.json` and makes the tarball. To
-reproduce that assembly locally:
-
-```bash
-cp -aL result package-win && chmod -R u+w package-win
-CHIPDB=package-win/share/nextpnr/himbaechel/xilinx
-mkdir -p $CHIPDB
-cp /path/to/chipdb-bins/*.bin /path/to/chipdb-bins/chipdb-id.txt $CHIPDB/
-cp /path/to/XILINX-PARTS-INVENTORY.json $CHIPDB/
-CHIPDB_SOURCE=generated CHIPDB_ID="$(cat $CHIPDB/chipdb-id.txt)" \
-  bash scripts/build-info.sh windows-amd64 YYYY-MM-DD \
-  openxc7-toolchain-windows-amd64-YYYYMMDD.tgz package-win/BUILD-INFO.json
-tar czhf openxc7-toolchain-windows-amd64-YYYYMMDD.tgz --mode=u+w -C package-win .
-```
-
-`nextpnr-xilinx.exe` is the same uarch as the Linux and macOS binaries,
-built without an embedded Python. Every `.exe` carries the mingw C++
-runtime inside (`-static`), so the package ships no DLL: its `bin` and `lib`
-can come before oss-cad-suite's on the `PATH` without replacing the runtime
-DLLs that oss-cad-suite's tools look up there. The hard-won parts of the
-cross build are explained in `nix/windows/default.nix`.
-
-## How a package is validated
-
-Everything the CI gates on is a script you can run locally.
-
-**L1, the package gate** (`scripts/validate-package.sh`) checks a package
-**inside its tarball**, never the freshly built tree:
-
-```bash
-scripts/validate-package.sh <package.tgz>
-scripts/validate-package.sh <package.tgz> --wine
-scripts/validate-package.sh <package.tgz> --parts "xc7a35tcpg236" --keep
-scripts/validate-package.sh <tools-only-tree-or-tarball> --chipdb-dir <bins>
-```
-
-- the layout; the chipdb of every built part's die is in
-  `share/nextpnr/himbaechel/xilinx/`, no extra `.bin` is there,
-  `chipdb-id.txt` matches the index's `chipdb-id`, and the parts inventory
-  is next to them and nowhere else;
-- that the engine opens its chipdb for every part the index says is built,
-  from `--device` alone and with no `--chipdb` (`e2e/accept-parts.py`);
-- `--version` of the *packaged* binary against the nextpnr revision in
-  `nix/revisions.json`, so a stale binary cannot reach a release;
-- on macOS, the ad-hoc signature, and that no Mach-O load command still
-  points into `/nix/store`;
-- an **end-to-end run for every part of the manifest**
-  (`e2e/run-parts.sh`): synthesis → `nextpnr-xilinx` with the command line
-  above, whose `--report` must carry fmax and utilisation → `fasm2frames`,
-  which must not print a single warning → `xc7frames2bit` → a real,
-  non-empty bitstream.
-
-`--chipdb-dir` only fills a `--no-chipdb` tree; a release package already
-carries its chipdb.
-
-**L2, the regression suite** (`regress/`): 42 declarative tests (a folder
-and a `test.json` each) that run real designs through the whole flow on
-every packaged family — primitives, structural properties, a parametric
-congestion pair, the untouched upstream demo projects — and compare fmax,
-utilisation and router time against per-platform baselines
-(`regress/baselines/<platform>.json`; each entry records the yosys it was
-measured with). A drift beyond tolerance fails the gate, and so does a
-design with flip-flops or block RAM whose `--report` carries no fmax (what
-`apio report` reads). `--report-only` lists the drift (status `DRIFT`)
-without failing on it: the upstream nightly runs it that way.
-
-```bash
-scripts/fetch-demos.sh                     # third-party sources at their locked revision
-scripts/regress.sh <package.tgz>           # the whole catalogue
-scripts/regress.sh <pkg> --test srl --json report.json
-scripts/regress.sh <pkg> --report-only     # drift is information, not a failure
-scripts/regress.sh <tools-only-pkg> --chipdb-dir <bins>
-```
-
-**Static gates** (per commit, `test.yaml`): the unit tests (`pytest
-tests/`), `bash -n` of every script, `scripts/check-workflows.py` (the
-inputs and outputs between workflows and local actions),
-`scripts/check-artifacts.py` (every artifact downloaded is uploaded) and
-`scripts/check-terminology.sh`.
-
-## Bumping a component
-
-The four source revisions are written in one file, `nix/revisions.json`:
-for each source its GitHub `owner` and `repo`, the `rev`, the `hash` nix
-checks it against and whether the fetch includes `submodules`. The `.nix`
-files read it, the Windows build derives its sources from the native
-derivations, and `scripts/build-info.sh`, `scripts/release-body.py` and
-`scripts/validate-package.sh` read the revisions from it.
-`scripts/upstream-revisions.py` points every entry at the HEAD of its
-repository and computes the hash (the upstream nightly runs it; by hand,
-keep only the entry you mean to bump), and
-`scripts/upstream-revisions.py --verify` recomputes the hash of every
-revision the file names.
-
-| Component | Entry in `nix/revisions.json` | What follows |
+| Field | Meaning | Example |
 |---|---|---|
-| nextpnr-xilinx | `nextpnr` (and `version` in `nix/nextpnr-xilinx.nix`) | The chipdb identity changes; every die is regenerated. A/B the regression suite's canonical FASM against the previous engine, then record the new baselines. |
-| prjxray-db | `prjxray-db` | The chipdb identity changes; every die is regenerated. Run the full chain on any part whose data changed. |
-| prjxray | `prjxray` | The file is part of the chipdb identity, so the bins are regenerated (byte-identical); L1 and L2 must stay unchanged. |
-| fasm | `fasm` | As prjxray. |
-| yosys | `YOSYS_RELEASE_TAG` in `.github/workflows/build-pre-release.yaml` | See below. |
+| `family` | The database directory of the part | `artix7` |
+| `base-part` | The part without its speed grade | `xc7a200tfbg484` |
+| `speed` | The speed grade | `3` |
+| `generated` | `true` when this release builds the part | `true` |
+| `part-num` | The part in the form of apio's FPGA definitions, upper case, without the temperature letter | `XC7A200T-3FBG484` |
+| `size` | The size of the device, in the same form | `200k` |
 
-To bump yosys:
+`part-num` and `size` are for information only:
 
-1. Change `YOSYS_RELEASE_TAG` to the YosysHQ oss-cad-suite release to
-   validate against. `scripts/ci-install-oss-cad-suite.sh` installs it by
-   that tag (it has no default) and refuses a suite on disk that is not it;
-   `scripts/build-info.sh` derives the package's `yosys-release-tag` from the
-   installed suite.
-2. Dispatch `build-pre-release` on the branch.
-3. If the new yosys synthesises differently, L2 fails on metric drift. That
-   is the gate working: review the drift, then record the new numbers with
-   `scripts/regress-baseline-from-report.py` from the
-   `regress-report-<platform>` artifacts of that run.
-4. A consumer that checks the tag (apio) has to move its own yosys to the
-   same release: agree the bump with it.
+- `size` is the number in the device name for Artix-7, Kintex-7 and
+  Spartan-7 (`xc7a35t`: `35k`).
+- For Zynq-7000 it is the count of programmable logic cells from Xilinx
+  DS190 (`xc7z020`: `85k`).
 
-## Releases
+An entry names no chipdb file. Which file serves a part is the engine's
+business: `nextpnr-xilinx` finds it from `--device`.
 
-| Workflow | What it does |
-|---|---|
-| `test.yaml` | Per commit: compile nextpnr-xilinx, prjxray and fasm on linux and macos, nextpnr-xilinx and prjxray on windows-cross, plus the static gates |
-| `build-pre-release.yaml` | Daily (and on dispatch): the chipdb once, the three platforms in parallel, then the release |
-| `build-upstream-nightly.yaml` | Daily at 02:00 UTC (and on dispatch): the same graph over the HEAD of every openXC7 repository, L2 in report mode, then the `upstream-<date>` pre-release |
-| `chipdb.yml` | Generates or restores the chipdb, one file per die, three at a time under a memory budget; writes the identity stamp and the parts inventory |
-| `linux-package.yml`, `darwin-package.yml`, `windows-package.yml` | Build one platform's package with those bins inside, then L1 and L2 (windows under wine) |
-| `make-pre-release-stable.yaml` | By hand: re-verifies a release (`scripts/asset-check.sh --full`) and marks it stable; `latest` on request |
+The top level carries the `schema` number, the `chipdb-id` (the identity
+of the chipdb set) and the part counts.
 
-The per-platform and chipdb workflows are `workflow_call` only:
-`build-pre-release.yaml` is the entry point of the dated line (and
-`build-upstream-nightly.yaml` of the upstream one), and a validated package
-of any branch is a dispatch of it on that branch.
+The schema number is the contract with a reader. Today it is 8. Any
+change to the keys gives a new number.
 
-**Dated nightly (the stable line).** Every day `build-pre-release` publishes a **pre-release** whose
-tag is the UTC date (`2026-09-30`), only after every platform is green. It
-carries six assets: the three tarballs, `XILINX-PARTS-INVENTORY.json`,
-`BUILD-INFO.json` (what the three packages agree on, plus each one's file
-name and build time) and `SHA256SUMS` over the other five. The naming rule
-is the whole contract with a consumer: tag `YYYY-MM-DD` → asset
-`openxc7-toolchain-<platform>-<YYYYMMDD>.tgz` at that release;
-`scripts/asset-check.sh <tag>` checks a published release against it. Only
-the newest five dated pre-releases are kept.
+Older packages, published before the inventory moved next to the chipdb
+files, carry it at their root:
 
-**Upstream rolling release.** Every day at 02:00 UTC `build-upstream-nightly`
-builds the HEAD of the default branch of `openXC7/nextpnr`,
-`openXC7/prjxray-db`, `openXC7/prjxray` and `openxc7/fasm`: it writes
-those revisions into `nix/revisions.json`, commits that on a branch
-`upstream/<date>` and builds that commit through the same graph, with the
-same yosys. L1 and the end-to-end gate as on the dated line; L2 runs with
-`--report-only`, so the drift against the dated line's baselines is listed
-in the release text ("Changes against the main-line baselines") instead of
-failing the build. It publishes the pre-release **`upstream-<date>`**:
-the same six assets, named by the date, a text that opens with the
-revisions it was built from next to the dated line's, and a tag on the
-commit that records them (building it again builds the same sources). Its
-own five newest are kept, apart from the dated ones. It is never stable
-nor `latest` (`make-pre-release-stable` refuses the tag), and nothing that
-resolves a dated tag can take it: it is the regression tracker of openXC7,
-not a release to install for real work.
+- from release `2026-10-05`, under the same name;
+- before that, as `XILINX-PARTS-INDEX.json`.
 
-**Stable and latest.** A release is kept by marking it stable, which is what
-`make-pre-release-stable` does after verifying every asset again; it also
-drops the "Pre-release note" from the release text. `latest` is a separate,
-deliberate choice (its `latest` input, off by default): the repository's
-latest release is **the newest release a consumer can use**, so it moves
-only when a release is ready for that.
+Up to release `2026-10-01`, the chipdb files themselves were in
+`chipdb/`. The inventory named each file, and `nextpnr-xilinx` took it
+with `--chipdb`.
 
-### Rebuilding today's tag
+[`pack/parts_index.py`](pack/parts_index.py) owns the inventory's format,
+name and location, and holds the validator every check here uses.
 
-`build-pre-release` replaces a same-tag **pre-release** only at the end of
-the run, after every platform is green: a window of about 50 seconds. Do
-not delete the release by hand before dispatching: that opens a gap of
-hours in which the tag resolves to nothing.
+### Package layout notes
 
-1. If the release is stable, mark it as a pre-release first (a stable tag
-   makes the run fail on purpose). If it is a pre-release, leave it.
-2. Dispatch `build-pre-release.yaml` with that date.
-3. When the run is green, re-promote with `make-pre-release-stable.yaml` if
-   it was stable.
+- On Linux and macOS, the shared libraries are in `lib/openxc7/`. `lib/`
+  itself holds only directories, so a `PATH` that includes `lib/` picks
+  up no file from it.
+- The Windows `.exe` files carry their C++ runtime inside. The package
+  ships no DLL, so its `bin` and `lib` can come first on the `PATH`
+  without hiding another tool's DLLs.
 
-Never delete `latest`, nor a release a consumer names.
+### An example: apio
 
-### Running the workflows on a fork
-
-The workflows run on a fork as they do here and publish the dated
-pre-release on the fork itself. The release actions are local copies
-(`.github/actions/`, see its README), so a fork needs no other repository
-and no configuration beyond letting Actions write (Settings → Actions →
-Workflow permissions: read and write).
-
-## Consumers
-
-Anything that can download a GitHub release asset can consume these
-releases: the whole contract is the naming rule (tag `YYYY-MM-DD` → the
-six assets named by that date), `SHA256SUMS` to check them, `latest` as
-the newest stable release, and the yosys tag each release declares.
-Nothing here depends on any consumer.
-
-The first one is [apio](https://github.com/FPGAwars/apio), which installs
-this toolchain as its `openxc7` package: its packaging repository,
+[apio](https://github.com/FPGAwars/apio) installs this toolchain as its
+`openxc7` package. Its packaging repository,
 [FPGAwars/tools-openxc7](https://github.com/FPGAwars/tools-openxc7), takes
-a stable release of this repository by its tag, checks it against
-`SHA256SUMS`, and republishes the packages under apio's names and
-conventions (`apio-openxc7-<platform>-<YYYYMMDD>.tgz`, its own
-`BUILD-INFO.json`, which copies the `yosys-release-tag` from ours). A
-distribution, an installer or a build system can do the same.
+one release of this repository by its tag. It republishes the three
+packages under apio's names (`apio-openxc7-<platform>-<YYYYMMDD>.tgz`),
+with apio's own `BUILD-INFO.json`.
 
-## Repository layout
+After installing, apio checks that its oss-cad-suite package and its
+openxc7 package name the same `yosys-release-tag`.
 
-| Path | What it is |
-|---|---|
-| `flake.nix`, `nix/` | The reproducible build: every package, the dev shells and the Windows cross recipe; `nix/revisions.json` records the four source revisions |
-| `openxc7-pack.py`, `pack/`, `macpack.py` | The packer: a thin CLI over the `pack/` modules (unit-tested in `tests/`); the macOS backend relocates Mach-O libraries and signs them |
-| `chipdb-parts.json` | The part manifest (family → footprints) |
-| `KNOWN-ISSUES.md` | Known issues included in dated release notes by `scripts/release-body.py` (omitted when empty) |
-| `xc7pll` | The PLL calculator |
-| `regress/` | The regression suite (tests, baselines, locked third-party demos) |
-| `scripts/`, `e2e/` | Validation you can run locally, the release tooling and the multi-part end-to-end |
-| `example/`, `config/` | The Basys3 LED design the Windows E2E synthesises |
-| `.github/workflows/`, `.github/actions/` | CI and the release actions |
-| `spike/` | Reference recipes of the Windows port and the Mach-O relocation experiment |
+## Contributing
+
+Pull requests and issues are welcome.
+
+[`MAINTAINING.md`](MAINTAINING.md) explains how the packages are built and
+tested, how a source revision is updated and how a release is published.
+The package gate, the regression suite and the static checks are scripts
+you can run locally.
+
+Its main sections:
+
+- [Building from source](MAINTAINING.md#building-from-source)
+- [How a package is tested](MAINTAINING.md#how-a-package-is-tested)
+- [Bumping a component](MAINTAINING.md#bumping-a-component) and
+  [Bumping yosys](MAINTAINING.md#bumping-yosys)
+- [Releases](MAINTAINING.md#releases) and
+  [Rebuilding today's tag](MAINTAINING.md#rebuilding-todays-tag)
 
 ## Credits
 
-The toolchain is the work of the [openXC7 project](https://github.com/openXC7),
-built on [Project X-Ray](https://github.com/f4pga/prjxray),
+The toolchain is the work of the [openXC7 project](https://github.com/openXC7)
+and its community. It builds on
+[Project X-Ray](https://github.com/f4pga/prjxray),
 [nextpnr](https://github.com/YosysHQ/nextpnr) and
-[Yosys](https://github.com/YosysHQ/yosys); all credit for the tools belongs
-to their authors.
+[Yosys](https://github.com/YosysHQ/yosys). All credit for the tools
+belongs to their authors.
+
+Everyone who has contributed to this repository is in its history and in
+GitHub's list of contributors.
 
 This repository descends from
 [FPGAwars/tools-openxc7](https://github.com/FPGAwars/tools-openxc7) and
 [cavearr/toolchain-openxc7-releases](https://github.com/cavearr/toolchain-openxc7-releases),
-whose full history it carries, and is maintained by
-[Carlos Venegas (cavearr)](https://github.com/cavearr). The releases built
-before the move to openXC7 (November 2026), up to the stable `2026-11-19`,
-stay at
+and carries their full history.
+
+Releases up to the stable `2026-11-19`, built before the move to openXC7
+in November 2026, are at
 [cavearr/toolchain-openxc7-releases](https://github.com/cavearr/toolchain-openxc7-releases/releases).
 
 ## License
 
-GPL-3.0 (`LICENSE`). The packages include third-party tools and components,
-each under its own license.
+GPL-3.0 (see [`LICENSE`](LICENSE)). The packages include third-party tools
+and components, each under its own license.
