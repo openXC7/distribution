@@ -116,7 +116,20 @@ class TestPythonSanitization(unittest.TestCase):
             (sp_cache / "_sysconfigdata__linux_x86_64-linux-gnu.cpython-312.pyc").write_bytes(b"x")
             (sp / "keep.py").write_text("x = 1\n", encoding="utf-8")
 
-            sanitize_python_tree(pydir)
+            # Simulate read-only /nix/store permissions on dirs and files.
+            for p in (sub, stale_pyc, sp / "sitecustomize.py",
+                      sp_cache / "sitecustomize.cpython-312.pyc",
+                      sp / "_sysconfigdata__linux_x86_64-linux-gnu.py",
+                      sp_cache / "_sysconfigdata__linux_x86_64-linux-gnu.cpython-312.pyc"):
+                p.chmod(0o444)
+            for d in (pycache, sp_cache, sp, pydir):
+                d.chmod(0o555)
+            try:
+                sanitize_python_tree(pydir)
+            finally:
+                for d in (pydir, pycache, sp, sp_cache):
+                    if d.exists():
+                        d.chmod(0o755)
 
             got = sub.read_text(encoding="utf-8")
             self.assertIn("else '/bin/sh'", got)
@@ -164,6 +177,137 @@ class TestEnvironmentAndWindowsHygiene(unittest.TestCase):
         self.assertIn("sitecustomize.py", text)
         self.assertIn("_sysconfigdata__*.py", text)
         self.assertIn("sed -i '1s|^#!/nix/store/.*|#!/usr/bin/env python3|'", text)
+
+
+class TestHygieneGate(unittest.TestCase):
+
+    def _make_clean_pkg(self, root: Path, platform: str):
+        for d in ("bin", "lib/python3.12/site-packages/prjxray", "libexec", "share"):
+            (root / d).mkdir(parents=True, exist_ok=True)
+        (root / "BUILD-INFO.json").write_text("{}\n", encoding="utf-8")
+        (root / "libexec" / "fasm2frames").write_text(
+            "#!/usr/bin/env python3\nimport sys\n", encoding="utf-8"
+        )
+        (root / "libexec" / "bit2fasm").write_text(
+            "#!/usr/bin/env python3\nimport sys\n", encoding="utf-8"
+        )
+        (root / "lib/python3.12/site-packages/prjxray/lms_solver.py").write_text(
+            "#!/usr/bin/env python3\npass\n", encoding="utf-8"
+        )
+        if platform == "windows-amd64":
+            (root / "bin" / "fasm2frames.cmd").write_text(
+                "@echo off\r\n", encoding="utf-8"
+            )
+        else:
+            (root / "bin" / "fasm2frames").write_text(
+                "#!/usr/bin/env bash\nexec \"$release_topdir_abs\"/libexec/tabbypy3 \"$@\"\n",
+                encoding="utf-8",
+            )
+            (root / "lib/python3.12/subprocess.py").write_text(
+                "unix_shell = '/bin/sh'\n", encoding="utf-8"
+            )
+            # Allowlisted inert CPython stdlib files must pass.
+            (root / "lib/python3.12/_sysconfigdata__linux_x86_64-linux-gnu.py").write_text(
+                "build_time_vars = {'CC': '/nix/store/aaaa-gcc/bin/gcc'}\n",
+                encoding="utf-8",
+            )
+            (root / "lib/python3.12/mimetypes.py").write_text(
+                "knownfiles = ['/nix/store/bbbb-mailcap/etc/mime.types']\n",
+                encoding="utf-8",
+            )
+
+    def test_clean_packages_pass_all_platforms(self):
+        from pack.hygiene import check_package
+
+        for plat in ("linux-x86-64", "darwin-arm64", "windows-amd64"):
+            with tempfile.TemporaryDirectory() as tmp:
+                pkg = Path(tmp)
+                self._make_clean_pkg(pkg, plat)
+                errors = check_package(pkg, platform=plat, check_elf=False)
+                self.assertEqual(errors, [], f"{plat}: {errors}")
+
+    def test_catches_environment_hidden_files_and_nix_traces(self):
+        from pack.hygiene import check_package
+
+        with tempfile.TemporaryDirectory() as tmp:
+            pkg = Path(tmp)
+            self._make_clean_pkg(pkg, "linux-x86-64")
+            (pkg / "environment").write_text("export PATH=/tmp\n", encoding="utf-8")
+            (pkg / "bin" / ".fasm-wrapped").write_text("#!/usr/bin/env bash\n", encoding="utf-8")
+            (pkg / "libexec" / ".fasm-wrapped").write_text("#!/usr/bin/env python3\n", encoding="utf-8")
+            (pkg / "bin" / "fasm").write_text(
+                "#!/usr/bin/env bash\nexec /nix/store/aaaa-fasm/bin/.fasm-wrapped\n",
+                encoding="utf-8",
+            )
+            (pkg / "libexec" / "fasm2frames").write_text(
+                "#!/usr/bin/env python3\n#!/nix/store/bbbb-python3/bin/python3\n",
+                encoding="utf-8",
+            )
+            (pkg / "lib/python3.12/subprocess.py").write_text(
+                "unix_shell = '/nix/store/cccc-bash/bin/sh'\n", encoding="utf-8"
+            )
+            (pkg / "lib/python3.12/site-packages/sitecustomize.py").write_text(
+                "# nix hook\n", encoding="utf-8"
+            )
+            (pkg / "lib/python3.12/site-packages/_sysconfigdata__linux_x86_64-linux-gnu.py").write_text(
+                "x = '/nix/store/dddd/lib'\n", encoding="utf-8"
+            )
+            (pkg / "lib/python3.12/site-packages/prjxray/lms_solver.py").write_text(
+                "#!/nix/store/bbbb-python3/bin/python3\n", encoding="utf-8"
+            )
+            (pkg / "lib/python3.12/unallowlisted.py").write_text(
+                "p = '/nix/store/eeee-foo/bar'\n", encoding="utf-8"
+            )
+
+            errors = check_package(pkg, platform="linux-x86-64", check_elf=False)
+            joined = "\n".join(errors)
+            for expected in (
+                "unexpected root entries: environment",
+                "hidden entries in bin/: .fasm-wrapped",
+                "hidden entries in libexec/: .fasm-wrapped",
+                "build-host path in bin/fasm",
+                "build-host path in libexec/fasm2frames",
+                "build-host path in lib/python3.12/subprocess.py",
+                "sitecustomize.py present",
+                "_sysconfigdata__linux_x86_64-linux-gnu.py present",
+                "build-host path in lib/python3.12/site-packages/prjxray/lms_solver.py",
+                "build-host path in lib/python3.12/unallowlisted.py",
+            ):
+                self.assertIn(expected, joined)
+
+    def test_windows_rejects_stdlib_sysconfigdata_without_allowlist(self):
+        from pack.hygiene import check_package
+
+        with tempfile.TemporaryDirectory() as tmp:
+            pkg = Path(tmp)
+            self._make_clean_pkg(pkg, "windows-amd64")
+            (pkg / "lib/python3.12/site-packages/_sysconfigdata__linux_x86_64-linux-gnu.py").write_text(
+                "x = '/nix/store/aaaa/lib'\n", encoding="utf-8"
+            )
+            errors = check_package(pkg, platform="windows-amd64", check_elf=False)
+            self.assertTrue(any("_sysconfigdata__" in e for e in errors), errors)
+
+    def test_parse_loader_list_allows_packaged_interp_and_rejects_store_targets(self):
+        from pack.hygiene import parse_loader_list
+
+        clean = (
+            "\tlinux-vdso.so.1 (0x00007fff0000)\n"
+            "\tlibc.so.6 => /tmp/pkg/lib/openxc7/libc.so.6 (0x00007f000)\n"
+            "\t/nix/store/aaaa-glibc/lib/ld-linux-x86-64.so.2 => "
+            "/tmp/pkg/libexec/ld-linux-x86-64.so.2 (0x00007f100)\n"
+        )
+        self.assertEqual(parse_loader_list(clean, "/tmp/pkg/"), [])
+
+        bad = (
+            "\tlibfoo.so.1 => /nix/store/bbbb-foo/lib/libfoo.so.1 (0x00007f200)\n"
+            "\tlibbar.so.2 => not found\n"
+            "\tlibbaz.so.3 => /usr/lib/x86_64-linux-gnu/libbaz.so.3 (0x00007f300)\n"
+        )
+        errs = parse_loader_list(bad, "/tmp/pkg/")
+        self.assertEqual(len(errs), 3, errs)
+        self.assertIn("/nix/store", errs[0])
+        self.assertIn("not found", errs[1])
+        self.assertIn("outside package", errs[2])
 
 
 if __name__ == "__main__":

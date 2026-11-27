@@ -29,17 +29,20 @@
 # still has them; the document stays as it is. When the package already
 # ships its bins the flag is ignored.
 #
-# Checks: package layout, chipdb completeness vs chipdb-parts.json (one file
-# per die for the himbaechel engine), XILINX-PARTS-INVENTORY.json and its
-# agreement with the bins, the engine opening its chipdb for every built
-# part without --chipdb, --version == the rev recorded in
-# nix/, the PATH layout (apio#1116: no first-level file in lib/, no
-# shared library in bin/, tabbypy3 in libexec/ not bin/ on Linux,
+# Checks: package layout, root entries and no hidden files in bin/libexec,
+# build-host path hygiene (/nix/store, /build, user paths) across scripts,
+# site-packages, and ELF/Mach-O dependencies (with an explicit allowlist for
+# inert CPython stdlib build metadata), chipdb completeness vs
+# chipdb-parts.json (one file per die for the himbaechel engine),
+# XILINX-PARTS-INVENTORY.json and its agreement with the bins, the engine
+# opening its chipdb for every built part without --chipdb, --version == the
+# rev recorded in nix/, the PATH layout (apio#1116: no first-level file in
+# lib/, no shared library in bin/, tabbypy3 in libexec/ not bin/ on Linux,
 # private libraries in pack.PRIVATE_LIB),
 # platform extras on darwin (ad-hoc codesign of that directory + zero
-# residual /nix/store references), and the multi-part E2E
-# (e2e/run-parts.sh) against the extracted package, whose --report JSON
-# must carry fmax and utilization (what `apio report` reads).
+# residual /nix/store or build-host references in Mach-O load commands), and
+# the multi-part E2E (e2e/run-parts.sh) against the extracted package, whose
+# --report JSON must carry fmax and utilization (what `apio report` reads).
 #
 # A package published before carries the same document at its root: as
 # XILINX-PARTS-INVENTORY.json from the 2026-10-05 release ("legacy
@@ -230,6 +233,17 @@ if [ "$PLAT" = "linux-x86-64" ]; then
                 echo "library-path not $PRIVATE_LIB: ${w#"$PKG"/}" >&2
                 bad=1
             fi
+            if ! grep -q -- '--inhibit-rpath ""' "$w"; then
+                echo "wrapper missing --inhibit-rpath: ${w#"$PKG"/}" >&2
+                bad=1
+            fi
+            if ! grep -q -- '--inhibit-cache' "$w"; then
+                echo "wrapper missing --inhibit-cache: ${w#"$PKG"/}" >&2
+                bad=1
+            fi
+        elif ! grep -q '/libexec/tabbypy3' "$w"; then
+            echo "unexpected bin/ script (neither ld-linux nor tabbypy3 wrapper): ${w#"$PKG"/}" >&2
+            bad=1
         fi
     done < <(find "$PKG/bin" -maxdepth 1 -type f -print)
     [ "$bad" = 0 ] || fail "a Linux wrapper does not use libexec + $PRIVATE_LIB (apio#1116)"
@@ -378,6 +392,24 @@ if [ -n "$EXPECT_DATE" ]; then
     ok "$INDEX_FILE dated $EXPECT_DATE, like the package"
 fi
 
+# --- package hygiene: root entries, build-host paths, ELF deps --------------
+# Runs before accept-parts / E2E so a hygiene defect fails fast. Checks root
+# entries, hidden files in bin/libexec, build-host paths (/nix/store, /build,
+# user dirs) in scripts and Python trees (with an explicit allowlist for inert
+# CPython stdlib build metadata), and on Linux checks every ELF's DT_NEEDED,
+# DT_RPATH, and packaged-loader resolution.
+HYGIENE_ARGS=(--platform "$PLAT")
+if [ -n "$INDEX_NOTE" ] && [ -z "$EXPECT_DATE" ]; then
+    HYGIENE_ARGS+=(--allow-legacy-root "$INDEX_REL")
+fi
+if PYTHONPATH="$REPO_ROOT${PYTHONPATH:+:$PYTHONPATH}" \
+    python3 -m pack.hygiene "$PKG" "${HYGIENE_ARGS[@]}"
+then
+    ok "hygiene: root entries, scripts, and dependencies clean ($PLAT)"
+else
+    fail "package hygiene check failed (see errors above)"
+fi
+
 # --- copy the bins into a tools-only tree before the E2E --------------------
 if [ "$TOOLS_ONLY" = 1 ]; then
     rm -f "$CHIPDB_PKG/README.txt"
@@ -468,8 +500,7 @@ PY
 else
     [ -f "$PKG/bin/xc7pll" ]       || fail "xc7pll missing from bin/"
     [ -f "$PKG/libexec/xc7pll" ]   || fail "xc7pll missing from libexec/"
-    # bin/ scripts must not ask PATH for a Python. libexec shebangs are
-    # unused: the wrapper execs the package interpreter on the script.
+    # bin/ scripts must not ask PATH for a Python.
     shebad=0
     while IFS= read -r w; do
         [ -n "$w" ] || continue
@@ -542,22 +573,33 @@ if [ "$PLAT" = "darwin-arm64" ]; then
     done < <(find "$PKG/libexec" -maxdepth 1 -type f -print)
     ok "LC_RPATH of libexec Mach-O files is $WANT_RPATH (apio#1116)"
     # Relocation check: the Mach-O LOAD COMMANDS (linked dylibs + rpaths)
-    # must never point at /nix/store. Inert strings inside binaries or stale
-    # shebang lines in libexec python scripts are expected and harmless (the
-    # scripts are always invoked via an explicit python). The private
-    # libraries sit under lib/, so the recursive find still sees them.
+    # must never point at /nix/store or other build-host paths. Inert debug
+    # strings inside binaries are harmless. The private libraries sit under
+    # lib/, so the recursive find still sees them.
     BAD=0
+    BUILD_HOST_MACH_RE='/nix/store|/build/|/Users/|/private/tmp/|/var/folders/'
     while IFS= read -r f; do
         file -b "$f" | grep -q 'Mach-O' || continue
-        if otool -L "$f" 2>/dev/null | grep -q '/nix/store' || \
-           otool -l "$f" 2>/dev/null | grep -A2 LC_RPATH | grep -q '/nix/store'; then
+        if otool -L "$f" 2>/dev/null | tail -n +2 | grep -Eq "$BUILD_HOST_MACH_RE" || \
+           otool -l "$f" 2>/dev/null | grep -A2 LC_RPATH | grep -Eq "$BUILD_HOST_MACH_RE"; then
             echo "store-linked: $f" >&2
             BAD=1
         fi
     done < <({ find "$PKG/bin" "$PKG/libexec" "$PKG/$PRIVATE_LIB" -maxdepth 1 -type f
                find "$PKG/lib" -name '*.so' -o -name '*.dylib'; } 2>/dev/null | sort -u)
-    [ "$BAD" = 0 ] || fail "Mach-O load commands still reference /nix/store (relocation incomplete)"
-    ok "relocation: no /nix/store in any Mach-O load command"
+    [ "$BAD" = 0 ] || fail "Mach-O load commands still reference build-host paths (relocation incomplete)"
+    ok "relocation: no build-host path in any Mach-O load command"
+    # Every bin/ wrapper on macOS must exec a sibling in libexec/.
+    wbad=0
+    while IFS= read -r w; do
+        [ -n "$w" ] || continue
+        if ! grep -q 'exec "\$release_topdir_abs"/libexec/' "$w"; then
+            echo "unexpected macOS bin/ script: ${w#"$PKG"/}" >&2
+            wbad=1
+        fi
+    done < <(find "$PKG/bin" -maxdepth 1 -type f -print)
+    [ "$wbad" = 0 ] || fail "a macOS bin/ wrapper does not exec libexec/"
+    ok "macOS bin/ wrappers exec libexec/ directly"
 fi
 
 # --- E2E: the real bar -------------------------------------------------------

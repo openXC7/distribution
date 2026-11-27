@@ -151,6 +151,18 @@ jobs:
           bash scripts/validate-package.sh "${{ steps.pack.outputs.tarball }}" \
             --expect-date "${{ steps.d.outputs.dateid }}"
 
+      # L1 runs on the build runner, which still has /nix/store mounted from
+      # the Nix installer step above. Run every tool in bin/ and a short E2E
+      # chain inside a plain Ubuntu container with no /nix so any lingering
+      # store reference fails here.
+      - name: Verify the tarball in a container without Nix
+        run: |
+          docker run --rm \
+            -v "$PWD:/work:ro" \
+            -v "$HOME/.local/oss-cad-suite:/suite:ro" \
+            ubuntu:22.04 \
+            bash /work/scripts/verify-no-nix.sh "/work/${{ steps.pack.outputs.tarball }}" /suite /work
+
       # Same environment as L1 (the user env): the baselines carry the tool
       # versions they were recorded with, so a different yosys would drown
       # the report in version-mismatch warnings.
