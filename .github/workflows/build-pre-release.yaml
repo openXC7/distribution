@@ -36,17 +36,17 @@ on:
     - cron: "0 0 * * *"      # daily, like the other FPGAwars libraries
   workflow_dispatch:
     # To rebuild an existing tag: mark it pre-release first, never
-    # delete it — see README, Rebuilding today's tag.
+    # delete it — see MAINTAINING.md, Rebuilding today's tag.
     inputs:
       date:
-        description: "Release date YYYY-MM-DD (default: today, UTC). To rebuild an existing tag: mark it pre-release first, never delete it — see README, Rebuilding today's tag"
+        description: "Release date YYYY-MM-DD (default: today, UTC). To rebuild an existing tag: mark it pre-release first, never delete it — see MAINTAINING.md, Rebuilding today's tag"
         required: false
 
 # THE one place that names the yosys: the YosysHQ/oss-cad-suite-build release
 # every job installs and validates against. apio's `oss-cad-suite` package
 # repackages one such release, and apio checks at run time that both packages
-# name the same tag, so a bump is agreed with its maintainer (README, Bumping
-# yosys). Nothing else states it: build-info.sh derives the package's
+# name the same tag, so a bump is agreed with its maintainer (MAINTAINING.md,
+# Bumping yosys). Nothing else states it: build-info.sh derives the package's
 # "yosys-release-tag" (apio#927) from the installed suite.
 env:
   YOSYS_RELEASE_TAG: "2026-11-22"
@@ -104,7 +104,7 @@ jobs:
       # just-check does not delete; a same-tag pre-release is replaced later,
       # in the pre-release job, after every platform is green (~50 s window).
       # To rebuild a stable tag: mark it pre-release first, never delete it
-      # — see README, Rebuilding today's tag. The existence messages come
+      # — see MAINTAINING.md, Rebuilding today's tag. The existence messages come
       # from the ensure-no-conflicting-release action.
       - name: Ensure no conflicting release (early, just-check)
         uses: ./.github/actions/ensure-no-conflicting-release
@@ -184,7 +184,7 @@ jobs:
           tag-prefix: ""
 
       # This delete is the start of the ~50 s publish window; do not delete
-      # the release by hand before dispatching — see README, Rebuilding
+      # the release by hand before dispatching — see MAINTAINING.md, Rebuilding
       # today's tag.
       - name: Ensure no conflicting release (delete same-tag pre-release, fail on stable)
         uses: ./.github/actions/ensure-no-conflicting-release

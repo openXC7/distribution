@@ -251,8 +251,9 @@ def body(info, per_package, main_revisions=None, reports=None, known_issues=None
         "xc7frames2bit --part_file $DB/xc7a35tcsg324-1/part.yaml \\",
         "  --part_name xc7a35tcsg324-1 --frm_file top.frames --output_file top.bit",
         "```",
-        "On Windows, `fasm2frames` runs with the Python of that oss-cad-suite,",
-        "so its `bin` must be on the PATH as well.",
+        "On Windows, `fasm2frames`, `bit2fasm` and `xc7pll` run with the Python",
+        "of that oss-cad-suite (`python3.exe` lives in its `lib` directory), so",
+        "both its `bin` and `lib` must be on the PATH as well.",
         "",
     ]
     lines += [

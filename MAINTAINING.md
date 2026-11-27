@@ -25,7 +25,6 @@ how to use it, see the [README](README.md).
 | `e2e/` | The end-to-end run over every part of the manifest |
 | `regress/` | The regression suite: tests, baselines and locked third-party demos |
 | `example/`, `config/basys3.xdc` | The Basys 3 design that the Windows end-to-end check builds |
-| `config/environment` | A shell script, copied to the root of the Linux and macOS packages, that puts the package's `bin` on the `PATH` when sourced |
 | `.github/workflows/`, `.github/actions/` | CI and the release actions |
 | `spike/` | Reference recipes from the Windows port and the Mach-O relocation experiment |
 
@@ -128,7 +127,13 @@ scripts/validate-package.sh <tools-only-tree-or-tarball> --chipdb-dir <bins>
 
 It checks:
 
-- the layout of the package;
+- the layout of the package, its root entries (`BUILD-INFO.json`, `bin`,
+  `lib`, `libexec`, `share`), and that `bin/` and `libexec/` carry no
+  hidden files;
+- that scripts, `site-packages/`, bundled `subprocess.py`, and ELF/Mach-O
+  dependencies carry no build-host paths (`/nix/store`, `/build`, user
+  directories), with an explicit allowlist in `pack/hygiene.py` for inert
+  CPython stdlib build metadata;
 - that the chipdb directory holds one file for the die of every built
   part, and no other;
 - that `chipdb-id.txt` matches the inventory's `chipdb-id`, and that the
@@ -138,9 +143,15 @@ It checks:
 - that `--version` of the packaged `nextpnr-xilinx` matches the revision
   in `nix/revisions.json`;
 - on macOS, the ad-hoc signature, and that no Mach-O file still points
-  into `/nix/store`;
+  into `/nix/store` or another build-host path;
 - an **end-to-end run for every part of the manifest**
   (`e2e/run-parts.sh`).
+
+Because the build runner still has `/nix/store` mounted, `linux-package.yml`
+also runs `scripts/verify-no-nix.sh` inside a plain `ubuntu:22.04` container
+with no `/nix`: it extracts the tarball, exercises every executable in `bin/`,
+checks bundled Python `subprocess(shell=True)`, and builds a bitstream
+end-to-end.
 
 The end-to-end run takes a design from synthesis to a bitstream. Its
 `--report` must carry fmax and utilisation. `fasm2frames` must not print a
@@ -246,7 +257,7 @@ revision in the file.
 | `build-pre-release.yaml` | Every day at 00:00 UTC, and on dispatch: the chipdb once, the three platforms in parallel, then the dated pre-release |
 | `build-upstream-nightly.yaml` | Every day at 02:00 UTC, and on dispatch: the same steps over the newest code of every openXC7 repository, L2 in report mode, then the `upstream-<date>` pre-release |
 | `chipdb.yml` | Generates the chipdb, one file per die, three at a time under a memory budget. Writes the identity stamp and the parts inventory |
-| `linux-package.yml`, `darwin-package.yml`, `windows-package.yml` | Build one platform's package with those chipdb files inside, then run L1 and L2 (Windows under wine) |
+| `linux-package.yml`, `darwin-package.yml`, `windows-package.yml` | Build one platform's package with those chipdb files inside, then run L1 (plus the container check without Nix on Linux) and L2 (Windows under wine) |
 | `make-pre-release-stable.yaml` | By hand: checks a release again (`scripts/asset-check.sh --full`) and marks it stable. Also makes it latest when asked |
 
 The platform and chipdb workflows can only be called by another workflow.

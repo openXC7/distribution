@@ -403,6 +403,9 @@ name and location, and holds the validator every check here uses.
 
 ### Package layout notes
 
+- Every platform package has the same five entries at its root: `bin/`,
+  `lib/`, `libexec/`, `share/` and `BUILD-INFO.json`. There is no
+  `environment` script to source: put `bin/` on your `PATH`.
 - On Linux and macOS, the shared libraries are in `lib/openxc7/`. `lib/`
   itself holds only directories, so a `PATH` that includes `lib/` picks
   up no file from it.

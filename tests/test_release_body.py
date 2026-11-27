@@ -190,6 +190,12 @@ class ComposedBodyTests(unittest.TestCase):
         self.assertIn("(schema 8) names no chipdb file", body)
         self.assertIn("share/nextpnr/himbaechel/xilinx/", body)
 
+    def test_windows_manual_install_names_suite_bin_and_lib(self):
+        """oss-cad-suite ships python3.exe in lib/, so Windows PATH needs both."""
+        _, body, _ = compose()
+        self.assertIn("`python3.exe` lives in its `lib` directory", body)
+        self.assertIn("both its `bin` and `lib` must be on the PATH as well", body)
+
     def test_it_gives_every_revision_and_the_stamp(self):
         _, body, _ = compose()
         self.assertIn("openXC7/nextpnr@c68c13582e97", body)
