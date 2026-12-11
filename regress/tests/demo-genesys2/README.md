@@ -1,9 +1,15 @@
 # demo-genesys2 — kintex7 HP differential clock, positive
 
 **Status (2026-11-24): the tripwire has tripped.** The design routes and
-`fasm2frames` writes the bitstream. The FASM carries `IBUFDS_BANK_GLUE`,
-`LVDS_SSTL12_SSTL135_SSTL15.IN_DIFF` and `SSTL12_SSTL135_SSTL15.IN_DIFF`,
-the features that used to be rejected.
+`fasm2frames` writes the bitstream. The FASM carries
+`LVDS_SSTL12_SSTL135_SSTL15.IN_DIFF`, the receiver feature that used to be
+rejected.
+
+**`IBUFDS_BANK_GLUE` is not expected (2026-12-11).** It is the 100 ohm
+`DIFF_TERM` of an LVDS pair, and this design does not set `DIFF_TERM`.
+An engine before openXC7/nextpnr#295 writes it on every HP differential
+input; with that change it is written only when asked, as Vivado does.
+The test holds with either engine.
 
 ## The gap, closed
 

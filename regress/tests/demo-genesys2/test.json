@@ -22,10 +22,8 @@
     "primitives": { "FDRE": ">=20", "IBUFDS": 1 },
     "artifacts": ["bitstream"],
     "fasm_contains": [
-      "IBUFDS_BANK_GLUE",
-      "LVDS_SSTL12_SSTL135_SSTL15\\.IN_DIFF",
-      "SSTL12_SSTL135_SSTL15\\.IN_DIFF"
+      "LVDS_SSTL12_SSTL135_SSTL15\\.IN_DIFF"
     ]
   },
-  "why": "Was the kintex7 tripwire. fasm2frames used to reject RIOB18 IBUFDS_BANK_GLUE and the IN_DIFF / IN_ONLY features, so the family left the manifest on 2026-08-05. With the k325 chipdb those lines assemble and the bitstream is written, so the guard has tripped and this is a positive test."
+  "why": "Was the kintex7 tripwire. fasm2frames used to reject RIOB18 IBUFDS_BANK_GLUE and the IN_DIFF / IN_ONLY features, so the family left the manifest on 2026-08-05. With the k325 chipdb those lines assemble and the bitstream is written, so the guard has tripped and this is a positive test. IBUFDS_BANK_GLUE is the 100 ohm DIFF_TERM of an LVDS pair, and this design does not set DIFF_TERM: an engine with openXC7/nextpnr#295 writes it only when asked, so the test does not expect it."
 }
