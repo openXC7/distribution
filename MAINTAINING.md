@@ -178,8 +178,15 @@ router time.
 - A drift beyond tolerance fails the gate.
 - A clocked design whose `--report` carries no fmax fails too. That is the
   number `apio report` reads.
-- `--report-only` lists the drift (status `DRIFT`) without failing. The
-  upstream nightly runs it that way.
+- `--report-only` lists the drift (status `DRIFT`) without failing. Both
+  release lines run it that way: the dated line turns the report into the
+  `l2-state` and `l2-drift` checks of `VALIDATION.json`
+  (`scripts/validation.py`), the upstream nightly into its text.
+
+The baselines were recorded with one yosys, the **reference yosys**: the
+oss-cad-suite release in `regress/lock.json` (`oss-cad-suite.release`).
+A dated release is validated with the suite of its own date, so its
+drift against the baselines is the drift of that yosys.
 
 ```bash
 scripts/fetch-demos.sh                     # third-party sources at their locked revision
@@ -229,23 +236,28 @@ revision in the file.
 | prjxray-db | `prjxray-db` | The chipdb identity changes, and every die is generated again. Run the full flow on every part whose data changed |
 | prjxray | `prjxray` | The file is part of the chipdb identity, so the chipdb files are generated again (byte for byte the same). L1 and L2 must not change |
 | fasm | `fasm` | As for prjxray |
-| yosys | `YOSYS_RELEASE_TAG` in `.github/workflows/build-pre-release.yaml` | See below |
+| yosys | nothing: each dated release pairs with the YosysHQ release of its date | See below |
 
-### Bumping yosys
+Bump one component at a time, with the reference yosys: dispatch
+`build-pre-release` on the bump branch with `date` set to the reference
+release of `regress/lock.json`. The drift it reports is then the bump's
+alone.
 
-1. Set `YOSYS_RELEASE_TAG` to the YosysHQ oss-cad-suite release to test
-   against. It is the only place the tag is written.
-   `scripts/ci-install-oss-cad-suite.sh` installs it by that tag.
-   It has no default, and it refuses a suite on disk that is another
-   release. `scripts/build-info.sh` reads the package's
-   `yosys-release-tag` from the installed suite.
-2. Dispatch `build-pre-release` on the branch.
-3. If the new yosys synthesises differently, L2 fails on metric drift.
-   That is the gate working. Review the drift. Then record the new numbers
-   with `scripts/regress-baseline-from-report.py`, from the
-   `regress-report-<platform>` artifacts of that run.
-4. A consumer that checks the tag, such as apio, has to move its own
-   yosys to the same release. Agree the bump with it first.
+### Moving the reference yosys
+
+The dated line follows YosysHQ by itself. What stays fixed is the
+reference yosys, the release the baselines were recorded with
+(`regress/lock.json`, `oss-cad-suite.release`); `test.yaml` runs the
+Windows launchers with it. Move it when the drift of new dates has become
+noise:
+
+1. On a branch, set `oss-cad-suite.release` to the new reference date.
+2. Dispatch `build-pre-release` on the branch with that `date`. A branch
+   publishes nothing.
+3. Review the drift in its `regress-report-<platform>` artifacts, then
+   record the new numbers with `scripts/regress-baseline-from-report.py`
+   from those artifacts, for the three platforms.
+4. Commit the lock and the baselines together.
 
 ## Releases
 
@@ -254,11 +266,13 @@ revision in the file.
 | Workflow | What it does |
 |---|---|
 | `test.yaml` | On every commit: builds nextpnr-xilinx, prjxray and fasm on Linux and macOS, and the Windows tools tree cross-compiled from Linux. Runs the launchers on a real Windows runner. Runs the static checks |
-| `build-pre-release.yaml` | Every day at 00:00 UTC, and on dispatch: the chipdb once, the three platforms in parallel, then the dated pre-release |
+| `build-pre-release.yaml` | Every four hours, and on dispatch: pairs with the newest YosysHQ oss-cad-suite release; when there is one to build, the chipdb once, the three platforms in parallel, the launchers on Windows, then the dated pre-release with its `VALIDATION.json` |
 | `build-upstream-nightly.yaml` | Every day at 02:00 UTC, and on dispatch: the same steps over the newest code of every openXC7 repository, L2 in report mode, then the `upstream-<date>` pre-release |
 | `chipdb.yml` | Generates the chipdb, one file per die, three at a time under a memory budget. Writes the identity stamp and the parts inventory |
 | `linux-package.yml`, `darwin-package.yml`, `windows-package.yml` | Build one platform's package with those chipdb files inside, then run L1 (plus the container check without Nix on Linux) and L2 (Windows under wine) |
-| `make-pre-release-stable.yaml` | By hand: checks a release again (`scripts/asset-check.sh --full`) and marks it stable. Also makes it latest when asked |
+| `make-pre-release-stable.yaml` | By hand: refuses a release whose verdict is fail, checks it again (`scripts/asset-check.sh --full`) and marks it stable. Also makes it latest when asked |
+| `revise-validation.yaml` | By hand: lowers the verdict of a dated release, with a reason |
+| `windows-native.yml` | The launchers on a real Windows runner; called by `test.yaml` (reference yosys) and `build-pre-release` (the release's yosys) |
 
 The platform and chipdb workflows can only be called by another workflow.
 `build-pre-release.yaml` starts the dated line, and
@@ -267,16 +281,63 @@ any branch, dispatch `build-pre-release.yaml` on that branch.
 
 ### The dated line
 
-Every day, `build-pre-release` publishes a **pre-release** whose tag is
-the UTC date, such as `2026-11-27`. It publishes only after every platform
-is green.
+Each release of YosysHQ's oss-cad-suite gets a dated release here, with
+the same date `D`, built from `main` and validated with the suite `D`
+(README, Dates). It is published **whatever the validation found**, with
+`VALIDATION.json` and the verdict on the first line of its text; a
+`fail` also goes into the title, and the run then ends red after
+publishing. Only a package that does not build stops the release.
 
-It carries six assets: the three tarballs, `XILINX-PARTS-INVENTORY.json`,
-`BUILD-INFO.json` and `SHA256SUMS`. The README describes them under
-[The release contract](README.md#for-packagers-the-release-contract).
+`scripts/yosys-pairing.py choose` decides what each run does:
+
+1. `D` is the newest YosysHQ release published so far.
+2. If one of the three suites (`linux-x64`, `darwin-arm64`,
+   `windows-x64`) is not on `D` yet, wait: YosysHQ uploads them one by one,
+   up to 9.5 hours apart, and some never come. After 12 hours `D` is built
+   anyway, and the checks that need the missing suite say `not-validated`.
+3. If this repository already has `D` with a `VALIDATION.json`, or as a
+   stable release, nothing to do. A pre-release `D` from before the pairing
+   is replaced.
+4. If two runs on `main` already failed since `D` was published, stop: it
+   is not retried until the next YosysHQ release, or a dispatch.
+5. Otherwise, build `D`.
+
+It carries seven assets: the three tarballs, `XILINX-PARTS-INVENTORY.json`,
+`BUILD-INFO.json`, `SHA256SUMS` and `VALIDATION.json`. The README describes
+them under [The release contract](README.md#for-packagers-the-release-contract).
 
 `scripts/asset-check.sh <tag>` checks a published release against the
-naming rule. Only the newest five dated pre-releases are kept.
+naming rule. Every dated release is kept.
+
+The pairing starts with the first YosysHQ release after it reached `main`.
+The dated releases before it were built every night with oss-cad-suite
+`2026-11-22` and carry no `VALIDATION.json`.
+
+### Schedule
+
+`build-pre-release` runs every four hours, at minute 17. GitHub starts
+scheduled runs late: for this repository's daily runs at 00:00 and 02:00
+since September 2026 the median delay was 5.5 hours, and the longest 22
+hours. YosysHQ publishes at any hour, and one release came 1.6 hours after
+the one before. Replayed over the YosysHQ releases since September, one run
+a day would have left out several dates; one every four hours left out only
+the date that the next release replaced 1.6 hours later. Most runs find
+nothing to build and end in about a minute.
+
+A date that fails twice is not retried: on a bad day that is two full
+builds and then a minute every four hours.
+
+### Lowering a verdict
+
+A problem found after a date was published (a user report, a board test)
+is recorded on that date: dispatch `revise-validation.yaml` with the tag,
+the new verdict (`warn` or `fail`) and the reason. It appends the revision
+to `VALIDATION.json`, uploads it again, and rewrites the first line of the
+text and, for a `fail`, the title.
+
+It only lowers a verdict. To raise one, validate again (Rebuilding a date).
+It refuses to set `fail` on the latest release: move `latest` to another
+date first (`make-pre-release-stable` with `latest`).
 
 ### The upstream line
 
@@ -290,7 +351,11 @@ of the default branch of four repositories:
 
 It writes those revisions into `nix/revisions.json` and commits that on a
 branch `upstream/<date>`. It builds that commit through the same steps,
-with the same yosys.
+with the newest YosysHQ release that has the three suites, and its text
+names it. Its drift against the baselines therefore mixes the newest
+openXC7 code with the newest yosys; to see one factor, dispatch
+`build-pre-release` on a bump branch with the reference yosys (Bumping a
+component).
 
 L1 and the end-to-end run gate as on the dated line. L2 runs with
 `--report-only`: the drift against the dated line's baselines goes into
@@ -319,22 +384,26 @@ Before a stable release, update `KNOWN-ISSUES.md`.
 `scripts/release-body.py` copies it into the release text, and leaves the
 section out when the file holds nothing but comments.
 
-### Rebuilding today's tag
+### Rebuilding a date
 
-`build-pre-release` replaces a same-tag **pre-release** only at the end of
-the run, after every platform is green. The tag points at nothing for
-about 50 seconds.
-
-Do not delete the release by hand before dispatching. That leaves the tag
-pointing at nothing for hours.
+A rebuild is a deliberate act, by hand. It validates again and publishes a
+new `VALIDATION.json` with an empty `revisions` list: the old record
+described the old packages.
 
 1. If the release is stable, mark it as a pre-release first. A stable tag
    makes the run fail on purpose. If it is a pre-release, leave it.
-2. Dispatch `build-pre-release.yaml` with that date.
-3. When the run is green, mark it stable again with
-   `make-pre-release-stable.yaml`, if it was stable.
+2. Dispatch `build-pre-release.yaml` on `main` with that `date`. It
+   replaces the pre-release only at the end of the run, after every package
+   is built: the tag points at nothing for about 50 seconds.
+3. If it was stable, promote it again with `make-pre-release-stable.yaml`.
 
-Never delete `latest`, nor a release that a consumer names.
+Do not delete the release by hand before dispatching: that leaves the tag
+pointing at nothing for hours. Never delete `latest`, nor a release that a
+consumer names.
+
+A dispatch on any other branch builds and validates and publishes nothing:
+`VALIDATION.json` and the release text it would have published are the
+`release-preview` artifact of the run.
 
 ### Running the workflows on a fork
 

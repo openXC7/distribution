@@ -14,10 +14,13 @@ scripts/regress.sh <package> --tier 1 --markdown report.md
 scripts/regress.sh <package> --update-baseline  # record new reference values
 ```
 
-Needs `yosys` on PATH, from the oss-cad-suite the CI installs (`YOSYS_RELEASE_TAG` in
-`build-pre-release.yaml`) — the same yosys apio installs, so the numbers describe what users
-actually get. The yosys a baseline was recorded with is the `env.yosys` of each of its entries
-(the harness prints it), so a yosys change surfaces as drift, by design.
+Needs `yosys` on PATH, from an oss-cad-suite release — the same yosys apio installs, so the
+numbers describe what users actually get. The baselines were recorded with the reference
+release, `oss-cad-suite.release` in `lock.json`; a dated release is validated with the suite
+of its own date. The yosys a baseline was recorded with is the `env.yosys` of each of its
+entries (the harness prints it), so a yosys change surfaces as drift, by design: the dated
+line reads that drift into the `l2-drift` check of its `VALIDATION.json`
+(`scripts/validation.py`).
 
 ## Adding a test
 

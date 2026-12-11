@@ -117,11 +117,13 @@ always a stable release.
 
 The other releases are:
 
-- **Dated pre-releases** (tag `YYYY-MM-DD`): built every night. Only the
-  newest five are kept.
+- **Dated releases** (tag `YYYY-MM-DD`): one for every release of
+  [YosysHQ's oss-cad-suite](https://github.com/YosysHQ/oss-cad-suite-build),
+  with the same date (see [Dates](#dates)). They start as pre-releases,
+  and every one is kept.
 - **Upstream builds** (tag `upstream-YYYY-MM-DD`): built every night from
   the newest code of every openXC7 repository. They are for following the
-  project, not for real work.
+  project, not for real work. Only the newest five are kept.
 
 ### The yosys you need
 
@@ -136,6 +138,9 @@ Each release is tested with one oss-cad-suite release, and names it:
 
 Use that release. Place and route depends on the netlist that yosys
 writes, and another yosys may write a different one.
+
+A dated release is tested with the oss-cad-suite of **its own date**: the
+packages of `2026-12-20` here and of `2026-12-20` at YosysHQ go together.
 
 ### Linux and macOS
 
@@ -313,9 +318,88 @@ Known issues of a release are listed in its release text. They come from
 Anything that can download a GitHub release asset can use these releases.
 Nothing here depends on a particular consumer.
 
+### Dates
+
+YosysHQ publishes an oss-cad-suite release almost every day, at any hour.
+For each one, this repository builds the toolchain from its `main` branch,
+validates it with that suite on the three platforms, and publishes it
+under the same date. So:
+
+- the tag `D` here means "validated with YosysHQ oss-cad-suite `D`", and
+  every package of `D` names `D` as its `yosys-release-tag`;
+- a date YosysHQ skipped has no release here either (there is no
+  `2026-11-13`), and a date can be missing when YosysHQ published the next
+  release before this one was built;
+- the release appears a few hours after YosysHQ's: it waits up to 12 hours
+  for the three suites it is validated with;
+- **every dated release is kept**, as YosysHQ keeps every one of its own.
+  A client can stay on a date for as long as it likes;
+- a dated release is published **whatever its validation found**. Read its
+  verdict before you move to a date: the first line of the release text,
+  and `VALIDATION.json`.
+
+The dated releases before the first paired one were built every night
+with oss-cad-suite `2026-11-22`; they carry no `VALIDATION.json`, and
+their `yosys-release-tag` is `2026-11-22`, not their own date.
+
+### Reading VALIDATION.json
+
+Each dated release from the first paired one on carries
+`VALIDATION.json`. It is not listed in `SHA256SUMS`, because a maintainer
+may lower its verdict after the release is published.
+
+```json
+{
+  "schema": 1,
+  "release-tag": "2026-12-20",
+  "yosys-release-tag": "2026-12-20",
+  "verdict": "warn",
+  "reason": "windows-amd64 windows-native: YosysHQ 2026-12-20 has no windows-x64 suite",
+  "checks": {
+    "linux-x86-64": {
+      "l1":       {"result": "pass", "summary": "package gate: passed"},
+      "e2e":      {"result": "pass", "summary": "end-to-end run over the manifest: passed"},
+      "l2-state": {"result": "pass", "summary": "119 runs held their expectations"},
+      "l2-drift": {"result": "pass", "summary": "every metric within the tolerances of the suite"}
+    },
+    "darwin-arm64": {"...": "..."},
+    "windows-amd64": {"...": "...", "windows-native": {"result": "not-validated", "summary": "..."}}
+  },
+  "run": "https://github.com/openXC7/distribution/actions/runs/<id>",
+  "checked-at": "2026-12-20T19:40:00Z",
+  "revisions": [
+    {"date": "2026-12-22T10:00:00Z", "verdict": "fail", "reason": "...", "by": "<user>"}
+  ]
+}
+```
+
+- `verdict` is the one to read: **`pass`**, **`warn`** or **`fail`**,
+  with `reason`, one line. It is the current verdict, after any revision.
+- **fail**: a check failed. The package gate (`l1`), the end-to-end run
+  (`e2e`), the launchers on a real Windows machine (`windows-native`), or
+  a regression test that broke its flow or an expectation (`l2-state`),
+  or a metric of the regression suite that moved beyond wide bounds
+  (`l2-drift`: fmax 10 % worse, or 30 % more LUTs, flip-flops, block RAMs
+  or DSPs).
+- **warn**: nothing failed, but a metric moved beyond the suite's own
+  tolerances (fmax 5 % worse, 20 % more of a resource), or by more than
+  20 % for the better, or a check could not run (`not-validated`, for
+  example when YosysHQ published no suite for a platform).
+- **pass**: everything else.
+- `checks` has a `result` (`pass`, `warn`, `fail` or `not-validated`) and a
+  one-line `summary` for every check of every platform.
+- `revisions` lists each time a maintainer lowered the verdict after
+  publication: when, to what, why and who. A verdict is never raised; a
+  release that deserves better is validated again.
+
+A client that wants only what passed takes the newest date whose
+`verdict` is `pass`. The repository's **latest** release never has the
+verdict `fail`.
+
 ### Assets
 
-Each release has six assets:
+Each release has six assets, and a dated release since the pairing a
+seventh, `VALIDATION.json` (above):
 
 | Asset | What it is |
 |---|---|
@@ -325,35 +409,39 @@ Each release has six assets:
 | `XILINX-PARTS-INVENTORY.json` | The parts inventory, the same document every package carries |
 | `BUILD-INFO.json` | What the three packages share (revisions, yosys tag, chipdb identity, commit, run), plus each package's file name and build time |
 | `SHA256SUMS` | The SHA-256 of the other five assets |
+| `VALIDATION.json` | Dated releases since the pairing: how the validation went and its verdict ([Reading VALIDATION.json](#reading-validationjson)). Not in `SHA256SUMS` |
 
 ### Naming
 
 Every name comes from the tag. Tag `2026-11-27` gives the assets
-`openxc7-toolchain-<platform>-20261127.tgz` at that release. The tag is
-the UTC date of the run that built the release.
+`openxc7-toolchain-<platform>-20261127.tgz` at that release. The tag of a
+dated release is the date of the YosysHQ oss-cad-suite release it is paired
+with ([Dates](#dates)); before the pairing it was the UTC date of the run
+that built it.
 
 An upstream build, tag `upstream-2026-11-27`, has the same six assets,
 named by the same date.
 
 ### Stable and latest
 
-- A dated release starts as a pre-release. Only the newest five dated
-  pre-releases are kept; the upstream builds keep their own five.
-- A release is kept by marking it **stable**. The
-  `make-pre-release-stable` workflow checks every asset again before it
-  does that.
+- A dated release starts as a pre-release. Every dated release is kept;
+  the upstream builds keep their newest five.
+- A release is marked **stable** by hand. The `make-pre-release-stable`
+  workflow checks every asset again before it does that, and refuses a
+  release whose verdict is `fail`.
 - **Latest** is a separate choice, made by hand. It is always the newest
-  release a consumer should use.
+  release a consumer should use, and never one whose verdict is `fail`.
 - Upstream builds are never stable and never latest.
 
-Name a stable release in your configuration. A pre-release disappears
-after five newer ones.
+A dated pre-release is not deleted, so a consumer can name any date;
+naming a stable one means a maintainer tried it.
 
 ### The yosys tag
 
 Each release names the oss-cad-suite release it was tested with, as
 described in [The yosys you need](#the-yosys-you-need). A consumer that
-installs yosys too should install that release.
+installs yosys too should install that release. Since the pairing that is
+the release of the same date.
 
 ### The parts inventory
 
