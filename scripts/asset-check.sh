@@ -37,6 +37,10 @@
 # three packages). A current release's manifest lists the six assets
 # above and nothing else.
 #
+# VALIDATION.json, when the release has it (the paired dated line, from its
+# first date on): readable, schema 1, this release-tag, a known verdict. It
+# is not in SHA256SUMS (a maintainer may lower the verdict later).
+#
 # BUILD-INFO.json is published alongside them since apio#1009: the identity
 # of this build -- toolchain revisions, oss-cad-suite tag, chipdb identity,
 # the commit and the run -- readable without downloading a 100 MB package,
@@ -345,6 +349,52 @@ def check_build_info():
 
 has_build_info = check_build_info()
 
+
+# ---------------------------------------------------------------------------
+# The validation record (VALIDATION.json, scripts/validation.py): a dated
+# release of the paired line publishes it, and a client reads it before it
+# moves to a date. Not in SHA256SUMS: a maintainer may lower the verdict.
+# ---------------------------------------------------------------------------
+VALIDATION = "VALIDATION.json"
+
+
+def check_validation():
+    """Validate the published record; None when the release has none."""
+    try:
+        with request(f"{base}/{VALIDATION}") as resp:
+            raw = resp.read()
+    except urllib.error.HTTPError as exc:
+        if exc.code != 404:
+            raise
+        print(f"— {VALIDATION}: not published (HTTP 404)")
+        print("  a release from before the paired dated line")
+        return None
+    try:
+        record = json.loads(raw.decode("utf-8"))
+    except (ValueError, UnicodeDecodeError) as error:
+        print(f"❌ {VALIDATION}: not readable as JSON ({error})")
+        failed.append(VALIDATION)
+        return None
+    problems = []
+    if record.get("schema") != 1:
+        problems.append(f"schema {record.get('schema')!r}, this check reads 1")
+    if record.get("release-tag") != tag:
+        problems.append(f"release-tag {record.get('release-tag')!r}, not {tag!r}")
+    if record.get("verdict") not in ("pass", "warn", "fail"):
+        problems.append(f"verdict {record.get('verdict')!r}")
+    if not isinstance(record.get("revisions"), list):
+        problems.append("no revisions list")
+    if problems:
+        print(f"❌ {VALIDATION}: " + "; ".join(problems))
+        failed.append(VALIDATION)
+        return None
+    print(f"✅ {VALIDATION}: verdict {record['verdict']} · yosys "
+          f"{record.get('yosys-release-tag')} · {len(record['revisions'])} revision(s)")
+    return record["verdict"]
+
+
+verdict = check_validation()
+
 # ---------------------------------------------------------------------------
 # The parts index. The chipdb files it names travel inside each platform
 # package; the release publishes no separate chipdb asset.
@@ -552,6 +602,8 @@ tail = ("; chipdb files travel inside the platform packages"
         if index_checked else "")
 if has_build_info:
     tail += "; its BUILD-INFO.json names this very tag"
+if verdict:
+    tail += f"; validation verdict {verdict}"
 if index_checked and covers_everything:
     tail += f"; SHA256SUMS ({len(sums)} entries) agrees with the index"
 print(f"\nasset-check: OK — the naming rule resolves for every platform{tail}")

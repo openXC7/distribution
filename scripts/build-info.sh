@@ -14,8 +14,11 @@
 # The yosys-release-tag (the runtime matching key, apio#927) is the release
 # of the installed oss-cad-suite the build validated against: the VERSION file
 # of a YosysHQ suite holds its date in digits (ci-install-oss-cad-suite.sh
-# checks it against the single literal YOSYS_RELEASE_TAG of
-# build-pre-release.yaml). GITHUB_* envs identify the build; local developer
+# installs the release YOSYS_RELEASE_TAG names). A dated build pairs with
+# one YosysHQ release, and YosysHQ does not always publish the suite of
+# every platform: a package built without its suite still names the release
+# of its run, YOSYS_RELEASE_TAG. When both exist they must agree.
+# GITHUB_* envs identify the build; local developer
 # builds fall back to git so they get an honest BUILD-INFO too. The
 # eigen-version is evaluated from the flake (see below). When
 # GITHUB_STEP_SUMMARY is set the JSON is also exported to the run summary
@@ -29,8 +32,8 @@ PLAT=$1; TAG=$2; FNAME=$3; OUT=$4
 HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 REPO_ROOT=$(cd "$HERE/.." && pwd)
 
-# No version travels in the environment: the tag is derived from the suite
-# that is installed.
+# The tag is derived from the suite that is installed; YOSYS_RELEASE_TAG
+# only names it when this platform has none.
 OCS_ROOT="${OSS_CAD_SUITE_PATH:-$HOME/.local/oss-cad-suite}"
 YOSYS_TAG=unknown
 if [ -f "$OCS_ROOT/VERSION" ]; then
@@ -39,6 +42,19 @@ if [ -f "$OCS_ROOT/VERSION" ]; then
         [0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9])
             YOSYS_TAG="${digits:0:4}-${digits:4:2}-${digits:6:2}" ;;
     esac
+fi
+PAIRED="${YOSYS_RELEASE_TAG:-}"
+if [ "$YOSYS_TAG" != unknown ] && [ -n "$PAIRED" ] && [ "$YOSYS_TAG" != "$PAIRED" ]; then
+    echo "error: the suite at $OCS_ROOT is $YOSYS_TAG, the run pairs with $PAIRED" >&2
+    exit 1
+fi
+if [ "$YOSYS_TAG" = unknown ] && [ -n "$PAIRED" ]; then
+    case "$PAIRED" in
+        [0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]) ;;
+        *) echo "error: YOSYS_RELEASE_TAG '$PAIRED' is not YYYY-MM-DD" >&2; exit 1 ;;
+    esac
+    YOSYS_TAG=$PAIRED
+    echo "no suite at $OCS_ROOT: yosys-release-tag=$YOSYS_TAG (the release this run pairs with)" >&2
 fi
 [ "$YOSYS_TAG" != unknown ] || echo "warning: no usable $OCS_ROOT/VERSION; yosys-release-tag=unknown" >&2
 

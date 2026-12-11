@@ -240,6 +240,35 @@ class UpstreamTagTests(unittest.TestCase):
         self.assertNotEqual(code, 0, output)
 
 
+class ValidationRecordTests(unittest.TestCase):
+    URL = f"https://github.com/{REPO_SLUG}/releases/download/{TAG}/VALIDATION.json"
+
+    def record(self, **overrides):
+        return json.dumps({"schema": 1, "release-tag": TAG, "yosys-release-tag": TAG,
+                           "verdict": "warn", "reason": "x", "checks": {}, "run": "r",
+                           "checked-at": "t", "revisions": [], **overrides}).encode()
+
+    def test_a_release_before_the_pairing_has_none(self):
+        code, output = run(release())
+        self.assertEqual(code, 0, output)
+        self.assertIn("VALIDATION.json: not published", output)
+
+    def test_its_record_is_read_and_stays_out_of_sha256sums(self):
+        files = release()
+        files[self.URL] = self.record()
+        code, output = run(files)
+        self.assertEqual(code, 0, output)
+        self.assertIn("✅ VALIDATION.json: verdict warn", output)
+        self.assertIn("validation verdict warn", output)
+
+    def test_a_record_of_another_date_fails(self):
+        files = release()
+        files[self.URL] = self.record(**{"release-tag": "2026-01-01"})
+        code, output = run(files)
+        self.assertEqual(code, 1, output)
+        self.assertIn("release-tag '2026-01-01'", output)
+
+
 class AssetCheckTests(unittest.TestCase):
     def test_healthy_release_passes(self):
         code, output = run(release())

@@ -1,117 +1,113 @@
-# Release pipeline v2 — thin orchestrator.
+# The dated line: one release per release of YosysHQ/oss-cad-suite-build.
 #
-# The chipdb is generated ONCE (it is platform-independent), then every
-# platform is built and validated by its OWN reusable workflow, in parallel,
-# on its own native runner (windows is cross-built from linux; nixpkgs cannot
-# cross Linux<->macOS, and Nix does not run on Windows):
+# For every YosysHQ release D this workflow publishes the release D, built
+# from main and validated with the suite D on every platform. A client that
+# takes the two packages of one date gets a yosys and a toolchain that were
+# tested together, and every package names D as its yosys-release-tag.
+#
+# Every four hours `prepare` asks scripts/yosys-pairing.py what to do: the
+# newest YosysHQ release, unless it is already here, a suite of it is still
+# on its way (waited for up to 12 hours), or two runs on main already failed
+# on it. Most runs find nothing to do and end there.
+#
+# A build of D: the chipdb ONCE (it is platform-independent), then every
+# platform by its OWN reusable workflow, in parallel, on its own runner
+# (windows is cross-built from linux; nixpkgs cannot cross Linux<->macOS):
 #
 #   chipdb.yml           ubuntu-22.04   bins + XILINX-PARTS-INVENTORY
-#   linux-package.yml    ubuntu-22.04   native   (seeds the bins into the package)
-#   darwin-package.yml   macos-15        native   (seeds the bins into the package)
-#   windows-package.yml  ubuntu-22.04   cross    (copies the bins into the package; wine)
+#   linux-package.yml    ubuntu-22.04   native
+#   darwin-package.yml   macos-15       native
+#   windows-package.yml  ubuntu-22.04   cross    (wine)
+#   windows-native.yml   windows-2022   the launchers with the Windows suite D
 #
-# There is ONE chipdb source: the bins that job generates. Each package
-# ships them in share/nextpnr/himbaechel/xilinx/, where the engine
-# looks for them, and embeds that job's
-# XILINX-PARTS-INVENTORY.json. The release publishes the three tarballs, that
-# index, BUILD-INFO.json and SHA256SUMS — no per-die chipdb asset. Each
-# platform carries its own gate. The platform workflows are
-# workflow_call-only, so this is the ONE entry point: a validated package
-# of any branch is a dispatch of this workflow on that branch. It only
-# picks the date, wires the chipdb artifacts, and — if EVERYTHING is
-# green — publishes.
+# Each platform job builds its package, runs its checks with
+# `record_validation`, so that a check that fails is recorded and does not
+# stop the job, and uploads the package and its validation record. A
+# platform whose suite YosysHQ never published is built all the same; its
+# checks that need the suite say not-validated.
 #
-# The release is created at the END, as a dated PRERELEASE (never latest),
-# following the FPGAwars ecosystem convention (the release actions in
-# .github/actions/, copied from that ecosystem — see their README):
-# daily cron, the tag resolved at the very beginning, an existing same-tag
-# pre-release is replaced, a same-tag STABLE release fails the run, and only
-# the newest N pre-releases are kept. Any red aborts with no release; the
-# build artifacts stay downloadable for debugging. Promotion to a real
-# (latest) release is a manual, human step (see the release note).
+# `pre-release` composes VALIDATION.json from those records and PUBLISHES
+# whatever the checks found: the verdict is the first line of the text, and
+# the title when it is fail; the run then ends red after publishing. Only a
+# package that does not build stops the release (the consumer needs the
+# three).
+#
+# Every dated release is kept. It is a PRERELEASE until a maintainer
+# promotes it (make-pre-release-stable, which refuses a fail); a maintainer
+# lowers a verdict later with revise-validation.
+#
+# A dispatch builds the newest D, or the date it names. On main it
+# publishes (and replaces a pre-release of that date: MAINTAINING.md,
+# Rebuilding a date); on any other branch it builds and validates and
+# publishes NOTHING: VALIDATION.json and the release text are left as the
+# release-preview artifact.
 name: build-pre-release
 
 on:
   schedule:
-    - cron: "0 0 * * *"      # daily, like the other FPGAwars libraries
+    # Every four hours, off the hour. YosysHQ publishes at any hour (00:17Z
+    # to 22:43Z since November) and GitHub starts a scheduled run hours
+    # late (a median of 5.5 h for ours since September): one run a day
+    # would leave out some dates, one every four hours missed only the date
+    # that the next one replaced 1.6 h later (MAINTAINING.md, Schedule).
+    - cron: "17 */4 * * *"
   workflow_dispatch:
-    # To rebuild an existing tag: mark it pre-release first, never
-    # delete it — see MAINTAINING.md, Rebuilding today's tag.
     inputs:
       date:
-        description: "Release date YYYY-MM-DD (default: today, UTC). To rebuild an existing tag: mark it pre-release first, never delete it — see MAINTAINING.md, Rebuilding today's tag"
+        description: "YosysHQ oss-cad-suite release to build, YYYY-MM-DD (default: the newest). On main it is published, replacing a pre-release of that date; on a branch nothing is published"
         required: false
-
-# THE one place that names the yosys: the YosysHQ/oss-cad-suite-build release
-# every job installs and validates against. apio's `oss-cad-suite` package
-# repackages one such release, and apio checks at run time that both packages
-# name the same tag, so a bump is agreed with its maintainer (MAINTAINING.md,
-# Bumping yosys). Nothing else states it: build-info.sh derives the package's
-# "yosys-release-tag" (apio#927) from the installed suite.
-env:
-  YOSYS_RELEASE_TAG: "2026-11-22"
 
 permissions:
   contents: write
+  actions: read     # scripts/yosys-pairing.py reads this workflow's runs
 
 concurrency:
   group: release
   cancel-in-progress: false
 
 jobs:
-  # The date is resolved ONCE here and passed down: a consumer derives the
-  # asset date from the release TAG (the naming rule, scripts/asset-check.sh),
-  # so tag and every asset name must match.
+  # What to build, decided ONCE here and passed down: the date is the tag,
+  # the yosys release and the date of every asset name.
   prepare:
     runs-on: ubuntu-22.04            # ecosystem runner version (apio hit issues on 24.04; see apio build-linux-x86-64.yaml)
     outputs:
-      date: ${{ steps.d.outputs.date }}
-      yosys_release_tag: ${{ steps.d.outputs.yosys_release_tag }}
+      build: ${{ steps.pair.outputs.build }}
+      date: ${{ steps.pair.outputs.date }}
+      suites: ${{ steps.pair.outputs.suites }}
+      publish: ${{ steps.pair.outputs.publish }}
     steps:
-      # The release actions are local composite actions (.github/actions/,
-      # copied from the FPGAwars ecosystem): they are files of this tree,
-      # so the job checks it out before the first of them.
       - uses: actions/checkout@v7
 
-      - name: Get release and package tags (ecosystem convention)
-        uses: ./.github/actions/get-release-and-package-tags
-        with:
-          release-tag-var: RELEASE_TAG
-          package-tag-var: PACKAGE_TAG
-      - id: d
+      - name: Pair with a YosysHQ oss-cad-suite release
+        id: pair
         env:
           GH_TOKEN: ${{ github.token }}
+          DATE: ${{ github.event.inputs.date }}
         run: |
-          if [ -n "${{ github.event.inputs.date }}" ]; then
-            DATE="${{ github.event.inputs.date }}"
+          python3 scripts/yosys-pairing.py choose --date "$DATE" > pairing.txt
+          cat pairing.txt
+          cat pairing.txt >> "$GITHUB_OUTPUT"
+          # the suites D has, as one list for the platform workflows
+          SUITES=$(sed -n 's/^suite-\(.*\)=true$/\1/p' pairing.txt | paste -sd, -)
+          echo "suites=$SUITES" >> "$GITHUB_OUTPUT"
+          if [ "$GITHUB_REF" = refs/heads/main ]; then
+            echo "publish=true" >> "$GITHUB_OUTPUT"
           else
-            DATE="$RELEASE_TAG"
+            echo "publish=false" >> "$GITHUB_OUTPUT"
           fi
-          echo "date=$DATE" >> "$GITHUB_OUTPUT"
-          echo "Release date: $DATE"
-          # env is not visible to the `with:` of a reusable-workflow call:
-          # the literal travels down as this job's output
-          echo "yosys_release_tag=$YOSYS_RELEASE_TAG" >> "$GITHUB_OUTPUT"
-          echo "yosys release: $YOSYS_RELEASE_TAG"
-      # NOTE: scheduled runs build UNCONDITIONALLY, even with no new commits
-      # (ecosystem convention, zapta 2026-08-09: a daily build also catches
-      # breakage coming from the github action tools themselves; it is what
-      # every other apio package does).  The former no-change guard lived
-      # here; cleanup-old-prereleases (keep-5) absorbs the extra releases.
+          { echo "### Pairing"; echo; sed -n 's/^reason=//p' pairing.txt; } >> "$GITHUB_STEP_SUMMARY"
 
-      # Fail FAST if today's tag already exists as a stable release — before
+      # Fail FAST if the tag already exists as a stable release -- before
       # spending 3 platform builds on a run that must not publish.
       # just-check does not delete; a same-tag pre-release is replaced later,
-      # in the pre-release job, after every platform is green (~50 s window).
-      # To rebuild a stable tag: mark it pre-release first, never delete it
-      # — see MAINTAINING.md, Rebuilding today's tag. The existence messages come
-      # from the ensure-no-conflicting-release action.
+      # in the pre-release job (~50 s window).
       - name: Ensure no conflicting release (early, just-check)
+        if: steps.pair.outputs.build == 'true' && steps.pair.outputs.publish == 'true'
         uses: ./.github/actions/ensure-no-conflicting-release
         env:
           GH_TOKEN: ${{ github.token }}   # the action drives `gh`, which requires it in Actions
         with:
-          release-tag: ${{ steps.d.outputs.date }}
+          release-tag: ${{ steps.pair.outputs.date }}
           just-check: "true"
 
   # The chipdb is generated ONCE per run (platform-independent bins, no
@@ -120,16 +116,21 @@ jobs:
   # bins travel inside the packages.
   chipdb:
     needs: prepare
+    if: needs.prepare.outputs.build == 'true'
     uses: ./.github/workflows/chipdb.yml
     with:
       date: ${{ needs.prepare.outputs.date }}
 
+  # The tag is the YosysHQ date, so it is also the yosys release.
   linux:
     needs: [prepare, chipdb]
     uses: ./.github/workflows/linux-package.yml
     with:
       date: ${{ needs.prepare.outputs.date }}
-      yosys_release_tag: ${{ needs.prepare.outputs.yosys_release_tag }}
+      yosys_release_tag: ${{ needs.prepare.outputs.date }}
+      suites: ${{ needs.prepare.outputs.suites }}
+      record_validation: "true"
+      l2_mode: report
       chipdb_source: generated
       chipdb_id: ${{ needs.chipdb.outputs.identity }}
       parts_index: ${{ needs.chipdb.outputs.parts_index }}
@@ -139,7 +140,10 @@ jobs:
     uses: ./.github/workflows/darwin-package.yml
     with:
       date: ${{ needs.prepare.outputs.date }}
-      yosys_release_tag: ${{ needs.prepare.outputs.yosys_release_tag }}
+      yosys_release_tag: ${{ needs.prepare.outputs.date }}
+      suites: ${{ needs.prepare.outputs.suites }}
+      record_validation: "true"
+      l2_mode: report
       chipdb_source: generated
       chipdb_id: ${{ needs.chipdb.outputs.identity }}
       parts_index: ${{ needs.chipdb.outputs.parts_index }}
@@ -149,13 +153,32 @@ jobs:
     uses: ./.github/workflows/windows-package.yml
     with:
       date: ${{ needs.prepare.outputs.date }}
-      yosys_release_tag: ${{ needs.prepare.outputs.yosys_release_tag }}
+      yosys_release_tag: ${{ needs.prepare.outputs.date }}
+      suites: ${{ needs.prepare.outputs.suites }}
+      record_validation: "true"
+      l2_mode: report
       chipdb_source: generated
       chipdb_id: ${{ needs.chipdb.outputs.identity }}
       parts_index: ${{ needs.chipdb.outputs.parts_index }}
 
+  # The launchers of the package, on a real Windows runner, with the
+  # python3.exe of the Windows suite D (wine is not Windows). Without that
+  # suite there is nothing to run them with: not-validated.
+  windows-native:
+    needs: [prepare, windows]
+    if: contains(needs.prepare.outputs.suites, 'windows-x64')
+    uses: ./.github/workflows/windows-native.yml
+    with:
+      yosys_release_tag: ${{ needs.prepare.outputs.date }}
+      tree_artifact: openxc7-toolchain-windows-amd64
+
+  # Publishes whatever the checks found, once the three packages exist.
   pre-release:
-    needs: [prepare, chipdb, linux, darwin, windows]
+    needs: [prepare, chipdb, linux, darwin, windows, windows-native]
+    if: >-
+      always() && needs.prepare.outputs.build == 'true' &&
+      needs.chipdb.result == 'success' && needs.linux.result == 'success' &&
+      needs.darwin.result == 'success' && needs.windows.result == 'success'
     runs-on: ubuntu-22.04            # ecosystem runner version (apio hit issues on 24.04; see apio build-linux-x86-64.yaml)
     steps:
       - uses: actions/checkout@v7    # scripts/asset-check.sh
@@ -172,36 +195,72 @@ jobs:
           name: parts-index
           path: .
 
-      # Ecosystem convention (the FPGAwars release actions): keep only the
-      # newest pre-releases, then replace today's pre-release if it exists —
-      # and FAIL if the tag was already promoted to a stable release (never
-      # clobber it). The count is a constant of the action (KEEP: 5): it
-      # declares no input for it. It counts the dated line only: the
-      # upstream nightly's upstream-* pre-releases keep their own five.
-      - name: Cleanup old pre-releases (keep the newest 5 dated ones)
-        uses: ./.github/actions/cleanup-old-prereleases
+      # validation-<platform>.json, one per platform job
+      - uses: actions/download-artifact@v8
         with:
-          tag-prefix: ""
+          pattern: validation-*
+          merge-multiple: true
+
+      - name: Compose VALIDATION.json
+        env:
+          DATE: ${{ needs.prepare.outputs.date }}
+          SUITES: ${{ needs.prepare.outputs.suites }}
+          NATIVE: ${{ needs.windows-native.result }}
+        run: |
+          case "$NATIVE" in
+            success|failure|cancelled) NATIVE_CHECK=(--result "windows-native=$NATIVE") ;;
+            *)
+              case ",$SUITES," in
+                *,windows-x64,*) WHY="the job did not run ($NATIVE)" ;;
+                *) WHY="YosysHQ $DATE has no windows-x64 suite" ;;
+              esac
+              NATIVE_CHECK=(--not-validated "windows-native=$WHY") ;;
+          esac
+          python3 scripts/validation.py platform --platform windows-amd64 "${NATIVE_CHECK[@]}" \
+            > validation-windows-native.json
+          python3 scripts/validation.py compose --release-tag "$DATE" --yosys-release-tag "$DATE" \
+            --run "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
+            validation-*.json > VALIDATION.json
+          cat VALIDATION.json
+          { echo "### Validation of \`$DATE\`"; echo; python3 scripts/validation.py headline VALIDATION.json; } >> "$GITHUB_STEP_SUMMARY"
+
+      # Every tarball dated with the tag and carrying the index and its
+      # bins; then the release-level BUILD-INFO.json (the agreement check
+      # of the three packages), SHA256SUMS and the release text, whose first
+      # line is the verdict. The same script composes the upstream
+      # nightly's release.
+      - name: Check the assets and compose the release body
+        run: bash scripts/compose-release.sh "${{ needs.prepare.outputs.date }}" --validation VALIDATION.json
+
+      # A branch publishes nothing: what the release would have been is
+      # left with the run.
+      - name: Keep what a branch would have published
+        if: needs.prepare.outputs.publish != 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: release-preview
+          path: |
+            VALIDATION.json
+            RELEASE-BODY.md
+            BUILD-INFO.json
+            SHA256SUMS
+          if-no-files-found: error
 
       # This delete is the start of the ~50 s publish window; do not delete
-      # the release by hand before dispatching — see MAINTAINING.md, Rebuilding
-      # today's tag.
+      # the release by hand before dispatching -- see MAINTAINING.md,
+      # Rebuilding a date.
       - name: Ensure no conflicting release (delete same-tag pre-release, fail on stable)
+        if: needs.prepare.outputs.publish == 'true'
         uses: ./.github/actions/ensure-no-conflicting-release
         env:
           GH_TOKEN: ${{ github.token }}
         with:
           release-tag: ${{ needs.prepare.outputs.date }}
 
-      # Every tarball dated with the tag and carrying the index and its
-      # bins; then the release-level BUILD-INFO.json (the agreement check
-      # of the three packages), SHA256SUMS and the release text. The same
-      # script composes the upstream nightly's release.
-      - name: Check the assets and compose the release body
-        run: bash scripts/compose-release.sh "${{ needs.prepare.outputs.date }}"
-
       # The same action the FPGAwars packages use (a local copy).
+      # VALIDATION.json is not in SHA256SUMS: a revision replaces it.
       - name: Create the dated prerelease (never latest) and upload assets
+        if: needs.prepare.outputs.publish == 'true'
         uses: ./.github/actions/create-pre-release
         with:
           release_tag: ${{ needs.prepare.outputs.date }}
@@ -211,12 +270,25 @@ jobs:
             SHA256SUMS
             BUILD-INFO.json
             XILINX-PARTS-INVENTORY.json
+            VALIDATION.json
+
+      - name: Put a fail verdict in the title
+        if: needs.prepare.outputs.publish == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DATE: ${{ needs.prepare.outputs.date }}
+        run: |
+          TITLE=$(python3 scripts/validation.py title VALIDATION.json)
+          if [ "$TITLE" != "$DATE" ]; then
+            gh release edit "$DATE" --repo "$GITHUB_REPOSITORY" --title "$TITLE"
+          fi
 
       # Close the loop: re-resolve every asset by the tag->date->name rule
       # against what GitHub actually serves, and require the published
       # SHA256SUMS to match the tarballs validated above (the 2026-07-24
       # class of failure -- a tag a consumer resolves to nothing -- dies here).
       - name: Verify the published assets the way a consumer will fetch them
+        if: needs.prepare.outputs.publish == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           ASSET_CHECK_REPO: ${{ github.repository }}
@@ -234,13 +306,24 @@ jobs:
 
       # Promotion stays a human decision; these are the steps it involves.
       - name: Promotion checklist
+        if: needs.prepare.outputs.publish == 'true'
         env:
           DATE: ${{ needs.prepare.outputs.date }}
         run: |
           {
-            echo "## Release candidate \`$DATE\` published (prerelease, not latest)"
+            echo "## \`$DATE\` published (prerelease, not latest)"
             echo
             echo "1. Try it for real (manual install from the release text, board test if it applies)."
-            echo "2. (optional) Uncheck \`pre-release\` to keep it beyond the cleanup window while testing."
-            echo "3. To PUBLISH: run the \`make-pre-release-stable\` workflow with tag \`$DATE\` (verifies, marks stable; \`latest\` input to make it the repository's latest release)."
+            echo "2. To PUBLISH: run \`make-pre-release-stable\` with tag \`$DATE\` (verifies, refuses a fail, marks stable; \`latest\` input to make it the latest release)."
+            echo "3. A problem found later: run \`revise-validation\` to lower its verdict, with the reason."
           } >> "$GITHUB_STEP_SUMMARY"
+
+      # After publishing: a fail verdict turns the run red, so that it is
+      # seen; the release stays, with the verdict in its title.
+      - name: Fail the run on a fail verdict
+        run: |
+          VERDICT=$(python3 -c 'import json; print(json.load(open("VALIDATION.json"))["verdict"])')
+          if [ "$VERDICT" = fail ]; then
+            echo "::error::validation verdict fail: $(python3 scripts/validation.py headline VALIDATION.json)"
+            exit 1
+          fi

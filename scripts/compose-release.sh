@@ -14,7 +14,8 @@
 #   SHA256SUMS        of the five other assets
 #   RELEASE-BODY.md   the release text (scripts/release-body.py; the options
 #                     after the tag go to it: --main-revisions and --drift
-#                     for an upstream tag)
+#                     for an upstream tag, --validation VALIDATION.json for
+#                     a dated one)
 #
 # The tag is a dated one (2026-10-01) or an upstream one
 # (upstream-2026-10-01); the assets and the index carry its date either

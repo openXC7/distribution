@@ -1,5 +1,11 @@
 {
-  "//": "External inputs of the regression suite, locked by revision. Baselines are only comparable when these match (the synthesiser is not here: it is the oss-cad-suite the CI installs, recorded in each baseline entry).",
+  "//": "External inputs of the regression suite, locked by revision. Baselines are only comparable when these match.",
+
+  "oss-cad-suite": {
+    "repository": "YosysHQ/oss-cad-suite-build",
+    "release": "2026-11-22",
+    "status": "the reference yosys: every baseline in regress/baselines/ was recorded with this release (the env of each entry names its yosys -V). test.yaml runs the launchers with its Windows suite; a dated release is validated with its own date and its drift is measured against these baselines. Moving it: MAINTAINING.md, Moving the reference yosys"
+  },
 
   "demo-projects": {
     "repository": "openXC7/demo-projects",

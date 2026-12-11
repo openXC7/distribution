@@ -53,6 +53,16 @@ on:
         required: false
         default: "gate"
         type: string
+      suites:
+        description: "The suites of the YosysHQ release yosys_release_tag that exist, comma-separated (linux-x64,darwin-arm64,windows-x64). A check that needs a missing one is not run: not-validated"
+        required: false
+        default: "linux-x64,darwin-arm64,windows-x64"
+        type: string
+      record_validation:
+        description: "true: each check records its outcome in the validation-<platform> artifact and does not stop the job, so the package is uploaded whatever the checks find (the dated line). false: a check that fails fails the job (the upstream nightly)"
+        required: false
+        default: "false"
+        type: string
     outputs:
       tarball:
         description: "Name of the built tarball"
@@ -75,6 +85,10 @@ jobs:
           case "${{ inputs.l2_mode }}" in
             gate|report) echo "regression suite: ${{ inputs.l2_mode }} mode" ;;
             *) echo "::error::l2_mode must be gate or report, not '${{ inputs.l2_mode }}'"; exit 1 ;;
+          esac
+          case "${{ inputs.record_validation }}" in
+            true|false) echo "record_validation: ${{ inputs.record_validation }}" ;;
+            *) echo "::error::record_validation must be true or false, not '${{ inputs.record_validation }}'"; exit 1 ;;
           esac
       - uses: DeterminateSystems/nix-installer-action@v22
         with:
@@ -104,14 +118,18 @@ jobs:
 
       # Installed BEFORE composing BUILD-INFO: build-info.sh re-exports the
       # yosys-release-tag from the installed suite's own BUILD-INFO.json
-      # (the runtime matching key, apio#927).
+      # (the runtime matching key, apio#927). Packing does not need the
+      # suite: without it (YosysHQ published none for this platform) the
+      # package is built all the same and names yosys_release_tag.
       - name: Cache the oss-cad-suite validation env
+        if: contains(inputs.suites, 'linux-x64')
         uses: actions/cache@v6
         with:
           path: ~/.local/oss-cad-suite
           key: oss-cad-suite-${{ runner.os }}-${{ inputs.yosys_release_tag }}
 
       - name: Install oss-cad-suite (the user env, via our own installer)
+        if: contains(inputs.suites, 'linux-x64')
         env:
           YOSYS_RELEASE_TAG: ${{ inputs.yosys_release_tag }}
         run: |
@@ -125,6 +143,7 @@ jobs:
         env:
           CHIPDB_SOURCE: ${{ inputs.chipdb_source }}
           CHIPDB_ID: ${{ inputs.chipdb_id }}
+          YOSYS_RELEASE_TAG: ${{ inputs.yosys_release_tag }}
         run: |
           DATE="${{ steps.d.outputs.date }}"
           bash scripts/build-info.sh linux-x86-64 "${{ inputs.release_tag || inputs.date }}" \
@@ -144,8 +163,21 @@ jobs:
           echo "tarball=$TGZ" >> "$GITHUB_OUTPUT"
           ls -la "$TGZ"
 
-      # The bins are already in the tarball. L1 checks them against the index.
+      # The bins are already in the tarball. L1 checks them against the
+      # index, and everything else that needs no yosys (--skip-e2e).
       - name: Validate the package inside the tarball (L1 gate)
+        id: l1
+        continue-on-error: ${{ inputs.record_validation == 'true' }}
+        run: |
+          bash scripts/validate-package.sh "${{ steps.pack.outputs.tarball }}" \
+            --expect-date "${{ steps.d.outputs.dateid }}" --skip-e2e
+
+      # The same gate again, then a design per part of the manifest from
+      # synthesis (the suite's yosys) to a bitstream.
+      - name: End-to-end run over the manifest (L1 with its E2E)
+        id: e2e
+        if: contains(inputs.suites, 'linux-x64')
+        continue-on-error: ${{ inputs.record_validation == 'true' }}
         run: |
           export PATH="$HOME/.local/oss-cad-suite/bin:$PATH"
           bash scripts/validate-package.sh "${{ steps.pack.outputs.tarball }}" \
@@ -156,6 +188,9 @@ jobs:
       # chain inside a plain Ubuntu container with no /nix so any lingering
       # store reference fails here.
       - name: Verify the tarball in a container without Nix
+        id: nonix
+        if: contains(inputs.suites, 'linux-x64')
+        continue-on-error: ${{ inputs.record_validation == 'true' }}
         run: |
           docker run --rm \
             -v "$PWD:/work:ro" \
@@ -167,9 +202,14 @@ jobs:
       # versions they were recorded with, so a different yosys would drown
       # the report in version-mismatch warnings.
       - name: Fetch the locked third-party trees (regress/lock.json)
+        if: contains(inputs.suites, 'linux-x64')
+        continue-on-error: ${{ inputs.record_validation == 'true' }}
         run: bash scripts/fetch-demos.sh
 
       - name: Regression suite against the tarball (L2 gate)
+        id: l2
+        if: contains(inputs.suites, 'linux-x64')
+        continue-on-error: ${{ inputs.record_validation == 'true' }}
         run: |
           export PATH="$HOME/.local/oss-cad-suite/bin:$PATH"
           bash scripts/regress.sh "${{ steps.pack.outputs.tarball }}" \
@@ -187,6 +227,34 @@ jobs:
           name: regress-report-linux-x86-64
           path: regress-report.*
           if-no-files-found: ignore
+
+      # One record per check: its result and a line about it. A check that
+      # needs the suite says not-validated when YosysHQ published none.
+      - name: Write the validation record
+        id: record
+        if: always() && inputs.record_validation == 'true' && steps.pack.outcome == 'success'
+        env:
+          YOSYS_RELEASE_TAG: ${{ inputs.yosys_release_tag }}
+        run: |
+          ARGS=(--platform linux-x86-64 --result "l1=${{ steps.l1.outcome }}")
+          case ",${{ inputs.suites }}," in
+            *,linux-x64,*)
+              E2E="${{ steps.e2e.outcome }}"
+              if [ "$E2E" = success ]; then E2E="${{ steps.nonix.outcome }}"; fi
+              ARGS+=(--result "e2e=$E2E" --l2-report regress-report.json) ;;
+            *)
+              WHY="YosysHQ $YOSYS_RELEASE_TAG has no linux-x64 suite"
+              ARGS+=(--not-validated "e2e=$WHY" --not-validated "l2-state=$WHY") ;;
+          esac
+          python3 scripts/validation.py platform "${ARGS[@]}" > validation-linux-x86-64.json
+          cat validation-linux-x86-64.json
+
+      - uses: actions/upload-artifact@v7
+        if: always() && steps.record.outcome == 'success'
+        with:
+          name: validation-linux-x86-64
+          path: validation-linux-x86-64.json
+          if-no-files-found: error
 
       - uses: actions/upload-artifact@v7
         with:

@@ -136,7 +136,16 @@ RELEASE_INFO = {
 PER_PACKAGE = "**`openxc7-toolchain-linux-x86-64-20260930.tgz`**\n```json\n{}\n```\n"
 
 
-def compose(info=RELEASE_INFO, known_issues=None):
+VALIDATION = {
+    "schema": 1, "release-tag": "2026-09-30", "yosys-release-tag": "2026-09-30",
+    "verdict": "warn",
+    "reason": "windows-amd64 windows-native: YosysHQ 2026-09-30 has no windows-x64 suite",
+    "checks": {}, "run": "https://example.invalid/run", "checked-at": "2026-09-30T12:00:00Z",
+    "revisions": [],
+}
+
+
+def compose(info=RELEASE_INFO, known_issues=None, validation=None):
     """Run scripts/release-body.py over *info*: (returncode, stdout, stderr).
 
     When *known_issues* is given (a string), write it to a temporary file and
@@ -153,6 +162,10 @@ def compose(info=RELEASE_INFO, known_issues=None):
             ki_path = Path(scratch) / "KNOWN-ISSUES.md"
             ki_path.write_text(known_issues, encoding="utf-8")
             args += ["--known-issues", str(ki_path)]
+        if validation is not None:
+            v_path = Path(scratch) / "VALIDATION.json"
+            v_path.write_text(json.dumps(validation), encoding="utf-8")
+            args += ["--validation", str(v_path)]
         result = subprocess.run(args, capture_output=True, text=True, check=False)
     return result.returncode, result.stdout, result.stderr
 
@@ -217,6 +230,21 @@ class ComposedBodyTests(unittest.TestCase):
         self.assertEqual(
             trimmed,
             body.split("\n### Pre-release note")[0].rstrip("\n") + "\n")
+
+    def test_the_verdict_is_the_first_line(self):
+        code, body, error = compose(validation=VALIDATION)
+        self.assertEqual(code, 0, error)
+        self.assertTrue(body.startswith("**Validation: warn** — windows-amd64 windows-native"))
+        self.assertIn("| `VALIDATION.json` |", body)
+        # kept, never deleted, and a fail is not promoted
+        self.assertIn("Every dated release\nis kept", body)
+        self.assertIn("refuses a release whose verdict is fail", body)
+        self.assertNotIn("will be deleted", body)
+
+    def test_a_validation_of_another_date_stops_the_release(self):
+        code, _, error = compose(validation={**VALIDATION, "release-tag": "2026-09-29"})
+        self.assertEqual(code, 1)
+        self.assertIn("'2026-09-29'", error)
 
     def test_an_unknown_yosys_stops_the_release(self):
         """build-info.sh writes 'unknown' when no suite was found: a body

@@ -14,6 +14,11 @@ records them.
     scripts/release-body.py <release BUILD-INFO.json> <per-package md> \
         --main-revisions <revisions.json of the main line> \
         --drift <regress report JSON>... > RELEASE-BODY.md
+    scripts/release-body.py ... --validation VALIDATION.json > RELEASE-BODY.md
+
+A dated release carries VALIDATION.json (scripts/validation.py): its text
+opens with the verdict (--validation), the one line revise-validation
+rewrites when a maintainer lowers it.
 
 <per-package md> is the block of the three package documents the workflow
 already renders; it goes under "Build info" as it is. A main-line text
@@ -125,7 +130,16 @@ def drift_section(reports):
     return lines + [""]
 
 
-def body(info, per_package, main_revisions=None, reports=None, known_issues=None):
+def validation_headline(document):
+    """The first line of a dated release text (the same as
+    scripts/validation.py headline)."""
+    sys.path.insert(0, str(REPO_ROOT / "scripts"))
+    from validation import headline  # noqa: E402
+    return headline(document)
+
+
+def body(info, per_package, main_revisions=None, reports=None, known_issues=None,
+         validation=None):
     tag = info["release-tag"]
     line, day = split_tag(tag)
     date = day.replace("-", "")
@@ -139,6 +153,11 @@ def body(info, per_package, main_revisions=None, reports=None, known_issues=None
     tarballs = [f"{PACKAGE}-{platform}-{date}.tgz" for platform in PLATFORMS]
     built = revisions(info)
     lines = []
+    if validation is not None:
+        if validation.get("release-tag") != tag:
+            raise ValueError(f"VALIDATION.json describes {validation.get('release-tag')!r}, "
+                             f"the release is {tag!r}")
+        lines += [validation_headline(validation), ""]
     if upstream:
         shas = ", ".join(f"{name} `{rev[:8]}`" for name, (rev, _) in built.items())
         lines += [
@@ -181,6 +200,12 @@ def body(info, per_package, main_revisions=None, reports=None, known_issues=None
         "yosys tag, chipdb identity, commit, run), plus each package's file "
         "and build time |",
         "| `SHA256SUMS` | SHA-256 of the other five assets |",
+    ]
+    if validation is not None:
+        lines.append("| `VALIDATION.json` | How the validation of this release went, per "
+                     "platform and check, and its verdict (pass, warn or fail). Not in "
+                     "`SHA256SUMS`: a maintainer may lower the verdict later |")
+    lines += [
         "",
         "### Revisions",
     ]
@@ -283,14 +308,13 @@ def body(info, per_package, main_revisions=None, reports=None, known_issues=None
         ]
     lines += [
         "### Pre-release note",
-        "This daily release was created as a pre-release and will be deleted",
-        "after a few days.",
-        "* To KEEP it around for longer testing: uncheck `Set as a",
-        "  pre-release` (no side effects — it just survives the cleanup).",
+        "This dated release was created as a pre-release. Every dated release",
+        "is kept, whatever its verdict.",
         "* To PUBLISH it (after testing it for real): run the",
         "  `make-pre-release-stable` workflow with this tag. It verifies the",
-        "  assets and marks the release stable; its `latest` input also makes",
-        "  it the repository's latest release.",
+        "  assets, refuses a release whose verdict is fail, and marks the",
+        "  release stable; its `latest` input also makes it the repository's",
+        "  latest release.",
     ]
     return "\n".join(lines) + "\n"
 
@@ -305,14 +329,17 @@ def main(argv):
                         help="regress.sh --report-only JSON reports (upstream tags)")
     parser.add_argument("--known-issues", type=Path, default=KNOWN_ISSUES,
                         help="markdown file for the Known issues section (dated releases)")
+    parser.add_argument("--validation", type=Path,
+                        help="VALIDATION.json of a dated release: its verdict opens the text")
     args = parser.parse_args(argv)
     info = json.loads(args.build_info.read_text(encoding="utf-8"))
     per_package = args.per_package.read_text(encoding="utf-8")
     main_revisions = load_revisions(args.main_revisions) if args.main_revisions else None
     reports = [json.loads(path.read_text(encoding="utf-8")) for path in args.drift]
     known_issues = load_known_issues(args.known_issues)
+    validation = json.loads(args.validation.read_text(encoding="utf-8")) if args.validation else None
     try:
-        sys.stdout.write(body(info, per_package, main_revisions, reports, known_issues))
+        sys.stdout.write(body(info, per_package, main_revisions, reports, known_issues, validation))
     except (KeyError, ValueError) as error:
         sys.exit(f"release-body: {error}")
 

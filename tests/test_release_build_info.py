@@ -197,6 +197,46 @@ class FixtureTests(unittest.TestCase):
         self.assertEqual(list(written), list(package("linux-x86-64")))
 
 
+class YosysTagTests(unittest.TestCase):
+    """build-info.sh names the yosys release from the suite on disk; a
+    platform YosysHQ published no suite for names the release of its run."""
+
+    def write(self, suite_version=None, paired=None):
+        with tempfile.TemporaryDirectory() as scratch:
+            out = Path(scratch) / "BUILD-INFO.json"
+            env = {key: value for key, value in os.environ.items()
+                   if not key.startswith("GITHUB_") and key != "YOSYS_RELEASE_TAG"}
+            suite = Path(scratch) / "suite"
+            suite.mkdir()
+            if suite_version:
+                (suite / "VERSION").write_text(suite_version + "\n", encoding="utf-8")
+            env.update(EIGEN_VERSION="3.4.0", OSS_CAD_SUITE_PATH=str(suite))
+            if paired:
+                env["YOSYS_RELEASE_TAG"] = paired
+            done = subprocess.run(
+                ["bash", str(REPO / "scripts" / "build-info.sh"),
+                 "windows-amd64", "2026-12-10", "x.tgz", str(out)],
+                env=env, capture_output=True, text=True)
+            tag = json.loads(out.read_text())["yosys-release-tag"] if out.exists() else None
+            return done.returncode, tag, done.stderr
+
+    def test_the_suite_on_disk_names_it(self):
+        self.assertEqual(self.write("20261210")[:2], (0, "2026-12-10"))
+
+    def test_without_a_suite_the_paired_release_names_it(self):
+        code, tag, err = self.write(None, "2026-12-10")
+        self.assertEqual((code, tag), (0, "2026-12-10"))
+        self.assertIn("pairs with", err)
+
+    def test_a_suite_of_another_release_stops_it(self):
+        code, _, err = self.write("20261122", "2026-12-10")
+        self.assertEqual(code, 1)
+        self.assertIn("2026-11-22", err)
+
+    def test_neither_is_unknown(self):
+        self.assertEqual(self.write()[:2], (0, "unknown"))
+
+
 class CommandLineTests(unittest.TestCase):
 
     def test_it_writes_the_document_to_stdout(self):

@@ -16,7 +16,10 @@
 #             tag this one.
 #   chipdb, linux, darwin, windows
 #             build THAT commit (input `ref`). The chipdb job generates
-#             every die from those revisions.
+#             every die from those revisions. The yosys is the newest
+#             YosysHQ oss-cad-suite release that carries the three suites
+#             at the time the run starts (scripts/yosys-pairing.py
+#             newest-complete); the release text names it.
 #             L1 and the e2e gate as on the main line. L2 runs in report
 #             mode (`l2_mode: report`): drift against the main line's
 #             baselines is the information, not a failure; a broken flow,
@@ -68,11 +71,14 @@ jobs:
           release-tag-var: RELEASE_TAG
           package-tag-var: PACKAGE_TAG
 
-      # The yosys is the main line's: its single literal is
-      # YOSYS_RELEASE_TAG in build-pre-release.yaml. The upstream line
-      # changes the openXC7 sources only, so that the drift it reports
-      # comes from them.
+      # The yosys is the newest YosysHQ release with the three suites, as
+      # on the dated line the same day. The drift it reports against the
+      # baselines therefore mixes two factors when that release is not the
+      # reference one of regress/lock.json (MAINTAINING.md, The upstream
+      # line).
       - id: d
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           DATE="${{ github.event.inputs.date }}"
           [ -n "$DATE" ] || DATE="$RELEASE_TAG"
@@ -80,10 +86,10 @@ jobs:
             20[0-9][0-9]-[0-9][0-9]-[0-9][0-9]) ;;
             *) echo "::error::date '$DATE' is not YYYY-MM-DD"; exit 1 ;;
           esac
-          YOSYS=$(sed -n 's/^  YOSYS_RELEASE_TAG: "\([0-9-]*\)"$/\1/p' .github/workflows/build-pre-release.yaml)
+          YOSYS=$(python3 scripts/yosys-pairing.py newest-complete | sed -n 's/^date=//p')
           case "$YOSYS" in
             20[0-9][0-9]-[0-9][0-9]-[0-9][0-9]) ;;
-            *) echo "::error::no YOSYS_RELEASE_TAG literal in build-pre-release.yaml"; exit 1 ;;
+            *) echo "::error::no complete YosysHQ oss-cad-suite release found"; exit 1 ;;
           esac
           {
             echo "date=$DATE"
@@ -91,6 +97,7 @@ jobs:
             echo "yosys_release_tag=$YOSYS"
           } >> "$GITHUB_OUTPUT"
           echo "tag: upstream-$DATE · yosys release: $YOSYS"
+          echo "yosys: YosysHQ oss-cad-suite \`$YOSYS\` (the newest with the three suites)" >> "$GITHUB_STEP_SUMMARY"
 
       # Fail FAST on a stable release of the same tag (there should never
       # be one: make-pre-release-stable refuses upstream-* tags).
