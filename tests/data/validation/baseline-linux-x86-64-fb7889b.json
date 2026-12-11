@@ -1,0 +1,1624 @@
+{
+  "bram": {
+    "xc7a35tcpg236": {
+      "bit_bytes": 2192116,
+      "brams": 1,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 26,
+      "fmax_mhz": 541.7117919921875,
+      "luts": 30,
+      "pnr_seconds": 4.08
+    }
+  },
+  "bram-sdp-regclkb": {
+    "xc7a35tcpg236": {
+      "bit_bytes": 2192116,
+      "brams": 1,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 9,
+      "fmax_mhz": 548.847412109375,
+      "luts": 46,
+      "pnr_seconds": 2.33
+    }
+  },
+  "bufgmux": {
+    "xc7a200tfbg484": {
+      "bit_bytes": 9730757,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 96,
+      "fmax_mhz": 398.2477111816406,
+      "luts": 192,
+      "pnr_seconds": 5.72
+    }
+  },
+  "carry-const-di": {
+    "xc7a35tcpg236": {
+      "bit_bytes": 2192116,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 7,
+      "fmax_mhz": 425.1700744628906,
+      "luts": 14,
+      "pnr_seconds": 3.12
+    }
+  },
+  "carry64": {
+    "xc7a35tcpg236": {
+      "bit_bytes": 2192116,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 128,
+      "fmax_mhz": 235.12815856933594,
+      "luts": 257,
+      "pnr_seconds": 3.44
+    }
+  },
+  "clk-cascade": {
+    "xc7a35tcsg324": {
+      "bit_bytes": 2192116,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 44,
+      "fmax_mhz": 402.7386169433594,
+      "luts": 97,
+      "pnr_seconds": 20.03
+    }
+  },
+  "congestion-local": {
+    "xc7a35tcpg236": {
+      "bit_bytes": 2192116,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 12288,
+      "fmax_mhz": 485.2013244628906,
+      "luts": 12309,
+      "pnr_seconds": 35.7
+    }
+  },
+  "congestion-scatter": {
+    "xc7a35tcpg236": {
+      "bit_bytes": 2192116,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 12288,
+      "fmax_mhz": 438.7889404296875,
+      "luts": 12309,
+      "pnr_seconds": 78.27
+    }
+  },
+  "constant": {
+    "xc7a100tcsg324": {
+      "bit_bytes": 3825893,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 1,
+      "fmax_mhz": 1043.84130859375,
+      "luts": 1,
+      "pnr_seconds": 4.56
+    },
+    "xc7a100tfgg484": {
+      "bit_bytes": 3825893,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 1,
+      "fmax_mhz": 1043.84130859375,
+      "luts": 1,
+      "pnr_seconds": 4.51
+    },
+    "xc7a100tfgg676": {
+      "bit_bytes": 3825893,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 1,
+      "fmax_mhz": 1043.84130859375,
+      "luts": 1,
+      "pnr_seconds": 4.54
+    },
+    "xc7a100tftg256": {
+      "bit_bytes": 3825893,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 1,
+      "fmax_mhz": 1043.84130859375,
+      "luts": 1,
+      "pnr_seconds": 4.51
+    },
+    "xc7a200tfbg484": {
+      "bit_bytes": 9730757,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 1,
+      "fmax_mhz": 1043.84130859375,
+      "luts": 1,
+      "pnr_seconds": 7.87
+    },
+    "xc7a200tfbg676": {
+      "bit_bytes": 9730757,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 1,
+      "fmax_mhz": 1043.84130859375,
+      "luts": 1,
+      "pnr_seconds": 7.77
+    },
+    "xc7a200tfbv484": {
+      "bit_bytes": 9730757,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 1,
+      "fmax_mhz": 1043.84130859375,
+      "luts": 1,
+      "pnr_seconds": 7.99
+    },
+    "xc7a200tfbv676": {
+      "bit_bytes": 9730757,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 1,
+      "fmax_mhz": 1043.84130859375,
+      "luts": 1,
+      "pnr_seconds": 7.76
+    },
+    "xc7a200tffg1156": {
+      "bit_bytes": 9730758,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 1,
+      "fmax_mhz": 1043.84130859375,
+      "luts": 1,
+      "pnr_seconds": 7.86
+    },
+    "xc7a200tffv1156": {
+      "bit_bytes": 9730758,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 1,
+      "fmax_mhz": 1043.84130859375,
+      "luts": 1,
+      "pnr_seconds": 7.81
+    },
+    "xc7a200tsbg484": {
+      "bit_bytes": 9730757,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 1,
+      "fmax_mhz": 1043.84130859375,
+      "luts": 1,
+      "pnr_seconds": 7.78
+    },
+    "xc7a200tsbv484": {
+      "bit_bytes": 9730757,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 1,
+      "fmax_mhz": 1043.84130859375,
+      "luts": 1,
+      "pnr_seconds": 7.77
+    },
+    "xc7a35tcpg236": {
+      "bit_bytes": 2192116,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 1,
+      "fmax_mhz": 1043.84130859375,
+      "luts": 1,
+      "pnr_seconds": 3.06
+    },
+    "xc7a35tcsg324": {
+      "bit_bytes": 2192116,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 1,
+      "fmax_mhz": 1043.84130859375,
+      "luts": 1,
+      "pnr_seconds": 3.03
+    },
+    "xc7a35tcsg325": {
+      "bit_bytes": 2192116,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 1,
+      "fmax_mhz": 1043.84130859375,
+      "luts": 1,
+      "pnr_seconds": 2.99
+    },
+    "xc7a35tfgg484": {
+      "bit_bytes": 2192116,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 1,
+      "fmax_mhz": 1043.84130859375,
+      "luts": 1,
+      "pnr_seconds": 3.07
+    },
+    "xc7a35tftg256": {
+      "bit_bytes": 2192116,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 1,
+      "fmax_mhz": 1043.84130859375,
+      "luts": 1,
+      "pnr_seconds": 3.11
+    },
+    "xc7a50tcpg236": {
+      "bit_bytes": 2192116,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 1,
+      "fmax_mhz": 1043.84130859375,
+      "luts": 1,
+      "pnr_seconds": 3.03
+    },
+    "xc7a50tcsg324": {
+      "bit_bytes": 2192116,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 1,
+      "fmax_mhz": 1043.84130859375,
+      "luts": 1,
+      "pnr_seconds": 3.07
+    },
+    "xc7a50tcsg325": {
+      "bit_bytes": 2192116,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 1,
+      "fmax_mhz": 1043.84130859375,
+      "luts": 1,
+      "pnr_seconds": 3.13
+    },
+    "xc7a50tfgg484": {
+      "bit_bytes": 2192116,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 1,
+      "fmax_mhz": 1043.84130859375,
+      "luts": 1,
+      "pnr_seconds": 3.13
+    },
+    "xc7a50tftg256": {
+      "bit_bytes": 2192116,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 1,
+      "fmax_mhz": 1043.84130859375,
+      "luts": 1,
+      "pnr_seconds": 3.21
+    },
+    "xc7k160tfbg484": {
+      "bit_bytes": 6692677,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 1,
+      "fmax_mhz": 1176.4705810546875,
+      "luts": 1,
+      "pnr_seconds": 6.9
+    },
+    "xc7k160tfbg676": {
+      "bit_bytes": 6692677,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 1,
+      "fmax_mhz": 1169.590576171875,
+      "luts": 1,
+      "pnr_seconds": 8.33
+    },
+    "xc7k160tfbv484": {
+      "bit_bytes": 6692677,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 1,
+      "fmax_mhz": 1176.4705810546875,
+      "luts": 1,
+      "pnr_seconds": 6.82
+    },
+    "xc7k160tfbv676": {
+      "bit_bytes": 6692677,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 1,
+      "fmax_mhz": 1169.590576171875,
+      "luts": 1,
+      "pnr_seconds": 7.25
+    },
+    "xc7k160tffg676": {
+      "bit_bytes": 6692677,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 1,
+      "fmax_mhz": 1169.590576171875,
+      "luts": 1,
+      "pnr_seconds": 6.7
+    },
+    "xc7k160tffv676": {
+      "bit_bytes": 6692677,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 1,
+      "fmax_mhz": 1169.590576171875,
+      "luts": 1,
+      "pnr_seconds": 7.33
+    },
+    "xc7k325tffg676": {
+      "bit_bytes": 11443717,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 1,
+      "fmax_mhz": 1176.4705810546875,
+      "luts": 1,
+      "pnr_seconds": 10.53
+    },
+    "xc7k325tffg900": {
+      "bit_bytes": 11443717,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 1,
+      "fmax_mhz": 1176.4705810546875,
+      "luts": 1,
+      "pnr_seconds": 11.0
+    },
+    "xc7k70tfbg484": {
+      "bit_bytes": 3011428,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 1,
+      "fmax_mhz": 1176.4705810546875,
+      "luts": 1,
+      "pnr_seconds": 3.58
+    },
+    "xc7k70tfbg676": {
+      "bit_bytes": 3011428,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 1,
+      "fmax_mhz": 1176.4705810546875,
+      "luts": 1,
+      "pnr_seconds": 3.74
+    },
+    "xc7k70tfbv484": {
+      "bit_bytes": 3011428,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 1,
+      "fmax_mhz": 1176.4705810546875,
+      "luts": 1,
+      "pnr_seconds": 3.72
+    },
+    "xc7k70tfbv676": {
+      "bit_bytes": 3011428,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 1,
+      "fmax_mhz": 1176.4705810546875,
+      "luts": 1,
+      "pnr_seconds": 3.77
+    },
+    "xc7s100fgga484": {
+      "bit_bytes": 3686917,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 1,
+      "fmax_mhz": 1053.74072265625,
+      "luts": 1,
+      "pnr_seconds": 4.87
+    },
+    "xc7s100fgga676": {
+      "bit_bytes": 3686917,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 1,
+      "fmax_mhz": 1053.74072265625,
+      "luts": 1,
+      "pnr_seconds": 4.86
+    },
+    "xc7s25csga225": {
+      "bit_bytes": 1241908,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 1,
+      "fmax_mhz": 1043.84130859375,
+      "luts": 1,
+      "pnr_seconds": 1.6
+    },
+    "xc7s25csga324": {
+      "bit_bytes": 1241908,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 1,
+      "fmax_mhz": 1043.84130859375,
+      "luts": 1,
+      "pnr_seconds": 2.13
+    },
+    "xc7s25ftgb196": {
+      "bit_bytes": 1241908,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 1,
+      "fmax_mhz": 1043.84130859375,
+      "luts": 1,
+      "pnr_seconds": 1.88
+    },
+    "xc7s50csga324": {
+      "bit_bytes": 2192116,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 1,
+      "fmax_mhz": 1043.84130859375,
+      "luts": 1,
+      "pnr_seconds": 3.13
+    },
+    "xc7s50fgga484": {
+      "bit_bytes": 2192116,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 1,
+      "fmax_mhz": 1043.84130859375,
+      "luts": 1,
+      "pnr_seconds": 3.11
+    },
+    "xc7s50ftgb196": {
+      "bit_bytes": 2192116,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 1,
+      "fmax_mhz": 1024.5902099609375,
+      "luts": 1,
+      "pnr_seconds": 3.12
+    },
+    "xc7s75fgga484": {
+      "bit_bytes": 3686916,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 1,
+      "fmax_mhz": 1053.74072265625,
+      "luts": 1,
+      "pnr_seconds": 4.92
+    },
+    "xc7s75fgga676": {
+      "bit_bytes": 3686916,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 1,
+      "fmax_mhz": 1053.74072265625,
+      "luts": 1,
+      "pnr_seconds": 4.93
+    },
+    "xc7z007sclg225": {
+      "bit_bytes": 2083845,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 1,
+      "fmax_mhz": 1043.84130859375,
+      "luts": 1,
+      "pnr_seconds": 2.4
+    },
+    "xc7z007sclg400": {
+      "bit_bytes": 2083845,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 1,
+      "fmax_mhz": 1043.84130859375,
+      "luts": 1,
+      "pnr_seconds": 2.49
+    },
+    "xc7z010clg225": {
+      "bit_bytes": 2083844,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 1,
+      "fmax_mhz": 1043.84130859375,
+      "luts": 1,
+      "pnr_seconds": 2.23
+    },
+    "xc7z010clg400": {
+      "bit_bytes": 2083844,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 1,
+      "fmax_mhz": 1043.84130859375,
+      "luts": 1,
+      "pnr_seconds": 2.31
+    },
+    "xc7z015clg485": {
+      "bit_bytes": 3510772,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 1,
+      "fmax_mhz": 1043.84130859375,
+      "luts": 1,
+      "pnr_seconds": 7.29
+    },
+    "xc7z020clg400": {
+      "bit_bytes": 4045668,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 1,
+      "fmax_mhz": 1024.5902099609375,
+      "luts": 1,
+      "pnr_seconds": 4.3
+    },
+    "xc7z020clg484": {
+      "bit_bytes": 4045668,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 1,
+      "fmax_mhz": 1024.5902099609375,
+      "luts": 1,
+      "pnr_seconds": 4.31
+    },
+    "xc7z030fbg484": {
+      "bit_bytes": 5980020,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 1,
+      "fmax_mhz": 1024.5902099609375,
+      "luts": 1,
+      "pnr_seconds": 4.24
+    },
+    "xc7z030fbg676": {
+      "bit_bytes": 5980020,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 1,
+      "fmax_mhz": 1024.5902099609375,
+      "luts": 1,
+      "pnr_seconds": 5.51
+    },
+    "xc7z030fbv484": {
+      "bit_bytes": 5980020,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 1,
+      "fmax_mhz": 1024.5902099609375,
+      "luts": 1,
+      "pnr_seconds": 4.41
+    },
+    "xc7z030fbv676": {
+      "bit_bytes": 5980020,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 1,
+      "fmax_mhz": 1024.5902099609375,
+      "luts": 1,
+      "pnr_seconds": 4.21
+    },
+    "xc7z030ffg676": {
+      "bit_bytes": 5980020,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 1,
+      "fmax_mhz": 1024.5902099609375,
+      "luts": 1,
+      "pnr_seconds": 4.1
+    },
+    "xc7z030ffv676": {
+      "bit_bytes": 5980020,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 1,
+      "fmax_mhz": 1024.5902099609375,
+      "luts": 1,
+      "pnr_seconds": 4.3
+    },
+    "xc7z030sbg485": {
+      "bit_bytes": 5980020,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 1,
+      "fmax_mhz": 1024.5902099609375,
+      "luts": 1,
+      "pnr_seconds": 4.33
+    },
+    "xc7z030sbv485": {
+      "bit_bytes": 5980020,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 1,
+      "fmax_mhz": 1024.5902099609375,
+      "luts": 1,
+      "pnr_seconds": 4.19
+    },
+    "xc7z035fbg676": {
+      "bit_bytes": 13321508,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 1,
+      "fmax_mhz": 1024.5902099609375,
+      "luts": 1,
+      "pnr_seconds": 8.76
+    },
+    "xc7z035fbv676": {
+      "bit_bytes": 13321508,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 1,
+      "fmax_mhz": 1024.5902099609375,
+      "luts": 1,
+      "pnr_seconds": 9.04
+    },
+    "xc7z035ffg676": {
+      "bit_bytes": 13321508,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 1,
+      "fmax_mhz": 1024.5902099609375,
+      "luts": 1,
+      "pnr_seconds": 9.02
+    },
+    "xc7z035ffg900": {
+      "bit_bytes": 13321508,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 1,
+      "fmax_mhz": 1024.5902099609375,
+      "luts": 1,
+      "pnr_seconds": 9.22
+    },
+    "xc7z035ffv676": {
+      "bit_bytes": 13321508,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 1,
+      "fmax_mhz": 1024.5902099609375,
+      "luts": 1,
+      "pnr_seconds": 8.98
+    },
+    "xc7z035ffv900": {
+      "bit_bytes": 13321508,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 1,
+      "fmax_mhz": 1024.5902099609375,
+      "luts": 1,
+      "pnr_seconds": 8.96
+    },
+    "xc7z045fbg676": {
+      "bit_bytes": 13321508,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 1,
+      "fmax_mhz": 1024.5902099609375,
+      "luts": 1,
+      "pnr_seconds": 8.67
+    },
+    "xc7z045fbv676": {
+      "bit_bytes": 13321508,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 1,
+      "fmax_mhz": 1024.5902099609375,
+      "luts": 1,
+      "pnr_seconds": 8.66
+    },
+    "xc7z045ffg676": {
+      "bit_bytes": 13321508,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 1,
+      "fmax_mhz": 1024.5902099609375,
+      "luts": 1,
+      "pnr_seconds": 8.59
+    },
+    "xc7z045ffg900": {
+      "bit_bytes": 13321508,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 1,
+      "fmax_mhz": 1024.5902099609375,
+      "luts": 1,
+      "pnr_seconds": 11.98
+    },
+    "xc7z045ffv676": {
+      "bit_bytes": 13321508,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 1,
+      "fmax_mhz": 1024.5902099609375,
+      "luts": 1,
+      "pnr_seconds": 8.76
+    },
+    "xc7z045ffv900": {
+      "bit_bytes": 13321508,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 1,
+      "fmax_mhz": 1024.5902099609375,
+      "luts": 1,
+      "pnr_seconds": 11.75
+    },
+    "xc7z100ffg1156": {
+      "bit_bytes": 17416453,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 1,
+      "fmax_mhz": 1043.84130859375,
+      "luts": 1,
+      "pnr_seconds": 14.31
+    },
+    "xc7z100ffg900": {
+      "bit_bytes": 17416452,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 1,
+      "fmax_mhz": 1024.5902099609375,
+      "luts": 1,
+      "pnr_seconds": 14.37
+    },
+    "xc7z100ffv1156": {
+      "bit_bytes": 17416453,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 1,
+      "fmax_mhz": 1043.84130859375,
+      "luts": 1,
+      "pnr_seconds": 14.36
+    },
+    "xc7z100ffv900": {
+      "bit_bytes": 17416452,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 1,
+      "fmax_mhz": 1024.5902099609375,
+      "luts": 1,
+      "pnr_seconds": 14.14
+    }
+  },
+  "demo-arty": {
+    "xc7a35tcsg324": {
+      "bit_bytes": 2192116,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 25,
+      "fmax_mhz": 408.16326904296875,
+      "luts": 56,
+      "pnr_seconds": 3.12
+    }
+  },
+  "demo-basys3": {
+    "xc7a35tcpg236": {
+      "bit_bytes": 2192116,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 25,
+      "fmax_mhz": 387.596923828125,
+      "luts": 56,
+      "pnr_seconds": 3.06
+    }
+  },
+  "demo-genesys2": {
+    "xc7k325tffg900": {
+      "bit_bytes": 11443717,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 25,
+      "fmax_mhz": 416.3197326660156,
+      "luts": 56,
+      "pnr_seconds": 8.29
+    }
+  },
+  "demo-zybo": {
+    "xc7z010clg400": {
+      "bit_bytes": 2083844,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 25,
+      "fmax_mhz": 387.596923828125,
+      "luts": 56,
+      "pnr_seconds": 2.26
+    }
+  },
+  "dsp-autoreset-patdet": {
+    "xc7a35tcpg236": {
+      "bit_bytes": 2192116,
+      "brams": 0,
+      "dsps": 1,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 96,
+      "fmax_mhz": 290.7822265625,
+      "luts": 214,
+      "pnr_seconds": 2.38
+    }
+  },
+  "dsp-default-regs": {
+    "xc7a35tcsg324": {
+      "bit_bytes": 2192116,
+      "brams": 0,
+      "dsps": 1,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 0,
+      "fmax_mhz": null,
+      "luts": 0,
+      "pnr_seconds": 2.66
+    }
+  },
+  "dsp-sel-pattern-c": {
+    "xc7a35tcsg324": {
+      "bit_bytes": 2192116,
+      "brams": 0,
+      "dsps": 1,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 0,
+      "fmax_mhz": null,
+      "luts": 0,
+      "pnr_seconds": 2.98
+    }
+  },
+  "dsp-simd-four12": {
+    "xc7a35tcsg324": {
+      "bit_bytes": 2192116,
+      "brams": 0,
+      "dsps": 1,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 0,
+      "fmax_mhz": null,
+      "luts": 0,
+      "pnr_seconds": 2.64
+    }
+  },
+  "dsp48": {
+    "xc7a35tcpg236": {
+      "bit_bytes": 2192116,
+      "brams": 0,
+      "dsps": 1,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 36,
+      "fmax_mhz": 430.2926330566406,
+      "luts": 81,
+      "pnr_seconds": 3.24
+    }
+  },
+  "fanout": {
+    "xc7a35tcpg236": {
+      "bit_bytes": 2192116,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 257,
+      "fmax_mhz": 423.1908874511719,
+      "luts": 333,
+      "pnr_seconds": 3.61
+    }
+  },
+  "gt-common-enable-drp": {
+    "xc7a100tfgg484": {
+      "bit_bytes": 3825893,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 13,
+      "fmax_mhz": 541.7117919921875,
+      "luts": 29,
+      "pnr_seconds": 3.66
+    }
+  },
+  "gt-refclk-in-use": {
+    "xc7a100tfgg484": {
+      "bit_bytes": 3825893,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 9,
+      "fmax_mhz": 599.1611938476562,
+      "luts": 17,
+      "pnr_seconds": 3.5
+    }
+  },
+  "gtp-common-pll-cfg": {
+    "xc7a100tfgg484": {
+      "bit_bytes": 3825893,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 9,
+      "fmax_mhz": 599.1611938476562,
+      "luts": 17,
+      "pnr_seconds": 3.76
+    }
+  },
+  "hier": {
+    "xc7a35tcpg236": {
+      "bit_bytes": 2192116,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 22,
+      "fmax_mhz": 483.3252868652344,
+      "luts": 9,
+      "pnr_seconds": 3.0
+    }
+  },
+  "k325-blinky": {
+    "xc7k325tffg676": {
+      "bit_bytes": 11443717,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 24,
+      "fmax_mhz": 419.2872009277344,
+      "luts": 48,
+      "pnr_seconds": 8.61
+    }
+  },
+  "k325-hr-diff": {
+    "xc7k325tffg676": {
+      "bit_bytes": 11443717,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 24,
+      "fmax_mhz": 429.36883544921875,
+      "luts": 48,
+      "pnr_seconds": 8.03
+    }
+  },
+  "lutram": {
+    "xc7a35tcpg236": {
+      "bit_bytes": 2192116,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 28,
+      "fmax_mhz": 599.1611938476562,
+      "luts": 48,
+      "pnr_seconds": 3.13
+    }
+  },
+  "odiv2-bufgce": {
+    "xc7a200tfbg484": {
+      "bit_bytes": 9730757,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 26,
+      "fmax_mhz": 372.5782470703125,
+      "luts": 56,
+      "pnr_seconds": 6.12
+    }
+  },
+  "oserdes-t1low": {
+    "xc7a35tcsg324": {
+      "bit_bytes": 2192116,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 1,
+      "fmax_mhz": 1043.84130859375,
+      "luts": 1,
+      "pnr_seconds": 2.45
+    }
+  },
+  "pll": {
+    "xc7a35tcpg236": {
+      "bit_bytes": 2192116,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 22,
+      "fmax_mhz": 398.88311767578125,
+      "luts": 49,
+      "pnr_seconds": 3.06
+    }
+  },
+  "pll-bufg-feedback": {
+    "xc7s50csga324": {
+      "bit_bytes": 2192116,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 24,
+      "fmax_mhz": 398.88311767578125,
+      "luts": 49,
+      "pnr_seconds": 10.86
+    }
+  },
+  "sa-lutff-fanout": {
+    "xc7a35tcpg236": {
+      "bit_bytes": 2192116,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 40,
+      "fmax_mhz": 262.4671936035156,
+      "luts": 37,
+      "pnr_seconds": 2.72
+    }
+  },
+  "sonata-blinky": {
+    "xc7a50tcsg324": {
+      "bit_bytes": 2192116,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 31,
+      "fmax_mhz": 377.64349365234375,
+      "luts": 64,
+      "pnr_seconds": 3.08
+    }
+  },
+  "spartan7-blinky": {
+    "xc7s50csga324": {
+      "bit_bytes": 2192116,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 24,
+      "fmax_mhz": 420.6983337402344,
+      "luts": 48,
+      "pnr_seconds": 3.05
+    }
+  },
+  "srl": {
+    "xc7a35tcpg236": {
+      "bit_bytes": 2192116,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 0,
+      "fmax_mhz": 509.6839904785156,
+      "luts": 1,
+      "pnr_seconds": 3.0
+    }
+  },
+  "srl-cascade": {
+    "xc7a35tcpg236": {
+      "bit_bytes": 2192116,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 0,
+      "fmax_mhz": 482.8584899902344,
+      "luts": 4,
+      "pnr_seconds": 3.03
+    }
+  },
+  "srl-cascade-deep": {
+    "xc7a35tcpg236": {
+      "bit_bytes": 2192116,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 0,
+      "fmax_mhz": 482.8584899902344,
+      "luts": 8,
+      "pnr_seconds": 2.99
+    }
+  },
+  "tristate": {
+    "xc7a35tcpg236": {
+      "bit_bytes": 2192116,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 24,
+      "fmax_mhz": 398.88311767578125,
+      "luts": 49,
+      "pnr_seconds": 3.08
+    }
+  },
+  "vclk": {
+    "xc7a35tcpg236": {
+      "bit_bytes": 2192116,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 24,
+      "fmax_mhz": 420.6983337402344,
+      "luts": 48,
+      "pnr_seconds": 3.09
+    }
+  },
+  "widemux": {
+    "xc7a35tcpg236": {
+      "bit_bytes": 2192116,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 38,
+      "fmax_mhz": 408.4967346191406,
+      "luts": 26,
+      "pnr_seconds": 3.13
+    }
+  },
+  "z015-bram-mmcm": {
+    "xc7z015clg485": {
+      "bit_bytes": 3510772,
+      "brams": 2,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 20,
+      "fmax_mhz": 524.1090087890625,
+      "luts": 58,
+      "pnr_seconds": 5.61
+    }
+  },
+  "z020-mmcm-clkfbin-clkin2": {
+    "xc7z020clg400": {
+      "bit_bytes": 4045668,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 28,
+      "fmax_mhz": 391.5426940917969,
+      "luts": 56,
+      "pnr_seconds": 3.21
+    }
+  },
+  "z030-hp-oddr": {
+    "xc7z030fbg676": {
+      "bit_bytes": 5980020,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 2,
+      "fmax_mhz": 1043.84130859375,
+      "luts": 1,
+      "pnr_seconds": 6.57
+    }
+  },
+  "z030-hp-pair": {
+    "xc7z030fbg676": {
+      "bit_bytes": 5980020,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 65,
+      "fmax_mhz": 819.672119140625,
+      "luts": 2,
+      "pnr_seconds": 4.25
+    }
+  },
+  "z100-bank12-clock": {
+    "xc7z100ffg900": {
+      "bit_bytes": 17416452,
+      "brams": 0,
+      "dsps": 0,
+      "env": {
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "ffs": 24,
+      "fmax_mhz": 420.6983337402344,
+      "luts": 48,
+      "pnr_seconds": 10.98
+    }
+  }
+}

@@ -1,0 +1,906 @@
+{
+  "mode": "report",
+  "platform": "linux-x86-64",
+  "results": [
+    {
+      "description": "1024x16 block RAM with a registered read port",
+      "error": "",
+      "findings": [],
+      "log_tail": "",
+      "metrics": {
+        "bit_bytes": 2192116,
+        "brams": 1,
+        "dsps": 0,
+        "ffs": 26,
+        "fmax_mhz": 541.7117919921875,
+        "luts": 30,
+        "pnr_seconds": 2.51
+      },
+      "notes": [
+        "baseline recorded with different tool versions"
+      ],
+      "part": "xc7a35tcpg236",
+      "status": "WARN",
+      "test": "bram"
+    },
+    {
+      "description": "A RAMB36E1 in simple dual port with both output registers on leaves ZINV_REGCLKB clear",
+      "error": "",
+      "findings": [],
+      "log_tail": "",
+      "metrics": {
+        "bit_bytes": 2192116,
+        "brams": 1,
+        "dsps": 0,
+        "ffs": 9,
+        "fmax_mhz": 548.847412109375,
+        "luts": 46,
+        "pnr_seconds": 2.79
+      },
+      "notes": [
+        "baseline recorded with different tool versions"
+      ],
+      "part": "xc7a35tcpg236",
+      "status": "WARN",
+      "test": "bram-sdp-regclkb"
+    },
+    {
+      "description": "BUFGMUX, BUFGMUX_1, BUFGMUX_CTRL and an asynchronous BUFGMUX are packed as BUFGCTRL sites",
+      "error": "",
+      "findings": [],
+      "log_tail": "",
+      "metrics": {
+        "bit_bytes": 9730757,
+        "brams": 0,
+        "dsps": 0,
+        "ffs": 96,
+        "fmax_mhz": 398.2477111816406,
+        "luts": 192,
+        "pnr_seconds": 7.83
+      },
+      "notes": [
+        "baseline recorded with different tool versions"
+      ],
+      "part": "xc7a200tfbg484",
+      "status": "WARN",
+      "test": "bufgmux"
+    },
+    {
+      "description": "carry chain with const-GND DI + CO fabric fanout places and routes (Hans Baier's class, fixed by the carry-O relocation + our split fixes)",
+      "error": "",
+      "findings": [],
+      "log_tail": "",
+      "metrics": {
+        "bit_bytes": 2192116,
+        "brams": 0,
+        "dsps": 0,
+        "ffs": 7,
+        "fmax_mhz": 425.1700744628906,
+        "luts": 14,
+        "pnr_seconds": 3.32
+      },
+      "notes": [
+        "baseline recorded with different tool versions"
+      ],
+      "part": "xc7a35tcpg236",
+      "status": "WARN",
+      "test": "carry-const-di"
+    },
+    {
+      "description": "64-bit counter and adder: long CARRY4 chains",
+      "error": "",
+      "findings": [],
+      "log_tail": "",
+      "metrics": {
+        "bit_bytes": 2192116,
+        "brams": 0,
+        "dsps": 0,
+        "ffs": 128,
+        "fmax_mhz": 235.12815856933594,
+        "luts": 257,
+        "pnr_seconds": 3.72
+      },
+      "notes": [
+        "baseline recorded with different tool versions"
+      ],
+      "part": "xc7a35tcpg236",
+      "status": "WARN",
+      "test": "carry64"
+    },
+    {
+      "description": "An MMCM in a top clock row two regions from the BUFG tile reaches its BUFGs on dedicated clock routing",
+      "error": "",
+      "findings": [],
+      "log_tail": "",
+      "metrics": {
+        "bit_bytes": 2192116,
+        "brams": 0,
+        "dsps": 0,
+        "ffs": 44,
+        "fmax_mhz": 402.7386169433594,
+        "luts": 97,
+        "pnr_seconds": 17.61
+      },
+      "notes": [
+        "baseline recorded with different tool versions"
+      ],
+      "part": "xc7a35tcsg324",
+      "status": "WARN",
+      "test": "clk-cascade"
+    },
+    {
+      "description": "Congestion bench, neighbour ring (STRIDE=1): the control leg",
+      "error": "",
+      "findings": [],
+      "log_tail": "",
+      "metrics": {
+        "bit_bytes": 2192116,
+        "brams": 0,
+        "dsps": 0,
+        "ffs": 12288,
+        "fmax_mhz": 468.1648254394531,
+        "luts": 12309,
+        "pnr_seconds": 42.67
+      },
+      "notes": [
+        "fmax_mhz: 485.2013244628906 -> 468.1648254394531 (-3.5%, worse)",
+        "baseline recorded with different tool versions"
+      ],
+      "part": "xc7a35tcpg236",
+      "status": "WARN",
+      "test": "congestion-local"
+    },
+    {
+      "description": "Congestion bench, scattered permutation (STRIDE=61): the stress leg",
+      "error": "",
+      "findings": [],
+      "log_tail": "",
+      "metrics": {
+        "bit_bytes": 2192116,
+        "brams": 0,
+        "dsps": 0,
+        "ffs": 12288,
+        "fmax_mhz": 438.7889404296875,
+        "luts": 12309,
+        "pnr_seconds": 87.91
+      },
+      "notes": [
+        "baseline recorded with different tool versions"
+      ],
+      "part": "xc7a35tcpg236",
+      "status": "WARN",
+      "test": "congestion-scatter"
+    },
+    {
+      "description": "Upstream blinky for the Digilent Arty A7-35 (openXC7/demo-projects, untouched)",
+      "error": "",
+      "findings": [],
+      "log_tail": "",
+      "metrics": {
+        "bit_bytes": 2192116,
+        "brams": 0,
+        "dsps": 0,
+        "ffs": 25,
+        "fmax_mhz": 408.16326904296875,
+        "luts": 56,
+        "pnr_seconds": 3.26
+      },
+      "notes": [
+        "baseline recorded with different tool versions"
+      ],
+      "part": "xc7a35tcsg324",
+      "status": "WARN",
+      "test": "demo-arty"
+    },
+    {
+      "description": "Upstream blinky for the Digilent Basys 3 (openXC7/demo-projects, untouched)",
+      "error": "",
+      "findings": [],
+      "log_tail": "",
+      "metrics": {
+        "bit_bytes": 2192116,
+        "brams": 0,
+        "dsps": 0,
+        "ffs": 25,
+        "fmax_mhz": 387.596923828125,
+        "luts": 56,
+        "pnr_seconds": 3.22
+      },
+      "notes": [
+        "baseline recorded with different tool versions"
+      ],
+      "part": "xc7a35tcpg236",
+      "status": "WARN",
+      "test": "demo-basys3"
+    },
+    {
+      "description": "Genesys2 blinky: kintex7 HP differential clock through to a bitstream",
+      "error": "",
+      "findings": [],
+      "log_tail": "",
+      "metrics": {
+        "bit_bytes": 11443717,
+        "brams": 0,
+        "dsps": 0,
+        "ffs": 25,
+        "fmax_mhz": 416.3197326660156,
+        "luts": 56,
+        "pnr_seconds": 9.83
+      },
+      "notes": [
+        "baseline recorded with different tool versions"
+      ],
+      "part": "xc7k325tffg900",
+      "status": "WARN",
+      "test": "demo-genesys2"
+    },
+    {
+      "description": "Upstream blinky for the Digilent Zybo Z7-10 (openXC7/demo-projects, untouched) \u2014 first zynq7 coverage",
+      "error": "",
+      "findings": [],
+      "log_tail": "",
+      "metrics": {
+        "bit_bytes": 2083844,
+        "brams": 0,
+        "dsps": 0,
+        "ffs": 25,
+        "fmax_mhz": 387.596923828125,
+        "luts": 56,
+        "pnr_seconds": 2.17
+      },
+      "notes": [
+        "baseline recorded with different tool versions"
+      ],
+      "part": "xc7z010clg400",
+      "status": "WARN",
+      "test": "demo-zybo"
+    },
+    {
+      "description": "A DSP48E1 with AUTORESET_PATDET = \"RESET_NOT_MATCH\" writes AUTORESET_PATDET_RESET as well",
+      "error": "",
+      "findings": [],
+      "log_tail": "",
+      "metrics": {
+        "bit_bytes": 2192116,
+        "brams": 0,
+        "dsps": 1,
+        "ffs": 96,
+        "fmax_mhz": 290.7822265625,
+        "luts": 214,
+        "pnr_seconds": 3.62
+      },
+      "notes": [
+        "baseline recorded with different tool versions"
+      ],
+      "part": "xc7a35tcpg236",
+      "status": "WARN",
+      "test": "dsp-autoreset-patdet"
+    },
+    {
+      "description": "A DSP48E1 with no *REG attribute keeps its pipeline registers on: no ZMREG, ZPREG or ZOPMODEREG",
+      "error": "",
+      "findings": [],
+      "log_tail": "",
+      "metrics": {
+        "bit_bytes": 2192116,
+        "brams": 0,
+        "dsps": 1,
+        "ffs": 0,
+        "fmax_mhz": null,
+        "luts": 0,
+        "pnr_seconds": 3.6
+      },
+      "notes": [
+        "baseline recorded with different tool versions"
+      ],
+      "part": "xc7a35tcsg324",
+      "status": "WARN",
+      "test": "dsp-default-regs"
+    },
+    {
+      "description": "A DSP48E1 with SEL_PATTERN \"C\" writes SEL_PATTERN_C into the bitstream",
+      "error": "",
+      "findings": [],
+      "log_tail": "",
+      "metrics": {
+        "bit_bytes": 2192116,
+        "brams": 0,
+        "dsps": 1,
+        "ffs": 0,
+        "fmax_mhz": null,
+        "luts": 0,
+        "pnr_seconds": 3.77
+      },
+      "notes": [
+        "baseline recorded with different tool versions"
+      ],
+      "part": "xc7a35tcsg324",
+      "status": "WARN",
+      "test": "dsp-sel-pattern-c"
+    },
+    {
+      "description": "A DSP48E1 with USE_SIMD \"FOUR12\" writes both SIMD features",
+      "error": "",
+      "findings": [],
+      "log_tail": "",
+      "metrics": {
+        "bit_bytes": 2192116,
+        "brams": 0,
+        "dsps": 1,
+        "ffs": 0,
+        "fmax_mhz": null,
+        "luts": 0,
+        "pnr_seconds": 3.77
+      },
+      "notes": [
+        "baseline recorded with different tool versions"
+      ],
+      "part": "xc7a35tcsg324",
+      "status": "WARN",
+      "test": "dsp-simd-four12"
+    },
+    {
+      "description": "Signed multiply-accumulate mapped onto DSP48E1",
+      "error": "",
+      "findings": [],
+      "log_tail": "",
+      "metrics": {
+        "bit_bytes": 2192116,
+        "brams": 0,
+        "dsps": 1,
+        "ffs": 36,
+        "fmax_mhz": 430.2926330566406,
+        "luts": 81,
+        "pnr_seconds": 3.22
+      },
+      "notes": [
+        "baseline recorded with different tool versions"
+      ],
+      "part": "xc7a35tcpg236",
+      "status": "WARN",
+      "test": "dsp48"
+    },
+    {
+      "description": "One flip-flop fanning out to 256 loads",
+      "error": "",
+      "findings": [],
+      "log_tail": "",
+      "metrics": {
+        "bit_bytes": 2192116,
+        "brams": 0,
+        "dsps": 0,
+        "ffs": 257,
+        "fmax_mhz": 423.1908874511719,
+        "luts": 333,
+        "pnr_seconds": 3.88
+      },
+      "notes": [
+        "baseline recorded with different tool versions"
+      ],
+      "part": "xc7a35tcpg236",
+      "status": "WARN",
+      "test": "fanout"
+    },
+    {
+      "description": "A GTPE2_COMMON writes ENABLE_DRP when a channel of its quad drives DRPWE, its own DRP tied off",
+      "error": "",
+      "findings": [],
+      "log_tail": "",
+      "metrics": {
+        "bit_bytes": 3825893,
+        "brams": 0,
+        "dsps": 0,
+        "ffs": 13,
+        "fmax_mhz": 541.7117919921875,
+        "luts": 29,
+        "pnr_seconds": 4.54
+      },
+      "notes": [
+        "baseline recorded with different tool versions"
+      ],
+      "part": "xc7a100tfgg484",
+      "status": "WARN",
+      "test": "gt-common-enable-drp"
+    },
+    {
+      "description": "An IBUFDS_GTE2 that feeds only GTREFCLK0 of a GTPE2_COMMON writes IBUFDS_GTE2_Y0.IN_USE",
+      "error": "",
+      "findings": [],
+      "log_tail": "",
+      "metrics": {
+        "bit_bytes": 3825893,
+        "brams": 0,
+        "dsps": 0,
+        "ffs": 9,
+        "fmax_mhz": 599.1611938476562,
+        "luts": 17,
+        "pnr_seconds": 4.75
+      },
+      "notes": [
+        "baseline recorded with different tool versions"
+      ],
+      "part": "xc7a100tfgg484",
+      "status": "WARN",
+      "test": "gt-refclk-in-use"
+    },
+    {
+      "description": "A GTPE2_COMMON writes the PLL0_CFG and PLL1_CFG it is given, not a fixed 0x1F03DC",
+      "error": "",
+      "findings": [],
+      "log_tail": "",
+      "metrics": {
+        "bit_bytes": 3825893,
+        "brams": 0,
+        "dsps": 0,
+        "ffs": 9,
+        "fmax_mhz": 599.1611938476562,
+        "luts": 17,
+        "pnr_seconds": 4.7
+      },
+      "notes": [
+        "baseline recorded with different tool versions"
+      ],
+      "part": "xc7a100tfgg484",
+      "status": "WARN",
+      "test": "gtp-common-pll-cfg"
+    },
+    {
+      "description": "Two submodules with port passthroughs, left unflattened",
+      "error": "",
+      "findings": [],
+      "log_tail": "",
+      "metrics": {
+        "bit_bytes": 2192116,
+        "brams": 0,
+        "dsps": 0,
+        "ffs": 22,
+        "fmax_mhz": 483.3252868652344,
+        "luts": 9,
+        "pnr_seconds": 3.37
+      },
+      "notes": [
+        "baseline recorded with different tool versions"
+      ],
+      "part": "xc7a35tcpg236",
+      "status": "WARN",
+      "test": "hier"
+    },
+    {
+      "description": "Counter blinky on xc7k325tffg676 \u2014 first kintex7 coverage",
+      "error": "",
+      "findings": [],
+      "log_tail": "",
+      "metrics": {
+        "bit_bytes": 11443717,
+        "brams": 0,
+        "dsps": 0,
+        "ffs": 24,
+        "fmax_mhz": 419.2872009277344,
+        "luts": 48,
+        "pnr_seconds": 10.07
+      },
+      "notes": [
+        "baseline recorded with different tool versions"
+      ],
+      "part": "xc7k325tffg676",
+      "status": "WARN",
+      "test": "k325-blinky"
+    },
+    {
+      "description": "LVDS_25 input on a high-range bank of xc7k325tffg676",
+      "error": "",
+      "findings": [],
+      "log_tail": "",
+      "metrics": {
+        "bit_bytes": 11443717,
+        "brams": 0,
+        "dsps": 0,
+        "ffs": 24,
+        "fmax_mhz": 429.36883544921875,
+        "luts": 48,
+        "pnr_seconds": 8.22
+      },
+      "notes": [
+        "baseline recorded with different tool versions"
+      ],
+      "part": "xc7k325tffg676",
+      "status": "WARN",
+      "test": "k325-hr-diff"
+    },
+    {
+      "description": "64x8 distributed RAM (RAM64M) with async read",
+      "error": "",
+      "findings": [],
+      "log_tail": "",
+      "metrics": {
+        "bit_bytes": 2192116,
+        "brams": 0,
+        "dsps": 0,
+        "ffs": 28,
+        "fmax_mhz": 555.8643798828125,
+        "luts": 48,
+        "pnr_seconds": 2.68
+      },
+      "notes": [
+        "fmax_mhz: 599.1611938476562 -> 555.8643798828125 (-7.2%, worse)",
+        "baseline recorded with different tool versions"
+      ],
+      "part": "xc7a35tcpg236",
+      "status": "DRIFT",
+      "test": "lutram"
+    },
+    {
+      "description": "An ODELAYE2 on a high-range bank fails as one: no ODELAY there",
+      "error": "nextpnr-xilinx failed (exit 125)",
+      "findings": [],
+      "log_tail": "",
+      "metrics": {},
+      "notes": [],
+      "part": "xc7s50csga324",
+      "status": "OK",
+      "test": "odelay-plain-outbuf"
+    },
+    {
+      "description": "The ODIV2 output of an IBUFDS_GTE2 reaches the fabric through MGTCLKOUT and drives a BUFGCE",
+      "error": "",
+      "findings": [],
+      "log_tail": "",
+      "metrics": {
+        "bit_bytes": 9730757,
+        "brams": 0,
+        "dsps": 0,
+        "ffs": 26,
+        "fmax_mhz": 372.5782470703125,
+        "luts": 56,
+        "pnr_seconds": 7.68
+      },
+      "notes": [
+        "baseline recorded with different tool versions"
+      ],
+      "part": "xc7a200tfbg484",
+      "status": "WARN",
+      "test": "odiv2-bufgce"
+    },
+    {
+      "description": "An OSERDESE2 with T1 tied low drives its pad: no ZINV_T1",
+      "error": "",
+      "findings": [],
+      "log_tail": "",
+      "metrics": {
+        "bit_bytes": 2192116,
+        "brams": 0,
+        "dsps": 0,
+        "ffs": 1,
+        "fmax_mhz": 1043.84130859375,
+        "luts": 1,
+        "pnr_seconds": 3.17
+      },
+      "notes": [
+        "baseline recorded with different tool versions"
+      ],
+      "part": "xc7a35tcsg324",
+      "status": "WARN",
+      "test": "oserdes-t1low"
+    },
+    {
+      "description": "PLLE2_BASE with feedback loop, BUFG, and a counter in its domain",
+      "error": "",
+      "findings": [],
+      "log_tail": "",
+      "metrics": {
+        "bit_bytes": 2192116,
+        "brams": 0,
+        "dsps": 0,
+        "ffs": 22,
+        "fmax_mhz": 398.88311767578125,
+        "luts": 49,
+        "pnr_seconds": 3.36
+      },
+      "notes": [
+        "baseline recorded with different tool versions"
+      ],
+      "part": "xc7a35tcpg236",
+      "status": "WARN",
+      "test": "pll"
+    },
+    {
+      "description": "A PLL whose feedback goes through a BUFG gets its output clocks derived",
+      "error": "",
+      "findings": [],
+      "log_tail": "",
+      "metrics": {
+        "bit_bytes": 2192116,
+        "brams": 0,
+        "dsps": 0,
+        "ffs": 24,
+        "fmax_mhz": 398.88311767578125,
+        "luts": 49,
+        "pnr_seconds": 6.23
+      },
+      "notes": [
+        "baseline recorded with different tool versions"
+      ],
+      "part": "xc7s50csga324",
+      "status": "WARN",
+      "test": "pll-bufg-feedback"
+    },
+    {
+      "description": "--placer sa places LUT and flip-flop pairs whose LUT also drives a flip-flop outside the pair",
+      "error": "",
+      "findings": [],
+      "log_tail": "",
+      "metrics": {
+        "bit_bytes": 2192116,
+        "brams": 0,
+        "dsps": 0,
+        "ffs": 40,
+        "fmax_mhz": 262.4671936035156,
+        "luts": 37,
+        "pnr_seconds": 3.74
+      },
+      "notes": [
+        "baseline recorded with different tool versions"
+      ],
+      "part": "xc7a35tcpg236",
+      "status": "WARN",
+      "test": "sa-lutff-fanout"
+    },
+    {
+      "description": "Knight-rider blinky on xc7a50tcsg324 clocked from the Sonata board oscillator (left-bank clock-capable pad P15)",
+      "error": "",
+      "findings": [],
+      "log_tail": "",
+      "metrics": {
+        "bit_bytes": 2192116,
+        "brams": 0,
+        "dsps": 0,
+        "ffs": 31,
+        "fmax_mhz": 377.64349365234375,
+        "luts": 64,
+        "pnr_seconds": 2.81
+      },
+      "notes": [
+        "baseline recorded with different tool versions"
+      ],
+      "part": "xc7a50tcsg324",
+      "status": "WARN",
+      "test": "sonata-blinky"
+    },
+    {
+      "description": "Counter blinky on xc7s50csga324 \u2014 first spartan7 coverage",
+      "error": "",
+      "findings": [],
+      "log_tail": "",
+      "metrics": {
+        "bit_bytes": 2192116,
+        "brams": 0,
+        "dsps": 0,
+        "ffs": 24,
+        "fmax_mhz": 420.6983337402344,
+        "luts": 48,
+        "pnr_seconds": 2.55
+      },
+      "notes": [
+        "baseline recorded with different tool versions"
+      ],
+      "part": "xc7s50csga324",
+      "status": "WARN",
+      "test": "spartan7-blinky"
+    },
+    {
+      "description": "32-deep rotating shift register mapped onto one SRLC32E",
+      "error": "",
+      "findings": [],
+      "log_tail": "",
+      "metrics": {
+        "bit_bytes": 2192116,
+        "brams": 0,
+        "dsps": 0,
+        "ffs": 0,
+        "fmax_mhz": 509.6839904785156,
+        "luts": 1,
+        "pnr_seconds": 2.63
+      },
+      "notes": [
+        "baseline recorded with different tool versions"
+      ],
+      "part": "xc7a35tcpg236",
+      "status": "WARN",
+      "test": "srl"
+    },
+    {
+      "description": "128-deep shift register: four SRLC32Es chained through the in-slice MC31 cascade",
+      "error": "",
+      "findings": [],
+      "log_tail": "",
+      "metrics": {
+        "bit_bytes": 2192116,
+        "brams": 0,
+        "dsps": 0,
+        "ffs": 0,
+        "fmax_mhz": 482.8584899902344,
+        "luts": 4,
+        "pnr_seconds": 2.68
+      },
+      "notes": [
+        "baseline recorded with different tool versions"
+      ],
+      "part": "xc7a35tcpg236",
+      "status": "WARN",
+      "test": "srl-cascade"
+    },
+    {
+      "description": "256-deep shift register: two full SLICEM cascades linked through the fabric via Q[31]",
+      "error": "",
+      "findings": [],
+      "log_tail": "",
+      "metrics": {
+        "bit_bytes": 2192116,
+        "brams": 0,
+        "dsps": 0,
+        "ffs": 0,
+        "fmax_mhz": 482.8584899902344,
+        "luts": 8,
+        "pnr_seconds": 2.44
+      },
+      "notes": [
+        "baseline recorded with different tool versions"
+      ],
+      "part": "xc7a35tcpg236",
+      "status": "WARN",
+      "test": "srl-cascade-deep"
+    },
+    {
+      "description": "High-Z assignment inferring an OBUFT on the pad",
+      "error": "",
+      "findings": [],
+      "log_tail": "",
+      "metrics": {
+        "bit_bytes": 2192116,
+        "brams": 0,
+        "dsps": 0,
+        "ffs": 24,
+        "fmax_mhz": 398.88311767578125,
+        "luts": 49,
+        "pnr_seconds": 2.61
+      },
+      "notes": [
+        "baseline recorded with different tool versions"
+      ],
+      "part": "xc7a35tcpg236",
+      "status": "WARN",
+      "test": "tristate"
+    },
+    {
+      "description": "A virtual clock in the XDC must warn, never crash",
+      "error": "",
+      "findings": [],
+      "log_tail": "",
+      "metrics": {
+        "bit_bytes": 2192116,
+        "brams": 0,
+        "dsps": 0,
+        "ffs": 24,
+        "fmax_mhz": 420.6983337402344,
+        "luts": 48,
+        "pnr_seconds": 2.66
+      },
+      "notes": [
+        "baseline recorded with different tool versions"
+      ],
+      "part": "xc7a35tcpg236",
+      "status": "WARN",
+      "test": "vclk"
+    },
+    {
+      "description": "32:1 multiplexer driven by an LFSR (F7/F8 mux tree)",
+      "error": "",
+      "findings": [],
+      "log_tail": "",
+      "metrics": {
+        "bit_bytes": 2192116,
+        "brams": 0,
+        "dsps": 0,
+        "ffs": 38,
+        "fmax_mhz": 408.4967346191406,
+        "luts": 26,
+        "pnr_seconds": 2.75
+      },
+      "notes": [
+        "baseline recorded with different tool versions"
+      ],
+      "part": "xc7a35tcpg236",
+      "status": "WARN",
+      "test": "widemux"
+    },
+    {
+      "description": "An MMCM and two initialised block RAMs on xc7z015clg485: the die routes and assembles, with its INIT and MMCM lines",
+      "error": "",
+      "findings": [],
+      "log_tail": "",
+      "metrics": {
+        "bit_bytes": 3510772,
+        "brams": 2,
+        "dsps": 0,
+        "ffs": 20,
+        "fmax_mhz": 524.1090087890625,
+        "luts": 58,
+        "pnr_seconds": 3.65
+      },
+      "notes": [
+        "baseline recorded with different tool versions"
+      ],
+      "part": "xc7z015clg485",
+      "status": "WARN",
+      "test": "z015-bram-mmcm"
+    },
+    {
+      "description": "MMCME2_ADV on xc7z020clg400 with CLKIN2 tied low and feedback through a BUFG (openXC7/nextpnr#18)",
+      "error": "",
+      "findings": [],
+      "log_tail": "",
+      "metrics": {
+        "bit_bytes": 4045668,
+        "brams": 0,
+        "dsps": 0,
+        "ffs": 28,
+        "fmax_mhz": 391.5426940917969,
+        "luts": 56,
+        "pnr_seconds": 3.5
+      },
+      "notes": [
+        "baseline recorded with different tool versions"
+      ],
+      "part": "xc7z020clg400",
+      "status": "WARN",
+      "test": "z020-mmcm-clkfbin-clkin2"
+    },
+    {
+      "description": "An ODDR driving an HP-bank pad (B5, bank 34) of xc7z030fbg676",
+      "error": "",
+      "findings": [],
+      "log_tail": "",
+      "metrics": {
+        "bit_bytes": 5980020,
+        "brams": 0,
+        "dsps": 0,
+        "ffs": 2,
+        "fmax_mhz": 1043.84130859375,
+        "luts": 1,
+        "pnr_seconds": 4.62
+      },
+      "notes": [
+        "baseline recorded with different tool versions"
+      ],
+      "part": "xc7z030fbg676",
+      "status": "WARN",
+      "test": "z030-hp-oddr"
+    },
+    {
+      "description": "Two RIOB18 tiles of an xc7z030 HP bank: an input on IOB_Y0 with an output on IOB_Y1, and an output at 16 mA",
+      "error": "",
+      "findings": [],
+      "log_tail": "",
+      "metrics": {
+        "bit_bytes": 5980020,
+        "brams": 0,
+        "dsps": 0,
+        "ffs": 65,
+        "fmax_mhz": 819.672119140625,
+        "luts": 2,
+        "pnr_seconds": 4.45
+      },
+      "notes": [
+        "baseline recorded with different tool versions"
+      ],
+      "part": "xc7z030fbg676",
+      "status": "WARN",
+      "test": "z030-hp-pair"
+    }
+  ],
+  "summary": "DRIFT",
+  "tools": {
+    "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+    "yosys": "Yosys 0.70+145 (git sha1 a31d95ea0, Release, Clang /usr/bin/clang++ 21.1.8)"
+  }
+}
