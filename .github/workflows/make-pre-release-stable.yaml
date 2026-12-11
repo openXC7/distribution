@@ -1,7 +1,7 @@
 # Publishing a release — an EXPLICIT human action, never a side effect.
 #
 # Release states (the FPGAwars convention):
-#   1. pre-release          nightly, garbage-collected after a few days
+#   1. pre-release          every dated release starts as one; all are kept
 #   2. stable (uncheck box) "keep this one around" — for longer testing.
 #                           Marking stable has NO side effects here.
 #   3. published            fully tested, verified by this workflow
@@ -11,6 +11,7 @@
 # deemed production-ready (Actions → make-pre-release-stable → Run workflow,
 # tag input):
 #
+#   0. refuse a release whose VALIDATION.json says fail;
 #   1. re-verify the release the way a consumer will fetch it
 #      (scripts/asset-check.sh) — a broken candidate stops HERE. By
 #      default that is `--full`: each platform package is downloaded and
@@ -78,6 +79,27 @@ jobs:
         run: |
           bash scripts/asset-check.sh "${{ inputs.tag }}" \
             ${{ inputs.full && '--full' || '' }}
+
+      # A dated release of the paired line carries VALIDATION.json: a fail
+      # verdict is never promoted, so that latest never names one. A release
+      # from before the pairing has no record and is not judged here.
+      - name: Refuse a release whose verdict is fail
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          ASSETS=$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name')
+          if ! printf '%s\n' "$ASSETS" | grep -qx VALIDATION.json; then
+            echo "$TAG has no VALIDATION.json: a release from before the paired line"
+            exit 0
+          fi
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern VALIDATION.json --dir validation
+          python3 scripts/validation.py headline validation/VALIDATION.json
+          VERDICT=$(python3 -c 'import json, sys; print(json.load(open(sys.argv[1]))["verdict"])' validation/VALIDATION.json)
+          if [ "$VERDICT" = fail ]; then
+            echo "::error::$TAG has the verdict fail: it is not promoted"
+            exit 1
+          fi
 
       # --latest is always passed explicitly, in one direction or the
       # other: the update endpoint's default is to make the release it

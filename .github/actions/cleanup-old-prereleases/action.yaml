@@ -3,16 +3,17 @@ description: >-
   Cleanup old pre-releases while preserving all stable releases, drafts,
   and the KEEP most recent pre-releases. The value KEEP is a constant.
   Only the pre-releases of one release line are counted and deleted: the
-  tags <tag-prefix>YYYY-MM-DD (LOCAL CHANGE, see .github/actions/README.md).
+  tags <tag-prefix>YYYY-MM-DD, and never the dated line itself, which keeps
+  every release (LOCAL CHANGES, see .github/actions/README.md).
 
 inputs:
   tag-prefix:
     description: >-
-      The release line: "" for the dated tags (YYYY-MM-DD), "upstream-"
-      for the upstream nightly (upstream-YYYY-MM-DD). A pre-release of
-      another line is neither counted nor deleted.
-    required: false
-    default: ""
+      The release line: "upstream-" for the upstream nightly
+      (upstream-YYYY-MM-DD). A pre-release of another line is neither
+      counted nor deleted. Empty -- the dated tags, which are all kept --
+      is refused.
+    required: true
 
 # inputs:
 #   pre-release-keep-count:
@@ -47,12 +48,20 @@ runs:
       run: |
         set -euo pipefail
 
-        # One line at a time: its own tags, by the exact shape.
+        # The dated line keeps every release (LOCAL CHANGE).
+        if [ -z "$TAG_PREFIX" ]; then
+          echo "::error::the dated line keeps every release: give a tag-prefix"
+          exit 1
+        fi
+
+        # One line at a time: its own tags, by the exact shape. Every page
+        # of the list (LOCAL CHANGE: the dated releases are never pruned,
+        # so the list only grows).
         mapfile -t tags < <(
-          gh release list --limit 1000 \
-            --json tagName,isPrerelease,isDraft,publishedAt \
-            --jq '[.[] | select(.isPrerelease == true and .isDraft == false)]
-                  | sort_by(.publishedAt) | reverse | .[].tagName' \
+          gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" \
+            --jq '.[] | select(.prerelease == true and .draft == false)
+                  | [.published_at, .tag_name] | @tsv' \
+          | sort -r | cut -f2 \
           | grep -E "^${TAG_PREFIX}[0-9]{4}-[0-9]{2}-[0-9]{2}\$" || true
         )
         echo "*** Line '${TAG_PREFIX}YYYY-MM-DD': ${#tags[@]} pre-releases"

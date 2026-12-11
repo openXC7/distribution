@@ -1,0 +1,84 @@
+# Lower the verdict of a published dated release -- by hand, with a reason.
+#
+# A dated release is published whatever its validation found, and its
+# VALIDATION.json says how it went (scripts/validation.py). A problem found
+# later -- a user report, a board test, a check the CI does not have -- is
+# recorded here: the verdict goes down (pass -> warn -> fail), the reason
+# and who said it are appended to the record's "revisions", and the record
+# is uploaded again. The title and the first line of the release text
+# follow. A verdict is never raised here: that is a new validation (a
+# rebuild of the date, MAINTAINING.md).
+#
+# latest never names a fail: lowering the latest release to fail is refused;
+# move latest first (make-pre-release-stable on another date with `latest`).
+name: revise-validation
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Dated release tag (YYYY-MM-DD)"
+        required: true
+      verdict:
+        description: "The new verdict, lower than the current one"
+        required: true
+        type: choice
+        options:
+          - warn
+          - fail
+      reason:
+        description: "Why, in one line: it goes into VALIDATION.json and the release text"
+        required: true
+
+permissions:
+  contents: write
+
+# Not while the dated line is publishing.
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  revise:
+    runs-on: ubuntu-22.04            # ecosystem runner version (apio hit issues on 24.04; see apio build-linux-x86-64.yaml)
+    steps:
+      - name: Guard — only dated release tags
+        env:
+          TAG: ${{ inputs.tag }}
+        run: |
+          case "$TAG" in
+            20[0-9][0-9]-[0-9][0-9]-[0-9][0-9]) echo "tag OK: $TAG" ;;
+            *) echo "::error::'$TAG' is not a dated release tag (YYYY-MM-DD)"; exit 1 ;;
+          esac
+
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      # The inputs reach the shell as environment, never pasted into it.
+      - name: Lower the verdict
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+          VERDICT: ${{ inputs.verdict }}
+          REASON: ${{ inputs.reason }}
+          ACTOR: ${{ github.actor }}
+        run: |
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern VALIDATION.json --dir before
+          LATEST=$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName --jq .tagName 2>/dev/null || echo "")
+          if [ "$VERDICT" = fail ] && [ "$LATEST" = "$TAG" ]; then
+            echo "::error::$TAG is the latest release: move latest to another date first"
+            exit 1
+          fi
+          python3 scripts/validation.py revise before/VALIDATION.json \
+            --verdict "$VERDICT" --reason "$REASON" --by "$ACTOR" > VALIDATION.json
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json body --jq .body > body.md
+          python3 scripts/validation.py rebody VALIDATION.json body.md > new-body.md
+          gh release upload "$TAG" VALIDATION.json --repo "$GITHUB_REPOSITORY" --clobber
+          gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" \
+            --title "$(python3 scripts/validation.py title VALIDATION.json)" --notes-file new-body.md
+          {
+            echo "## \`$TAG\`: verdict lowered to $VERDICT"
+            echo
+            python3 scripts/validation.py headline VALIDATION.json
+          } >> "$GITHUB_STEP_SUMMARY"
