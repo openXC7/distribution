@@ -1,0 +1,23 @@
+{
+ "body": {
+  "assets": [
+   {
+    "created_at": "2026-12-03T00:42:09Z",
+    "name": "oss-cad-suite-darwin-arm64-20261203.tgz",
+    "state": "uploaded"
+   },
+   {
+    "created_at": "2026-12-03T00:17:41Z",
+    "name": "oss-cad-suite-linux-arm64-20261203.tgz",
+    "state": "uploaded"
+   }
+  ],
+  "draft": false,
+  "prerelease": false,
+  "published_at": "2026-12-03T00:17:40Z",
+  "tag_name": "2026-12-03"
+ },
+ "next": null,
+ "path": "repos/YosysHQ/oss-cad-suite-build/releases/tags/2026-12-03",
+ "status": 200
+}

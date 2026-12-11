@@ -1,0 +1,74 @@
+{
+ "body": {
+  "total_count": 8,
+  "workflow_runs": [
+   {
+    "conclusion": "success",
+    "created_at": "2026-12-11T14:10:21Z",
+    "event": "schedule",
+    "head_branch": "main",
+    "id": 48799484271,
+    "status": "completed"
+   },
+   {
+    "conclusion": "success",
+    "created_at": "2026-12-10T13:39:27Z",
+    "event": "schedule",
+    "head_branch": "main",
+    "id": 48558713673,
+    "status": "completed"
+   },
+   {
+    "conclusion": "success",
+    "created_at": "2026-12-09T10:20:23Z",
+    "event": "schedule",
+    "head_branch": "main",
+    "id": 48280088965,
+    "status": "completed"
+   },
+   {
+    "conclusion": "success",
+    "created_at": "2026-12-08T10:17:20Z",
+    "event": "schedule",
+    "head_branch": "main",
+    "id": 48038136440,
+    "status": "completed"
+   },
+   {
+    "conclusion": "success",
+    "created_at": "2026-12-07T06:58:57Z",
+    "event": "schedule",
+    "head_branch": "main",
+    "id": 47768112480,
+    "status": "completed"
+   },
+   {
+    "conclusion": "success",
+    "created_at": "2026-12-06T06:29:42Z",
+    "event": "schedule",
+    "head_branch": "main",
+    "id": 47618176039,
+    "status": "completed"
+   },
+   {
+    "conclusion": "success",
+    "created_at": "2026-12-05T06:42:29Z",
+    "event": "schedule",
+    "head_branch": "main",
+    "id": 47490318464,
+    "status": "completed"
+   },
+   {
+    "conclusion": "success",
+    "created_at": "2026-12-04T00:19:17Z",
+    "event": "schedule",
+    "head_branch": "main",
+    "id": 47235251263,
+    "status": "completed"
+   }
+  ]
+ },
+ "next": null,
+ "path": "repos/openXC7/distribution/actions/workflows/build-pre-release.yaml/runs?branch=main&per_page=100&created=%3E%3D2026-12-03T00%3A17%3A40Z",
+ "status": 200
+}

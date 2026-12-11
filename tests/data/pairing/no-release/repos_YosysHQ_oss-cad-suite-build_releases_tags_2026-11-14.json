@@ -1,0 +1,38 @@
+{
+ "body": {
+  "assets": [
+   {
+    "created_at": "2026-11-14T08:52:14Z",
+    "name": "oss-cad-suite-darwin-arm64-20261114.tgz",
+    "state": "uploaded"
+   },
+   {
+    "created_at": "2026-11-14T08:06:15Z",
+    "name": "oss-cad-suite-darwin-x64-20261114.tgz",
+    "state": "uploaded"
+   },
+   {
+    "created_at": "2026-11-14T08:52:53Z",
+    "name": "oss-cad-suite-linux-arm64-20261114.tgz",
+    "state": "uploaded"
+   },
+   {
+    "created_at": "2026-11-14T07:25:07Z",
+    "name": "oss-cad-suite-linux-x64-20261114.tgz",
+    "state": "uploaded"
+   },
+   {
+    "created_at": "2026-11-14T07:59:11Z",
+    "name": "oss-cad-suite-windows-x64-20261114.tgz",
+    "state": "uploaded"
+   }
+  ],
+  "draft": false,
+  "prerelease": false,
+  "published_at": "2026-11-14T07:25:07Z",
+  "tag_name": "2026-11-14"
+ },
+ "next": null,
+ "path": "repos/YosysHQ/oss-cad-suite-build/releases/tags/2026-11-14",
+ "status": 200
+}

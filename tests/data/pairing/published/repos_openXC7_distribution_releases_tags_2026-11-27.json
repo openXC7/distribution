@@ -1,0 +1,43 @@
+{
+ "body": {
+  "assets": [
+   {
+    "created_at": "2026-11-27T09:17:47Z",
+    "name": "BUILD-INFO.json",
+    "state": "uploaded"
+   },
+   {
+    "created_at": "2026-11-27T09:17:40Z",
+    "name": "openxc7-toolchain-darwin-arm64-20261127.tgz",
+    "state": "uploaded"
+   },
+   {
+    "created_at": "2026-11-27T09:17:33Z",
+    "name": "openxc7-toolchain-linux-x86-64-20261127.tgz",
+    "state": "uploaded"
+   },
+   {
+    "created_at": "2026-11-27T09:17:27Z",
+    "name": "openxc7-toolchain-windows-amd64-20261127.tgz",
+    "state": "uploaded"
+   },
+   {
+    "created_at": "2026-11-27T09:17:47Z",
+    "name": "SHA256SUMS",
+    "state": "uploaded"
+   },
+   {
+    "created_at": "2026-11-27T09:17:48Z",
+    "name": "XILINX-PARTS-INVENTORY.json",
+    "state": "uploaded"
+   }
+  ],
+  "draft": false,
+  "prerelease": false,
+  "published_at": "2026-11-27T09:17:26Z",
+  "tag_name": "2026-11-27"
+ },
+ "next": null,
+ "path": "repos/openXC7/distribution/releases/tags/2026-11-27",
+ "status": 200
+}
