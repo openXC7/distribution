@@ -8,7 +8,6 @@ date gets a yosys and a toolchain that were tested together.
 
     scripts/yosys-pairing.py choose [--date D] [--event schedule|workflow_dispatch]
                                     [--ref refs/heads/main] [--now ISO]
-    scripts/yosys-pairing.py newest-complete [--now ISO]
 
 `choose` writes its decision as `key=value` lines (GITHUB_OUTPUT style) and
 a one-line reason on stderr. The rule, for a scheduled run on main:
@@ -30,9 +29,6 @@ a one-line reason on stderr. The rule, for a scheduled run on main:
 A dispatch always builds: the newest D, or the date it names (which must be
 a YosysHQ release). Whether it publishes is the workflow's business: only
 main does.
-
-`newest-complete` names the newest release that carries the three suites
-(the upstream nightly's yosys).
 
 Nothing here lists releases: every release is fetched by its tag, so there
 is no page to miss. The runs are listed with every page followed.
@@ -147,13 +143,13 @@ def suite_release(api, date, now):
             "suites": {p: f"oss-cad-suite-{p}-{digits}.tgz" in present for p in SUITES}}
 
 
-def newest(api, now, complete=False):
-    """The newest YosysHQ release published by `now` (with the three suites,
-    if `complete`), looking back LOOKBACK_DAYS days from tomorrow."""
+def newest(api, now):
+    """The newest YosysHQ release published by `now`, looking back
+    LOOKBACK_DAYS days from tomorrow."""
     day = now.date() + dt.timedelta(days=1)
     for _ in range(LOOKBACK_DAYS + 1):
         found = suite_release(api, day.isoformat(), now)
-        if found and (not complete or all(found["suites"].values())):
+        if found:
             return found
         day -= dt.timedelta(days=1)
     return None
@@ -254,7 +250,7 @@ def choose(api, repo, workflow, now, event, ref, date=None, current_run=None):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    parser.add_argument("command", choices=("choose", "newest-complete"))
+    parser.add_argument("command", choices=("choose",))
     parser.add_argument("--date", default="", help="the date a dispatch names (default: the newest)")
     parser.add_argument("--event", default=os.environ.get("GITHUB_EVENT_NAME", "schedule"))
     parser.add_argument("--ref", default=os.environ.get("GITHUB_REF", "refs/heads/main"))
@@ -267,13 +263,6 @@ def main(argv=None):
     args = parser.parse_args(argv)
     now = parse_time(args.now) if args.now else dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
     api = Api(record=args.record, replay=args.replay)
-    if args.command == "newest-complete":
-        release = newest(api, now, complete=True)
-        if release is None:
-            raise SystemExit(f"no complete YosysHQ release in the last {LOOKBACK_DAYS} days")
-        print(f"date={release['date']}")
-        print(f"newest complete YosysHQ release: {release['date']}", file=sys.stderr)
-        return 0
     decision, reason = choose(api, args.repo, args.workflow, now, args.event, args.ref,
                               args.date or None, args.run_id)
     decision["reason"] = reason

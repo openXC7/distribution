@@ -351,11 +351,10 @@ of the default branch of four repositories:
 
 It writes those revisions into `nix/revisions.json` and commits that on a
 branch `upstream/<date>`. It builds that commit through the same steps,
-with the newest YosysHQ release that has the three suites, and its text
-names it. Its drift against the baselines therefore mixes the newest
-openXC7 code with the newest yosys; to see one factor, dispatch
-`build-pre-release` on a bump branch with the reference yosys (Bumping a
-component).
+with the reference YosysHQ release of the baselines (`regress/lock.json`),
+and its text names it. Its drift against the baselines is therefore the
+newest openXC7 code alone; each new yosys is measured on the dated line,
+on the main-line engine.
 
 L1 and the end-to-end run gate as on the dated line. L2 runs with
 `--report-only`: the drift against the dated line's baselines goes into

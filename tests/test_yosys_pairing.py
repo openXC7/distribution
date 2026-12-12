@@ -127,14 +127,6 @@ class Cli(unittest.TestCase):
         self.assertEqual(lines["date"], "2026-12-03")
         self.assertIn("building 2026-12-03", err.getvalue())
 
-    def test_newest_complete_skips_a_release_without_the_three_suites(self):
-        out = io.StringIO()
-        with redirect_stdout(out), redirect_stderr(io.StringIO()):
-            pairing.main(["newest-complete", "--replay", str(DATA / "newest-complete"),
-                          "--now", "2026-12-11T04:00:00Z"])
-        # 2026-12-11 was not published yet and 2026-12-10 has no windows-x64
-        self.assertEqual(out.getvalue(), "date=2026-12-09\n")
-
 
 if __name__ == "__main__":
     unittest.main()

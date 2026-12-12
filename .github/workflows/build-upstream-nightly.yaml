@@ -16,10 +16,10 @@
 #             tag this one.
 #   chipdb, linux, darwin, windows
 #             build THAT commit (input `ref`). The chipdb job generates
-#             every die from those revisions. The yosys is the newest
-#             YosysHQ oss-cad-suite release that carries the three suites
-#             at the time the run starts (scripts/yosys-pairing.py
-#             newest-complete); the release text names it.
+#             every die from those revisions. The yosys is the reference
+#             YosysHQ oss-cad-suite release of the baselines
+#             (regress/lock.json), so the drift against them is the
+#             openXC7 code alone; the release text names it.
 #             L1 and the e2e gate as on the main line. L2 runs in report
 #             mode (`l2_mode: report`): drift against the main line's
 #             baselines is the information, not a failure; a broken flow,
@@ -71,14 +71,11 @@ jobs:
           release-tag-var: RELEASE_TAG
           package-tag-var: PACKAGE_TAG
 
-      # The yosys is the newest YosysHQ release with the three suites, as
-      # on the dated line the same day. The drift it reports against the
-      # baselines therefore mixes two factors when that release is not the
-      # reference one of regress/lock.json (MAINTAINING.md, The upstream
-      # line).
+      # The yosys is the reference release of the baselines
+      # (regress/lock.json), not the newest one: the drift this line reports
+      # is then the openXC7 code alone. The dated line measures each new
+      # yosys on the main-line engine (MAINTAINING.md, The upstream line).
       - id: d
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
           DATE="${{ github.event.inputs.date }}"
           [ -n "$DATE" ] || DATE="$RELEASE_TAG"
@@ -86,10 +83,10 @@ jobs:
             20[0-9][0-9]-[0-9][0-9]-[0-9][0-9]) ;;
             *) echo "::error::date '$DATE' is not YYYY-MM-DD"; exit 1 ;;
           esac
-          YOSYS=$(python3 scripts/yosys-pairing.py newest-complete | sed -n 's/^date=//p')
+          YOSYS=$(jq -r '."oss-cad-suite".release' regress/lock.json)
           case "$YOSYS" in
             20[0-9][0-9]-[0-9][0-9]-[0-9][0-9]) ;;
-            *) echo "::error::no complete YosysHQ oss-cad-suite release found"; exit 1 ;;
+            *) echo "::error::regress/lock.json names no oss-cad-suite release: '$YOSYS'"; exit 1 ;;
           esac
           {
             echo "date=$DATE"
@@ -97,7 +94,7 @@ jobs:
             echo "yosys_release_tag=$YOSYS"
           } >> "$GITHUB_OUTPUT"
           echo "tag: upstream-$DATE · yosys release: $YOSYS"
-          echo "yosys: YosysHQ oss-cad-suite \`$YOSYS\` (the newest with the three suites)" >> "$GITHUB_STEP_SUMMARY"
+          echo "yosys: YosysHQ oss-cad-suite \`$YOSYS\` (the reference of the baselines, regress/lock.json)" >> "$GITHUB_STEP_SUMMARY"
 
       # Fail FAST on a stable release of the same tag (there should never
       # be one: make-pre-release-stable refuses upstream-* tags).
