@@ -113,14 +113,14 @@ them:
 
 Take the release marked **Latest** on the
 [releases page](https://github.com/openXC7/distribution/releases). It is
-always a stable release.
+the newest dated release that passed every check.
 
 The other releases are:
 
 - **Dated releases** (tag `YYYY-MM-DD`): one for every release of
   [YosysHQ's oss-cad-suite](https://github.com/YosysHQ/oss-cad-suite-build),
-  with the same date (see [Dates](#dates)). They start as pre-releases,
-  and every one is kept.
+  with the same date (see [Dates](#dates)). One that passed every check is
+  a regular release; the others stay pre-releases. Every one is kept.
 - **Upstream builds** (tag `upstream-YYYY-MM-DD`): built every night from
   the newest code of every openXC7 repository. They are for following the
   project, not for real work. Only the newest five are kept.
@@ -388,13 +388,15 @@ may lower its verdict after the release is published.
 - **pass**: everything else.
 - `checks` has a `result` (`pass`, `warn`, `fail` or `not-validated`) and a
   one-line `summary` for every check of every platform.
-- `revisions` lists each time a maintainer lowered the verdict after
-  publication: when, to what, why and who. A verdict is never raised; a
-  release that deserves better is validated again.
+- `revisions` lists each time the verdict was lowered after
+  publication: when, to what, why and who. A maintainer does it by hand;
+  the run that published the release does it when the release fails its
+  last check (below). A verdict is never raised; a release that deserves
+  better is validated again.
 
 A client that wants only what passed takes the newest date whose
-`verdict` is `pass`. The repository's **latest** release never has the
-verdict `fail`.
+`verdict` is `pass`: that is the repository's **latest** release
+([Stable and latest](#stable-and-latest)).
 
 ### Assets
 
@@ -409,7 +411,7 @@ seventh, `VALIDATION.json` (above):
 | `XILINX-PARTS-INVENTORY.json` | The parts inventory, the same document every package carries |
 | `BUILD-INFO.json` | What the three packages share (revisions, yosys tag, chipdb identity, commit, run), plus each package's file name and build time |
 | `SHA256SUMS` | The SHA-256 of the other five assets |
-| `VALIDATION.json` | Dated releases since the pairing: how the validation went and its verdict ([Reading VALIDATION.json](#reading-validationjson)). Not in `SHA256SUMS` |
+| `VALIDATION.json` | Dated releases since the pairing: how the validation went and its verdict ([Reading VALIDATION.json](#reading-validationjson)). The verdict decides whether the release is a regular release (`pass`) or a pre-release (`warn`, `fail`). Not in `SHA256SUMS` |
 
 ### Naming
 
@@ -424,17 +426,27 @@ named by the same date.
 
 ### Stable and latest
 
-- A dated release starts as a pre-release. Every dated release is kept;
-  the upstream builds keep their newest five.
-- A release is marked **stable** by hand. The `make-pre-release-stable`
-  workflow checks every asset again before it does that, and refuses a
-  release whose verdict is `fail`.
-- **Latest** is a separate choice, made by hand. It is always the newest
-  release a consumer should use, and never one whose verdict is `fail`.
-- Upstream builds are never stable and never latest.
+- A dated release starts as a pre-release. When its verdict is `pass`,
+  the run that built it checks every asset of the published release again
+  (it downloads each package) and publishes it as a regular release. If
+  that check fails, the verdict is lowered to `fail`, with the reason, and
+  the release stays a pre-release.
+- **Latest** is the newest dated release whose verdict is `pass`, as read
+  from the `VALIDATION.json` of each release. It moves by itself when a
+  newer date passes. A release built again for an older date does not move
+  it back.
+- A release whose verdict is `warn` or `fail` stays a pre-release and is
+  never made latest by itself. A maintainer can publish a `warn` after
+  trying it, and make it latest, by hand; never a `fail`.
+- When a maintainer lowers the verdict of a release, it goes back to a
+  pre-release. If it was the latest, latest first moves to the newest
+  other date whose verdict is `pass`.
+- Every dated release is kept; the upstream builds keep their newest five.
+  Upstream builds are never stable and never latest.
+- The dated releases from before the pairing have no `VALIDATION.json`.
+  They stay as they are.
 
-A dated pre-release is not deleted, so a consumer can name any date;
-naming a stable one means a maintainer tried it.
+A dated pre-release is not deleted, so a consumer can name any date.
 
 ### The yosys tag
 

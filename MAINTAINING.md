@@ -266,12 +266,12 @@ noise:
 | Workflow | What it does |
 |---|---|
 | `test.yaml` | On every commit: builds nextpnr-xilinx, prjxray and fasm on Linux and macOS, and the Windows tools tree cross-compiled from Linux. Runs the launchers on a real Windows runner. Runs the static checks |
-| `build-pre-release.yaml` | Every four hours, and on dispatch: pairs with the newest YosysHQ oss-cad-suite release; when there is one to build, the chipdb once, the three platforms in parallel, the launchers on Windows, then the dated pre-release with its `VALIDATION.json` |
+| `build-pre-release.yaml` | Every four hours, and on dispatch: pairs with the newest YosysHQ oss-cad-suite release; when there is one to build, the chipdb once, the three platforms in parallel, the launchers on Windows, then the dated pre-release with its `VALIDATION.json`. A `pass` is checked again (`scripts/asset-check.sh --full`) and published as a release, and as latest when it is the newest `pass` |
 | `build-upstream-nightly.yaml` | Every day at 02:00 UTC, and on dispatch: the same steps over the newest code of every openXC7 repository, L2 in report mode, then the `upstream-<date>` pre-release |
 | `chipdb.yml` | Generates the chipdb, one file per die, three at a time under a memory budget. Writes the identity stamp and the parts inventory |
 | `linux-package.yml`, `darwin-package.yml`, `windows-package.yml` | Build one platform's package with those chipdb files inside, then run L1 (plus the container check without Nix on Linux) and L2 (Windows under wine) |
-| `make-pre-release-stable.yaml` | By hand: refuses a release whose verdict is fail, checks it again (`scripts/asset-check.sh --full`) and marks it stable. Also makes it latest when asked |
-| `revise-validation.yaml` | By hand: lowers the verdict of a dated release, with a reason |
+| `make-pre-release-stable.yaml` | By hand, for a release that was not published by itself (a `warn` a maintainer tried, a date demoted for a rebuild): refuses a release whose verdict is fail, checks it again (`scripts/asset-check.sh --full`) and marks it stable. Also makes it latest when asked, which can move latest back to an older date |
+| `revise-validation.yaml` | By hand: lowers the verdict of a dated release, with a reason. The release goes back to a pre-release; if it was latest, latest moves to the newest other `pass` |
 | `windows-native.yml` | The launchers on a real Windows runner; called by `test.yaml` (reference yosys) and `build-pre-release` (the release's yosys) |
 
 The platform and chipdb workflows can only be called by another workflow.
@@ -286,7 +286,9 @@ the same date `D`, built from `main` and validated with the suite `D`
 (README, Dates). It is published **whatever the validation found**, with
 `VALIDATION.json` and the verdict on the first line of its text; a
 `fail` also goes into the title, and the run then ends red after
-publishing. Only a package that does not build stops the release.
+publishing. Only a package that does not build stops the release. Every
+date is published as a pre-release; a `pass` then becomes a release, and
+latest, in the same run ([Stable and latest](#stable-and-latest)).
 
 `scripts/yosys-pairing.py choose` decides what each run does:
 
@@ -335,9 +337,14 @@ the new verdict (`warn` or `fail`) and the reason. It appends the revision
 to `VALIDATION.json`, uploads it again, and rewrites the first line of the
 text and, for a `fail`, the title.
 
+The release goes back to a pre-release, since only a `pass` is a release
+by itself. If it is the latest release, latest first moves to the newest
+other date whose verdict is `pass` (`scripts/latest-release.py`). If
+there is none, the workflow refuses before it changes anything: move
+`latest` by hand first (`make-pre-release-stable` with `latest`, on a
+release from before the pairing, for example).
+
 It only lowers a verdict. To raise one, validate again (Rebuilding a date).
-It refuses to set `fail` on the latest release: move `latest` to another
-date first (`make-pre-release-stable` with `latest`).
 
 ### The upstream line
 
@@ -371,13 +378,34 @@ It keeps its own newest five. It is never stable nor latest:
 
 ### Stable and latest
 
-A release is kept by marking it stable. `make-pre-release-stable` does
-that after checking every asset again. It also drops the "Pre-release
-note" from the release text.
+A dated release whose verdict is `pass` is published by the run that
+built it, in its last step:
 
-`latest` is a separate choice: the workflow's `latest` input, off by
-default. The repository's latest release is the newest one a consumer
-should use, so it moves only when a release is ready for that.
+1. `scripts/asset-check.sh <date> --full` checks the published release
+   again, every package downloaded and checked inside: the check that a
+   promotion by hand makes. It is tried twice.
+2. If it fails, the verdict is lowered to `fail` with that reason (a
+   revision in `VALIDATION.json`, by `build-pre-release`), the title and
+   the first line follow, the release stays a pre-release and the run
+   ends red.
+3. Otherwise the release stops being a pre-release, and it becomes latest
+   if `scripts/latest-release.py built <date>` says so: no newer date has
+   the verdict `pass`, and the current latest is not a newer date.
+
+`scripts/latest-release.py` reads the verdict from the `VALIDATION.json`
+each release publishes, never from the pre-release flag. The text of a
+`pass` has no "Pre-release note": it is final from the start. A `warn` or
+a `fail` keeps the note, stays a pre-release and does not move latest.
+
+`make-pre-release-stable` is for the rest, by hand: a `warn` a maintainer
+has tried for real, or a date that was demoted for a rebuild. It checks
+every asset again, refuses a `fail`, marks the release stable and drops
+the "Pre-release note" from its text. Its `latest` input, off by
+default, also makes it the latest release; that is how latest moves back
+to an older date, until the next `pass` moves it on.
+
+The releases from before the pairing, with no `VALIDATION.json`, are
+never chosen nor changed.
 
 Before a stable release, update `KNOWN-ISSUES.md`.
 `scripts/release-body.py` copies it into the release text, and leaves the
@@ -389,12 +417,17 @@ A rebuild is a deliberate act, by hand. It validates again and publishes a
 new `VALIDATION.json` with an empty `revisions` list: the old record
 described the old packages.
 
-1. If the release is stable, mark it as a pre-release first. A stable tag
+1. If the release is the latest, move `latest` to another release first
+   (`make-pre-release-stable` with `latest`).
+2. If the release is stable, mark it as a pre-release. A stable tag
    makes the run fail on purpose. If it is a pre-release, leave it.
-2. Dispatch `build-pre-release.yaml` on `main` with that `date`. It
+3. Dispatch `build-pre-release.yaml` on `main` with that `date`. It
    replaces the pre-release only at the end of the run, after every package
    is built: the tag points at nothing for about 50 seconds.
-3. If it was stable, promote it again with `make-pre-release-stable.yaml`.
+4. With a `pass` it comes back as a release, and as latest if it is the
+   newest `pass` and the latest is not newer. A rebuilt older date does
+   not take latest back. With a `warn` it stays a pre-release: promote it
+   by hand again if a maintainer had.
 
 Do not delete the release by hand before dispatching: that leaves the tag
 pointing at nothing for hours. Never delete `latest`, nor a release that a
