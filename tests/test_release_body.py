@@ -236,10 +236,24 @@ class ComposedBodyTests(unittest.TestCase):
         self.assertEqual(code, 0, error)
         self.assertTrue(body.startswith("**Validation: warn** — windows-amd64 windows-native"))
         self.assertIn("| `VALIDATION.json` |", body)
-        # kept, never deleted, and a fail is not promoted
-        self.assertIn("Every dated release\nis kept", body)
+        # a warn stays a pre-release: kept, never deleted, and a fail is not promoted
+        self.assertIn("This dated release stays a pre-release", body)
+        self.assertIn("Every dated release is kept", body)
         self.assertIn("refuses a release whose verdict is fail", body)
         self.assertNotIn("will be deleted", body)
+
+    def test_a_pass_has_no_pre_release_note(self):
+        """build-pre-release publishes a pass as a release by itself: its
+        text is what a promotion of the same text would have left."""
+        code, passed, error = compose(validation={**VALIDATION, "verdict": "pass", "reason": "ok"})
+        self.assertEqual(code, 0, error)
+        self.assertNotIn("Pre-release note", passed)
+        self.assertTrue(passed.startswith("**Validation: pass** — ok"))
+        _, warned, _ = compose(validation=VALIDATION)
+        self.assertEqual(passed.split("\n", 1)[1], trim(warned).split("\n", 1)[1])
+        for verdict in ("warn", "fail"):
+            _, body, _ = compose(validation={**VALIDATION, "verdict": verdict})
+            self.assertIn("### Pre-release note\n", body)
 
     def test_a_validation_of_another_date_stops_the_release(self):
         code, _, error = compose(validation={**VALIDATION, "release-tag": "2026-09-29"})

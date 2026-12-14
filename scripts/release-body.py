@@ -22,8 +22,10 @@ rewrites when a maintainer lowers it.
 
 <per-package md> is the block of the three package documents the workflow
 already renders; it goes under "Build info" as it is. A main-line text
-ends with a "Pre-release note" section, and make-pre-release-stable drops
-exactly that section on promotion (tests/test_release_body.py).
+whose verdict is not pass ends with a "Pre-release note" section, and
+make-pre-release-stable drops exactly that section on promotion
+(tests/test_release_body.py). A pass is published as a release by
+build-pre-release itself, so its text has no such section.
 
 An upstream-<date> tag (pack/release_tags.py) is the upstream nightly: the
 text opens by saying so, sets each revision next to the main line's
@@ -306,11 +308,18 @@ def body(info, per_package, main_revisions=None, reports=None, known_issues=None
             known_issues,
             "",
         ]
+    if validation is not None and validation.get("verdict") == "pass":
+        # build-pre-release publishes a pass as a release by itself: the
+        # text is final from the start, with no note to drop.
+        while lines and not lines[-1]:
+            lines.pop()
+        return "\n".join(lines) + "\n"
     lines += [
         "### Pre-release note",
-        "This dated release was created as a pre-release. Every dated release",
-        "is kept, whatever its verdict.",
-        "* To PUBLISH it (after testing it for real): run the",
+        "This dated release stays a pre-release: only a dated release whose",
+        "verdict is pass becomes a release, and the latest one, by itself.",
+        "Every dated release is kept, whatever its verdict.",
+        "* To PUBLISH it anyway (after testing it for real): run the",
         "  `make-pre-release-stable` workflow with this tag. It verifies the",
         "  assets, refuses a release whose verdict is fail, and marks the",
         "  release stable; its `latest` input also makes it the repository's",
