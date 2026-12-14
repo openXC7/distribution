@@ -386,6 +386,15 @@ class Steps(unittest.TestCase):
         calls = [json.loads(line) for line in (self.root / "calls.jsonl").read_text().splitlines()]
         self.assertEqual([c[2] for c in calls if c[:2] == ["release", "download"]], ["2026-12-14"])
 
+    def test_only_dated_releases_are_candidates(self):
+        # an upstream build that carried a VALIDATION.json in pass, newer
+        # than every date, is still no candidate
+        repo = state("2026-12-13", d1213="pass", d1214="pass")
+        repo["releases"]["upstream-2026-12-20"] = {**repo["releases"]["upstream-2026-12-13"],
+                                                   "validation": record("upstream-2026-12-20", "pass")}
+        self.assertEqual(self.script(repo, "built", "2026-12-14").stdout, "true\n")
+        self.assertEqual(self.script(repo, "lowering", "2026-12-13").stdout, "2026-12-14\n")
+
     def test_no_latest_release_at_all(self):
         repo = state(None, d1213="pass")
         self.assertEqual(self.script(repo, "built", "2026-12-13").stdout, "true\n")
