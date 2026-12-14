@@ -1,4 +1,11 @@
-# Publishing a release — an EXPLICIT human action, never a side effect.
+# Publishing a release by hand -- an EXPLICIT human action, never a side effect.
+#
+# A dated release whose verdict is pass needs nothing from here:
+# build-pre-release publishes it as a release after the same check as
+# step 1 below, and makes it latest when it is the newest pass. This
+# workflow is for the rest: a warn that a maintainer has tried for real, a
+# date that went back to a pre-release (a rebuild), or latest moved back to
+# an older date (until the next pass moves it on).
 #
 # Release states (the FPGAwars convention):
 #   1. pre-release          every dated release starts as one; all are kept
@@ -23,11 +30,11 @@
 #   3. drop the "Pre-release note" section from the release body, which
 #      stops being true the moment the release is published.
 #
-# The repository's LATEST release is a SEPARATE decision, and off by
+# The repository's LATEST release is a SEPARATE decision here, and off by
 # default (`latest` input). Latest is what a browser, a crawler and a
 # plain `gh release download` land on, so it names the newest release a
 # consumer can use — apio among them, through its repackaging — which is
-# not always the one being published here (a release published for longer
+# not always the one being published here (a warn published for longer
 # testing, or one kept for an older consumer). Publishing a release and
 # telling the world it is THE release are two different acts; this
 # workflow separates them (the 2026-09-08 mismatch, apio#1009).

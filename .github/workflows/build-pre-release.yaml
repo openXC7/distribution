@@ -32,9 +32,13 @@
 # package that does not build stops the release (the consumer needs the
 # three).
 #
-# Every dated release is kept. It is a PRERELEASE until a maintainer
-# promotes it (make-pre-release-stable, which refuses a fail); a maintainer
-# lowers a verdict later with revise-validation.
+# Every dated release is kept. It starts as a pre-release. A pass is
+# published as a release by this run, once asset-check --full has checked
+# every package of the published release again, and becomes latest when it
+# is the newest pass (scripts/latest-release.py). A warn or a fail stays a
+# pre-release and is never latest: a maintainer can still promote one by
+# hand (make-pre-release-stable, which refuses a fail), and lowers a verdict
+# later with revise-validation.
 #
 # A dispatch builds the newest D, or the date it names. On main it
 # publishes (and replaces a pre-release of that date: MAINTAINING.md,
@@ -257,9 +261,10 @@ jobs:
         with:
           release-tag: ${{ needs.prepare.outputs.date }}
 
-      # The same action the FPGAwars packages use (a local copy).
+      # The same action the FPGAwars packages use (a local copy). Every
+      # date starts as a pre-release; a pass is published below.
       # VALIDATION.json is not in SHA256SUMS: a revision replaces it.
-      - name: Create the dated prerelease (never latest) and upload assets
+      - name: Create the dated pre-release and upload assets
         if: needs.prepare.outputs.publish == 'true'
         uses: ./.github/actions/create-pre-release
         with:
@@ -304,18 +309,53 @@ jobs:
           done
           exit 1
 
-      # Promotion stays a human decision; these are the steps it involves.
-      - name: Promotion checklist
+      # A pass becomes a release by itself, after the check a maintainer's
+      # promotion runs (asset-check --full: every package downloaded again
+      # and checked inside), and the latest release when it is the newest
+      # pass; a run never moves latest back in date (a rebuild of an older
+      # date). --latest is always explicit: the update endpoint may make the
+      # release it edits latest otherwise. A pass whose full check fails is
+      # lowered to fail with that reason, as revise-validation would, stays
+      # a pre-release, and the run ends red. warn and fail change nothing.
+      - name: Publish a pass as a release, and as latest when it is the newest
         if: needs.prepare.outputs.publish == 'true'
         env:
+          GH_TOKEN: ${{ github.token }}
+          ASSET_CHECK_REPO: ${{ github.repository }}
           DATE: ${{ needs.prepare.outputs.date }}
         run: |
+          VERDICT=$(python3 -c 'import json; print(json.load(open("VALIDATION.json"))["verdict"])')
+          if [ "$VERDICT" != pass ]; then
+            {
+              echo "## \`$DATE\` published as a pre-release (verdict $VERDICT, not latest)"
+              echo
+              echo "To publish it anyway, after trying it for real: \`make-pre-release-stable\` with tag \`$DATE\`."
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          if ! bash scripts/asset-check.sh "$DATE" --full; then
+            echo "asset-check --full failed; once more in 45 s"
+            sleep 45
+            if ! bash scripts/asset-check.sh "$DATE" --full; then
+              python3 scripts/validation.py revise VALIDATION.json --verdict fail \
+                --reason "asset-check --full failed on the published release (see the run)" \
+                --by "$GITHUB_WORKFLOW" > revised.json
+              mv revised.json VALIDATION.json
+              gh release view "$DATE" --repo "$GITHUB_REPOSITORY" --json body --jq .body > body.md
+              python3 scripts/validation.py rebody VALIDATION.json body.md > new-body.md
+              gh release upload "$DATE" VALIDATION.json --repo "$GITHUB_REPOSITORY" --clobber
+              gh release edit "$DATE" --repo "$GITHUB_REPOSITORY" \
+                --title "$(python3 scripts/validation.py title VALIDATION.json)" --notes-file new-body.md
+              echo "::error::$DATE failed asset-check --full: lowered to fail, it stays a pre-release"
+              exit 1
+            fi
+          fi
+          LATEST=$(python3 scripts/latest-release.py built "$DATE")
+          gh release edit "$DATE" --repo "$GITHUB_REPOSITORY" --prerelease=false --latest="$LATEST"
           {
-            echo "## \`$DATE\` published (prerelease, not latest)"
+            echo "## \`$DATE\` published as a release (verdict pass, latest: $LATEST)"
             echo
-            echo "1. Try it for real (manual install from the release text, board test if it applies)."
-            echo "2. To PUBLISH: run \`make-pre-release-stable\` with tag \`$DATE\` (verifies, refuses a fail, marks stable; \`latest\` input to make it the latest release)."
-            echo "3. A problem found later: run \`revise-validation\` to lower its verdict, with the reason."
+            echo "A problem found later: \`revise-validation\` lowers its verdict; it goes back to a pre-release, and latest moves to the newest other pass."
           } >> "$GITHUB_STEP_SUMMARY"
 
       # After publishing: a fail verdict turns the run red, so that it is

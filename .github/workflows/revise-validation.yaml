@@ -9,8 +9,11 @@
 # follow. A verdict is never raised here: that is a new validation (a
 # rebuild of the date, MAINTAINING.md).
 #
-# latest never names a fail: lowering the latest release to fail is refused;
-# move latest first (make-pre-release-stable on another date with `latest`).
+# Only a pass is a release by itself, so the lowered date goes back to a
+# pre-release. When it is the latest release, latest moves first to the
+# newest other date whose verdict is pass (scripts/latest-release.py); when
+# there is none the revision is refused, before anything is changed: move
+# latest by hand first (make-pre-release-stable with `latest`).
 name: revise-validation
 
 on:
@@ -56,6 +59,9 @@ jobs:
           ref: ${{ github.event.repository.default_branch }}
 
       # The inputs reach the shell as environment, never pasted into it.
+      # The new record and text are made first, so an invalid revision
+      # changes nothing; latest moves before the lowered date becomes a
+      # pre-release, so latest never names one. --latest is always explicit.
       - name: Lower the verdict
         env:
           GH_TOKEN: ${{ github.token }}
@@ -65,20 +71,24 @@ jobs:
           ACTOR: ${{ github.actor }}
         run: |
           gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern VALIDATION.json --dir before
-          LATEST=$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName --jq .tagName 2>/dev/null || echo "")
-          if [ "$VERDICT" = fail ] && [ "$LATEST" = "$TAG" ]; then
-            echo "::error::$TAG is the latest release: move latest to another date first"
-            exit 1
-          fi
           python3 scripts/validation.py revise before/VALIDATION.json \
             --verdict "$VERDICT" --reason "$REASON" --by "$ACTOR" > VALIDATION.json
           gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json body --jq .body > body.md
           python3 scripts/validation.py rebody VALIDATION.json body.md > new-body.md
+          MOVE_TO=$(python3 scripts/latest-release.py lowering "$TAG")
+          if [ -n "$MOVE_TO" ]; then
+            gh release edit "$MOVE_TO" --repo "$GITHUB_REPOSITORY" --prerelease=false --latest=true
+          fi
           gh release upload "$TAG" VALIDATION.json --repo "$GITHUB_REPOSITORY" --clobber
           gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" \
-            --title "$(python3 scripts/validation.py title VALIDATION.json)" --notes-file new-body.md
+            --title "$(python3 scripts/validation.py title VALIDATION.json)" --notes-file new-body.md \
+            --prerelease=true --latest=false
           {
-            echo "## \`$TAG\`: verdict lowered to $VERDICT"
+            echo "## \`$TAG\`: verdict lowered to $VERDICT, now a pre-release"
             echo
             python3 scripts/validation.py headline VALIDATION.json
+            if [ -n "$MOVE_TO" ]; then
+              echo
+              echo "latest moved from \`$TAG\` to \`$MOVE_TO\`, the newest other pass."
+            fi
           } >> "$GITHUB_STEP_SUMMARY"
