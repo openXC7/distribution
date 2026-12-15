@@ -194,6 +194,18 @@ class ComposedBodyTests(unittest.TestCase):
         # The name the document had before the rename is not the asset.
         self.assertNotIn("XILINX-PARTS-INDEX", body)
 
+    def test_the_checksum_lines_skip_the_assets_not_downloaded(self):
+        # Only one package is downloaded: without --ignore-missing,
+        # shasum -c fails on the other assets SHA256SUMS lists.
+        _, body, _ = compose()
+        self.assertIn("sha256sum -c --ignore-missing SHA256SUMS", body)
+        self.assertIn("shasum -a 256 -c --ignore-missing SHA256SUMS", body)
+
+    def test_apio_checks_the_yosys_tag_after_installing(self):
+        _, body, _ = compose()
+        self.assertIn("After installing, apio", body)
+        self.assertNotIn("at run time", body)
+
     def test_the_manual_install_has_no_chipdb_option(self):
         """The engine finds its chipdb from --device; the index names none."""
         _, body, _ = compose()
