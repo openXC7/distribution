@@ -102,6 +102,7 @@ mkdir -p $CHIPDB
 cp /path/to/chipdb-bins/*.bin /path/to/chipdb-bins/chipdb-id.txt $CHIPDB/
 cp /path/to/XILINX-PARTS-INVENTORY.json $CHIPDB/
 CHIPDB_SOURCE=generated CHIPDB_ID="$(cat $CHIPDB/chipdb-id.txt)" \
+  YOSYS_RELEASE_TAG=YYYY-MM-DD \
   bash scripts/build-info.sh windows-amd64 YYYY-MM-DD \
   openxc7-toolchain-windows-amd64-YYYYMMDD.tgz package-win/BUILD-INFO.json
 tar czhf openxc7-toolchain-windows-amd64-YYYYMMDD.tgz --mode=u+w -C package-win .
@@ -266,7 +267,7 @@ noise:
 | Workflow | What it does |
 |---|---|
 | `test.yaml` | On every commit: builds nextpnr-xilinx, prjxray and fasm on Linux and macOS, and the Windows tools tree cross-compiled from Linux. Runs the launchers on a real Windows runner. Runs the static checks |
-| `build-pre-release.yaml` | Every four hours, and on dispatch: pairs with the newest YosysHQ oss-cad-suite release; when there is one to build, the chipdb once, the three platforms in parallel, the launchers on Windows, then the dated pre-release with its `VALIDATION.json`. A `pass` is checked again (`scripts/asset-check.sh --full`) and published as a release, and as latest when it is the newest `pass` |
+| `build-pre-release.yaml` | Scheduled every four hours, and on dispatch: pairs with the newest YosysHQ oss-cad-suite release; when there is one to build, the chipdb once, the three platforms in parallel, the launchers on Windows, then the dated pre-release with its `VALIDATION.json`. A `pass` is checked again (`scripts/asset-check.sh --full`) and published as a release, and as latest when it is the newest `pass` |
 | `build-upstream-nightly.yaml` | Every day (scheduled at 02:00 UTC), and on dispatch: the same steps over the newest code of every openXC7 repository, L2 in report mode, then the `upstream-<date>` pre-release |
 | `chipdb.yml` | Generates the chipdb, one file per die, three at a time under a memory budget. Writes the identity stamp and the parts inventory |
 | `linux-package.yml`, `darwin-package.yml`, `windows-package.yml` | Build one platform's package with those chipdb files inside, then run L1 (plus the container check without Nix on Linux) and L2 (Windows under wine) |
@@ -317,7 +318,10 @@ The dated releases before it were built every night with oss-cad-suite
 
 ### Schedule
 
-`build-pre-release` runs every four hours, at minute 17. GitHub starts
+`build-pre-release` is scheduled every four hours, at minute 17. GitHub
+starts far fewer: in the first three days of this schedule on `main`
+(13 to 15 December 2026) it started 3 of the 17, and both paired dates
+of those days were built by a dispatch. It also starts
 scheduled runs late: for this repository's daily runs at 00:00 and 02:00
 since September 2026 the median delay was 5.5 hours, and the longest 22
 hours. YosysHQ publishes at any hour, and one release came 1.6 hours after

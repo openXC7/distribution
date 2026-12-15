@@ -330,8 +330,9 @@ under the same date. So:
 - a date YosysHQ skipped has no release here either (there is no
   `2026-11-13`), and a date can be missing when YosysHQ published the next
   release before this one was built;
-- the release appears a few hours after YosysHQ's: it waits up to 12 hours
-  for the three suites it is validated with;
+- the release appears hours after YosysHQ's, at times the next day: it
+  waits up to 12 hours for the three suites it is validated with, and
+  GitHub starts the scheduled runs late;
 - **every dated release is kept**, as YosysHQ keeps every one of its own.
   A client can stay on a date for as long as it likes;
 - a dated release is published **whatever its validation found**. Read its
@@ -539,9 +540,9 @@ Its main sections:
 - [Building from source](MAINTAINING.md#building-from-source)
 - [How a package is tested](MAINTAINING.md#how-a-package-is-tested)
 - [Bumping a component](MAINTAINING.md#bumping-a-component) and
-  [Bumping yosys](MAINTAINING.md#bumping-yosys)
+  [Moving the reference yosys](MAINTAINING.md#moving-the-reference-yosys)
 - [Releases](MAINTAINING.md#releases) and
-  [Rebuilding today's tag](MAINTAINING.md#rebuilding-todays-tag)
+  [Rebuilding a date](MAINTAINING.md#rebuilding-a-date)
 
 ## Credits
 
