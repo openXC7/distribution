@@ -15,7 +15,8 @@
 # it recomputes each URL by the rule and checks what is actually there.
 #
 # A schema 8 release publishes six assets (apio#1070): the three platform
-# tarballs, SHA256SUMS, XILINX-PARTS-INVENTORY.json and BUILD-INFO.json. The
+# tarballs, SHA256SUMS, XILINX-PARTS-INVENTORY.json and BUILD-INFO.json, and
+# a dated release of the paired line a seventh, VALIDATION.json (below). The
 # chipdb files travel inside each tarball, in the engine's share directory
 # (share/nextpnr/himbaechel/xilinx/chipdb-<die>.bin); the index names no
 # file, the die of each built part says which are needed. There is no

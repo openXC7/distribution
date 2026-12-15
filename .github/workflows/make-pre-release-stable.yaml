@@ -7,14 +7,13 @@
 # date that went back to a pre-release (a rebuild), or latest moved back to
 # an older date (until the next pass moves it on).
 #
-# Release states (the FPGAwars convention):
-#   1. pre-release          every dated release starts as one; all are kept
-#   2. stable (uncheck box) "keep this one around" — for longer testing.
-#                           Marking stable has NO side effects here.
-#   3. published            fully tested, verified by this workflow
-#   4. latest               the newest release a consumer should use
+# Release states:
+#   1. pre-release   every dated release starts as one; all are kept
+#   2. release       not a pre-release: a pass, published by
+#                    build-pre-release, or a release verified here
+#   3. latest        the newest release a consumer should use
 #
-# This workflow is the 2→3 transition, run BY HAND when a release is
+# This workflow is the 1→2 transition, run BY HAND when a release is
 # deemed production-ready (Actions → make-pre-release-stable → Run workflow,
 # tag input):
 #
@@ -24,8 +23,9 @@
 #      default that is `--full`: each platform package is downloaded and
 #      hashed against SHA256SUMS, and the chipdb files inside it are
 #      checked against the parts index. A schema 8 release is six assets
-#      (three packages, the index, the build info, SHA256SUMS). This is
-#      the last gate before users install it, so it pays them;
+#      (three packages, the index, the build info, SHA256SUMS), and a
+#      dated release of the paired line a seventh, VALIDATION.json. This
+#      is the last gate before users install it, so it pays them;
 #   2. mark it stable on GitHub (idempotent if already done);
 #   3. drop the "Pre-release note" section from the release body, which
 #      stops being true the moment the release is published.
@@ -132,9 +132,9 @@ jobs:
             --prerelease=false "$LATEST"
           echo "release $TAG is now stable ($LATEST; latest was ${CURRENT:-none})"
 
-      # build-pre-release writes the body for a PRE-release, so it ends
-      # with a note saying this one will be deleted in a few days and how
-      # to publish it. Once published that paragraph is simply false, and
+      # build-pre-release writes the body of a warn or a fail for a
+      # PRE-release, so it ends with a note saying that it stays one and
+      # how to publish it. Once published that paragraph is simply false, and
       # it is the first thing a user reads about the release they are
       # installing (it survived the 2026-08-31 promotion and was deleted
       # by hand). Promotion drops that section, and only it. Idempotent:

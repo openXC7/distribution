@@ -7,7 +7,7 @@
 # construction (a die generated on darwin came out byte-identical to the
 # linux one).
 # Generating them is the slow, memory-heavy step of the whole build (the
-# generator of xc7z100 alone peaks at 12.4 GB, more than a hosted macOS
+# generator of xc7z100 alone peaks at 12.2 GiB, more than a hosted macOS
 # runner has), so it happens ONCE here, on a linux runner. The platform
 # jobs seed their packages from `chipdb-bins`: each tarball ships those
 # files in share/nextpnr/himbaechel/xilinx/, where the engine
@@ -70,7 +70,8 @@ jobs:
       # (OPENXC7_CHIPDB_MEM_GB, 14 GB for this 16 GB runner): a die starts
       # only when its measured peak fits next to the ones running, so
       # xc7z100 and xc7z045 never run together. Measured on the build
-      # server: 9 min for the 10 dies with 10 jobs, ~14 min one at a time.
+      # server when the manifest had 10 dies (it has 15 now): 9 min with
+      # 10 jobs, ~14 min one at a time.
       - name: Generate the chipdb
         env:
           OPENXC7_CHIPDB_JOBS: 3

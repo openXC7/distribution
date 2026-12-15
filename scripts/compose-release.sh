@@ -158,20 +158,21 @@ if recorded != sys.argv[1]:
              f"the release is {sys.argv[1]!r}")
 PYEOF
 
-# SHA256SUMS covers EVERY asset of the release: the three
-# packages, the index and the build info. Six assets. Written
+# SHA256SUMS covers every asset of the release but itself and
+# VALIDATION.json (a maintainer may lower the verdict later): the
+# three packages, the index and the build info. Written
 # HERE, in the job that uploads them, from the very bytes that
 # the upload sends — the manifest and the release cannot
 # describe different bytes.
 sha256sum openxc7-toolchain-*.tgz "$INDEX" BUILD-INFO.json > SHA256SUMS
 cat SHA256SUMS
-# The release is six assets; SHA256SUMS lists the other five and not
-# itself. A sixth line would be a chipdb asset or a stray file,
+# SHA256SUMS lists those five, and not itself or VALIDATION.json.
+# A sixth line would be a chipdb asset or a stray file,
 # and asset-check would fail the release on it.
 LINES=$(wc -l < SHA256SUMS)
 [ "$LINES" -eq 5 ] || { echo "::error::SHA256SUMS has $LINES lines, expected 5"; exit 1; }
 # The release text: what the packages are, the yosys they need,
-# the six assets, the revisions and a manual install -- a release
+# the assets, the revisions and a manual install -- a release
 # usable without apio. Composed from the document just checked.
 python3 "$REPO_ROOT/scripts/release-body.py" BUILD-INFO.json BUILD-INFOS.md "$@" > RELEASE-BODY.md
 cat RELEASE-BODY.md

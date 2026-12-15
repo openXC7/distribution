@@ -23,7 +23,8 @@
 # nobody uploads: Actions treats both as empty rather than as errors.
 #
 # Go/nogo: a green job IS the report (no step summaries). The full package
-# assembly + L1/L2 validation runs in build-pre-release nightly.
+# assembly + L1/L2 validation runs in build-pre-release, once for each
+# YosysHQ release.
 name: test
 
 on:

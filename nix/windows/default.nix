@@ -3,11 +3,11 @@
 #   nix build .#packages.x86_64-linux.openxc7-windows-amd64-tools
 #
 # CI: test.yaml compiles the passthru outputs on every push; the package is
-# assembled and validated by windows-package.yml (dispatch, or called by
-# build-pre-release.yaml).
+# assembled and validated by windows-package.yml (called by
+# build-pre-release.yaml and build-upstream-nightly.yaml).
 #
 # The .exe is the himbaechel xilinx uarch, installed as nextpnr-xilinx.exe
-# (the name apio runs; the engine is named in XILINX-PARTS-INVENTORY.json).
+# (the name apio runs).
 # Metrics come from --report, so the binary is built without an embedded
 # Python interpreter: no cross CPython, no libpython, no stdlib next to the
 # exe. fasm2frames, bit2fasm and xc7pll are Python scripts in libexec/.
