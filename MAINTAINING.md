@@ -267,7 +267,7 @@ noise:
 |---|---|
 | `test.yaml` | On every commit: builds nextpnr-xilinx, prjxray and fasm on Linux and macOS, and the Windows tools tree cross-compiled from Linux. Runs the launchers on a real Windows runner. Runs the static checks |
 | `build-pre-release.yaml` | Every four hours, and on dispatch: pairs with the newest YosysHQ oss-cad-suite release; when there is one to build, the chipdb once, the three platforms in parallel, the launchers on Windows, then the dated pre-release with its `VALIDATION.json`. A `pass` is checked again (`scripts/asset-check.sh --full`) and published as a release, and as latest when it is the newest `pass` |
-| `build-upstream-nightly.yaml` | Every day at 02:00 UTC, and on dispatch: the same steps over the newest code of every openXC7 repository, L2 in report mode, then the `upstream-<date>` pre-release |
+| `build-upstream-nightly.yaml` | Every day (scheduled at 02:00 UTC), and on dispatch: the same steps over the newest code of every openXC7 repository, L2 in report mode, then the `upstream-<date>` pre-release |
 | `chipdb.yml` | Generates the chipdb, one file per die, three at a time under a memory budget. Writes the identity stamp and the parts inventory |
 | `linux-package.yml`, `darwin-package.yml`, `windows-package.yml` | Build one platform's package with those chipdb files inside, then run L1 (plus the container check without Nix on Linux) and L2 (Windows under wine) |
 | `make-pre-release-stable.yaml` | By hand, for a release that was not published by itself (a `warn` a maintainer tried, a date demoted for a rebuild): refuses a release whose verdict is fail, checks it again (`scripts/asset-check.sh --full`) and marks it stable. Also makes it latest when asked, which can move latest back to an older date |
@@ -348,13 +348,15 @@ It only lowers a verdict. To raise one, validate again (Rebuilding a date).
 
 ### The upstream line
 
-Every day at 02:00 UTC, `build-upstream-nightly` builds the newest commit
-of the default branch of four repositories:
+Every day, `build-upstream-nightly` builds the newest commit of the
+default branch of four repositories:
 
 - `openXC7/nextpnr`;
 - `openXC7/prjxray-db`;
 - `openXC7/prjxray`;
 - `openxc7/fasm`.
+
+It is scheduled at 02:00 UTC, and GitHub starts it hours late.
 
 It writes those revisions into `nix/revisions.json` and commits that on a
 branch `upstream/<date>`. It builds that commit through the same steps,
@@ -373,7 +375,8 @@ assets. Its text opens with the revisions it was built from, next to the
 dated line's. Its tag is on the commit that records them, so building it
 again builds the same sources. Then the branch is deleted.
 
-It keeps its own newest five. It is never stable nor latest:
+Before it publishes, it deletes all but its own newest five, so six are
+listed. It is never stable nor latest:
 `make-pre-release-stable` refuses the tag.
 
 ### Stable and latest

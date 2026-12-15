@@ -121,9 +121,9 @@ The other releases are:
   [YosysHQ's oss-cad-suite](https://github.com/YosysHQ/oss-cad-suite-build),
   with the same date (see [Dates](#dates)). One that passed every check is
   a regular release; the others stay pre-releases. Every one is kept.
-- **Upstream builds** (tag `upstream-YYYY-MM-DD`): built every night from
+- **Upstream builds** (tag `upstream-YYYY-MM-DD`): built every day from
   the newest code of every openXC7 repository. They are for following the
-  project, not for real work. Only the newest five are kept.
+  project, not for real work. Only the newest six are kept.
 
 ### The yosys you need
 
@@ -441,7 +441,7 @@ named by the same date.
 - When a maintainer lowers the verdict of a release, it goes back to a
   pre-release. If it was the latest, latest first moves to the newest
   other date whose verdict is `pass`.
-- Every dated release is kept; the upstream builds keep their newest five.
+- Every dated release is kept; the upstream builds keep their newest six.
   Upstream builds are never stable and never latest.
 - The dated releases from before the pairing have no `VALIDATION.json`.
   They stay as they are.

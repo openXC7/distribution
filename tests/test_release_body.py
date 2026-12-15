@@ -378,6 +378,13 @@ class UpstreamBodyTests(unittest.TestCase):
         # and the promotion rewrite leaves it as it is
         self.assertEqual(trim(body), body)
 
+    def test_it_says_how_many_upstream_builds_are_kept(self):
+        # cleanup-old-prereleases keeps five, then the new one is published
+        _, body, _ = compose_upstream()
+        self.assertIn("Every day this line builds", body)
+        self.assertIn("the newest six `upstream-*` releases", body)
+        self.assertNotIn("Every night", body)
+
     def test_it_needs_the_main_line_to_compare_with(self):
         code, _, error = compose_upstream(main=False)
         self.assertEqual(code, 1)

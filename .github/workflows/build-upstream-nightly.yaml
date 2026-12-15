@@ -25,8 +25,9 @@
 #             baselines is the information, not a failure; a broken flow,
 #             an expectation or a clocked design without fmax still fail.
 #   pre-release
-#             keeps the newest 5 upstream-* pre-releases (the dated line
-#             keeps its own), tags the resolve commit upstream-<date>,
+#             deletes all but the newest 5 upstream-* pre-releases (the
+#             dated line keeps every one of its own), so six are listed
+#             once the new one is out; tags the resolve commit upstream-<date>,
 #             publishes the six assets with the revisions and the drift
 #             table in the text, verifies them as a consumer would and
 #             deletes the branch (the tag keeps the commit).
@@ -39,7 +40,7 @@ name: build-upstream-nightly
 
 on:
   schedule:
-    - cron: "0 2 * * *"      # after the main line's nightly (00:00)
+    - cron: "0 2 * * *"      # GitHub starts it hours late (MAINTAINING.md, Schedule)
   workflow_dispatch:
     inputs:
       date:
@@ -233,8 +234,9 @@ jobs:
           name: upstream-revisions
           path: upstream-revisions
 
-      # Five upstream-* pre-releases are kept; the dated ones are not
-      # counted here (the action's tag-prefix).
+      # Five upstream-* pre-releases are kept, then the new one is
+      # published: six are listed. The dated ones are not counted here
+      # (the action's tag-prefix).
       - name: Cleanup old upstream pre-releases (keep the newest 5)
         uses: ./.github/actions/cleanup-old-prereleases
         with:

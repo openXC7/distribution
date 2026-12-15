@@ -165,7 +165,7 @@ def body(info, per_package, main_revisions=None, reports=None, known_issues=None
         lines += [
             f"**UPSTREAM nightly: built from openXC7 HEAD ({shas}); not a "
             "stable release.**",
-            "Every night this line builds the HEAD of the default branch of",
+            "Every day this line builds the HEAD of the default branch of",
             "each openXC7 repository and runs the same gates as the dated",
             "releases, with the regression suite in report mode: it is how a",
             "change upstream shows up here before it reaches a dated release.",
@@ -294,7 +294,7 @@ def body(info, per_package, main_revisions=None, reports=None, known_issues=None
         lines += [
             "### Upstream nightly note",
             "This release is a pre-release of the upstream line and will be",
-            "deleted after a few days (the newest five `upstream-*` releases",
+            "deleted after a few days (the newest six `upstream-*` releases",
             "are kept, apart from the dated ones). It is never promoted: what",
             "it finds reaches a dated release through a bump of",
             "`nix/revisions.json` on the main line.",
