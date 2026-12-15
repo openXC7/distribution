@@ -20,9 +20,9 @@ Hard limits implemented (7-series, conservative -1 speed grade; DS181):
     fOUTn = VCO / On
 
 Usage:
-    xc7pll -i 100 -o 65                    # report best config
-    xc7pll -i 100 -o 65 -o 25 -m          # emit a Verilog module
-    xc7pll -i 100 -o 65 -m -n my_pll -f pll.v
+    xc7pll -i 100 -o 65                    # emit a Verilog module
+    xc7pll -i 100 -o 65 -o 25 --report     # report the best config
+    xc7pll -i 100 -o 65 -n my_pll -f pll.v
 """
 
 import argparse
