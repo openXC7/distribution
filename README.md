@@ -57,7 +57,7 @@ Synthesis is not in the package. It comes from yosys (see
 | macOS, Apple Silicon | `darwin-arm64` | Carries its own Python, like Linux. The binaries are ad-hoc signed |
 | Windows x64 | `windows-amd64` | Carries no Python. Its Python tools need one on the `PATH` (see [Windows](#windows)) |
 
-The Linux package of release `2026-11-27` is a 171 MB download and takes
+The Linux package of release `2026-12-14` is a 171 MB download and takes
 1.7 GB once extracted.
 
 ## Supported devices
@@ -145,11 +145,11 @@ packages of `2026-12-20` here and of `2026-12-20` at YosysHQ go together.
 ### Linux and macOS
 
 1. Download the package for your platform and `SHA256SUMS` from the
-   release. For example, for Linux and release `2026-11-27`:
+   release. For example, for Linux and release `2026-12-14`:
 
    ```sh
-   curl -LO https://github.com/openXC7/distribution/releases/download/2026-11-27/openxc7-toolchain-linux-x86-64-20261127.tgz
-   curl -LO https://github.com/openXC7/distribution/releases/download/2026-11-27/SHA256SUMS
+   curl -LO https://github.com/openXC7/distribution/releases/download/2026-12-14/openxc7-toolchain-linux-x86-64-20261214.tgz
+   curl -LO https://github.com/openXC7/distribution/releases/download/2026-12-14/SHA256SUMS
    ```
 
 2. Check the download:
@@ -163,7 +163,7 @@ packages of `2026-12-20` here and of `2026-12-20` at YosysHQ go together.
 
    ```sh
    mkdir openxc7
-   tar xzf openxc7-toolchain-linux-x86-64-20261127.tgz -C openxc7
+   tar xzf openxc7-toolchain-linux-x86-64-20261214.tgz -C openxc7
    ```
 
 4. Put its `bin` directory on your `PATH`:
@@ -198,7 +198,7 @@ xattr -dr com.apple.quarantine openxc7
    the line of `SHA256SUMS` for that file:
 
    ```bat
-   certutil -hashfile openxc7-toolchain-windows-amd64-20261127.tgz SHA256
+   certutil -hashfile openxc7-toolchain-windows-amd64-20261214.tgz SHA256
    ```
 
 3. Extract it into a new directory, with the `tar` that comes with
@@ -206,7 +206,7 @@ xattr -dr com.apple.quarantine openxc7
 
    ```bat
    mkdir openxc7
-   tar xzf openxc7-toolchain-windows-amd64-20261127.tgz -C openxc7
+   tar xzf openxc7-toolchain-windows-amd64-20261214.tgz -C openxc7
    ```
 
 4. Put the package's `bin` directory on your `PATH`.
@@ -285,8 +285,9 @@ Notes:
 - `report.json` holds the maximum frequency of each clock and the
   utilisation.
 - The commands are written for a POSIX shell. In Windows `cmd`, write
-  `set DB=...` and `%DB%`, and end a continued line with `^` instead of
-  `\`.
+  `set DB=...` and `%DB%`, end a continued line with `^` instead of `\`,
+  and put the yosys script between double quotes: `cmd` does not group
+  words between single quotes.
 - The package has no programmer. To load `top.bit`, use a tool such as
   [openFPGALoader](https://github.com/trabucayre/openFPGALoader).
 
