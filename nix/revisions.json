@@ -17,8 +17,8 @@
     "owner": "openXC7",
     "repo": "prjxray",
     "submodules": true,
-    "rev": "ef9a754bdba74b150ec5b283934c154cd44a3c4d",
-    "hash": "sha256-pOhfXy8i9jDVL5bHt3NlimK0bi54OjeLWqZ90cgGmqE="
+    "rev": "f1b73ae7891224ea79ded1ab77d7ec864af37f2c",
+    "hash": "sha256-XFRm5kz46xJh9POZM8FHsYimazlO33xVZh9Ubc86u8Q="
   },
   "fasm": {
     "owner": "openxc7",

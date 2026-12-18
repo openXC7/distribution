@@ -69,6 +69,9 @@ stdenv.mkDerivation rec {
   # waits for DCI to match at startup when the design uses DCI, with
   # --match_cycle to choose the phase (#135). The bitstream of a frames file
   # without DCI does not change. The rest is fuzzers, docs and the build.
+  # master 2026-12-18 (f1b73ae7): xc7frames2bit takes --configrate and
+  # --spi_buswidth (#115), Vivado's CONFIGRATE and SPI_BUSWIDTH, for a
+  # faster boot from SPI flash. Without them the bitstream does not change.
   src = fetchFromGitHub {
     inherit (source) owner repo rev hash;
     fetchSubmodules = source.submodules;
