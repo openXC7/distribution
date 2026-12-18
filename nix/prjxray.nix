@@ -59,6 +59,19 @@ stdenv.mkDerivation rec {
   # frames and decoded FASM do not change.
   # master 2026-11-22 (930365e9): the fuzzer settings of the xc7z015 (#60).
   # The tools do not change.
+  # master 2026-12-17 (ef9a754b): fasm2frames adds no HP bank bits the FASM
+  # does not ask for (#134, #137): DIFF_TERM on every differential input and
+  # the output glue, which nextpnr now writes itself. Bump it with nextpnr
+  # 8f0c4902, not alone. STEPDOWN reaches the pads of a bank the package
+  # does not bond out (#125), the PUDC_B pull-up of --emit_pudc_b_pullup
+  # follows Vivado's output (#126), its notes go to stderr (#144), and it
+  # reads the database with the standard json module (#143). xc7frames2bit
+  # waits for DCI to match at startup when the design uses DCI, with
+  # --match_cycle to choose the phase (#135). The bitstream of a frames file
+  # without DCI does not change. The rest is fuzzers, docs and the build.
+  # master 2026-12-18 (f1b73ae7): xc7frames2bit takes --configrate and
+  # --spi_buswidth (#115), Vivado's CONFIGRATE and SPI_BUSWIDTH, for a
+  # faster boot from SPI flash. Without them the bitstream does not change.
   src = fetchFromGitHub {
     inherit (source) owner repo rev hash;
     fetchSubmodules = source.submodules;

@@ -5,12 +5,12 @@
       "brams": 1,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 26,
-      "fmax_mhz": 506.0728759765625,
-      "luts": 30,
+      "fmax_mhz": 477.7831115722656,
+      "luts": 18,
       "pnr_seconds": 4.29
     }
   },
@@ -20,12 +20,12 @@
       "brams": 1,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 9,
-      "fmax_mhz": 552.1810913085938,
-      "luts": 46,
+      "fmax_mhz": 470.3669128417969,
+      "luts": 33,
       "pnr_seconds": 3.76
     }
   },
@@ -35,12 +35,12 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 96,
-      "fmax_mhz": 398.2477111816406,
-      "luts": 192,
+      "fmax_mhz": 378.3579406738281,
+      "luts": 96,
       "pnr_seconds": 8.22
     }
   },
@@ -50,12 +50,12 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 7,
-      "fmax_mhz": 425.1700744628906,
-      "luts": 14,
+      "fmax_mhz": 384.0245666503906,
+      "luts": 9,
       "pnr_seconds": 3.92
     }
   },
@@ -65,12 +65,12 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 128,
-      "fmax_mhz": 235.12815856933594,
-      "luts": 257,
+      "fmax_mhz": 249.19012451171875,
+      "luts": 129,
       "pnr_seconds": 4.17
     }
   },
@@ -80,12 +80,12 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 44,
-      "fmax_mhz": 402.7386169433594,
-      "luts": 97,
+      "fmax_mhz": 378.2148132324219,
+      "luts": 49,
       "pnr_seconds": 19.39
     }
   },
@@ -95,12 +95,12 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 12288,
-      "fmax_mhz": 441.89129638671875,
-      "luts": 12309,
+      "fmax_mhz": 340.94781494140625,
+      "luts": 9239,
       "pnr_seconds": 51.95
     }
   },
@@ -110,12 +110,12 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 12288,
-      "fmax_mhz": 430.47784423828125,
-      "luts": 12309,
+      "fmax_mhz": 289.43560791015625,
+      "luts": 10035,
       "pnr_seconds": 91.4
     }
   },
@@ -125,11 +125,11 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 1,
-      "fmax_mhz": 1043.84130859375,
+      "fmax_mhz": 950.5703125,
       "luts": 1,
       "pnr_seconds": 5.67
     },
@@ -138,11 +138,11 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 1,
-      "fmax_mhz": 1043.84130859375,
+      "fmax_mhz": 950.5703125,
       "luts": 1,
       "pnr_seconds": 6.0
     },
@@ -151,11 +151,11 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 1,
-      "fmax_mhz": 1043.84130859375,
+      "fmax_mhz": 950.5703125,
       "luts": 1,
       "pnr_seconds": 3.77
     },
@@ -164,11 +164,11 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 1,
-      "fmax_mhz": 1043.84130859375,
+      "fmax_mhz": 963.3911743164062,
       "luts": 1,
       "pnr_seconds": 5.54
     },
@@ -177,11 +177,11 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 1,
-      "fmax_mhz": 1043.84130859375,
+      "fmax_mhz": 950.5703125,
       "luts": 1,
       "pnr_seconds": 12.17
     },
@@ -190,11 +190,11 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 1,
-      "fmax_mhz": 1043.84130859375,
+      "fmax_mhz": 963.3911743164062,
       "luts": 1,
       "pnr_seconds": 10.62
     },
@@ -203,11 +203,11 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 1,
-      "fmax_mhz": 1043.84130859375,
+      "fmax_mhz": 950.5703125,
       "luts": 1,
       "pnr_seconds": 8.88
     },
@@ -216,11 +216,11 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 1,
-      "fmax_mhz": 1043.84130859375,
+      "fmax_mhz": 963.3911743164062,
       "luts": 1,
       "pnr_seconds": 6.91
     },
@@ -229,11 +229,11 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 1,
-      "fmax_mhz": 1043.84130859375,
+      "fmax_mhz": 950.5703125,
       "luts": 1,
       "pnr_seconds": 10.38
     },
@@ -242,11 +242,11 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 1,
-      "fmax_mhz": 1043.84130859375,
+      "fmax_mhz": 950.5703125,
       "luts": 1,
       "pnr_seconds": 10.33
     },
@@ -255,11 +255,11 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 1,
-      "fmax_mhz": 1043.84130859375,
+      "fmax_mhz": 950.5703125,
       "luts": 1,
       "pnr_seconds": 8.5
     },
@@ -268,11 +268,11 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 1,
-      "fmax_mhz": 1043.84130859375,
+      "fmax_mhz": 950.5703125,
       "luts": 1,
       "pnr_seconds": 6.9
     },
@@ -281,11 +281,11 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 1,
-      "fmax_mhz": 1043.84130859375,
+      "fmax_mhz": 963.3911743164062,
       "luts": 1,
       "pnr_seconds": 3.91
     },
@@ -294,11 +294,11 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 1,
-      "fmax_mhz": 1043.84130859375,
+      "fmax_mhz": 950.5703125,
       "luts": 1,
       "pnr_seconds": 3.33
     },
@@ -307,11 +307,11 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 1,
-      "fmax_mhz": 1043.84130859375,
+      "fmax_mhz": 950.5703125,
       "luts": 1,
       "pnr_seconds": 3.2
     },
@@ -320,11 +320,11 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 1,
-      "fmax_mhz": 1043.84130859375,
+      "fmax_mhz": 950.5703125,
       "luts": 1,
       "pnr_seconds": 2.84
     },
@@ -333,11 +333,11 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 1,
-      "fmax_mhz": 1043.84130859375,
+      "fmax_mhz": 963.3911743164062,
       "luts": 1,
       "pnr_seconds": 2.74
     },
@@ -346,11 +346,11 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 1,
-      "fmax_mhz": 1043.84130859375,
+      "fmax_mhz": 963.3911743164062,
       "luts": 1,
       "pnr_seconds": 3.14
     },
@@ -359,11 +359,11 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 1,
-      "fmax_mhz": 1043.84130859375,
+      "fmax_mhz": 950.5703125,
       "luts": 1,
       "pnr_seconds": 3.45
     },
@@ -372,11 +372,11 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 1,
-      "fmax_mhz": 1043.84130859375,
+      "fmax_mhz": 950.5703125,
       "luts": 1,
       "pnr_seconds": 3.27
     },
@@ -385,11 +385,11 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 1,
-      "fmax_mhz": 1043.84130859375,
+      "fmax_mhz": 950.5703125,
       "luts": 1,
       "pnr_seconds": 3.02
     },
@@ -398,11 +398,11 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 1,
-      "fmax_mhz": 1043.84130859375,
+      "fmax_mhz": 963.3911743164062,
       "luts": 1,
       "pnr_seconds": 3.11
     },
@@ -411,11 +411,11 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 1,
-      "fmax_mhz": 1176.4705810546875,
+      "fmax_mhz": 1067.23583984375,
       "luts": 1,
       "pnr_seconds": 8.42
     },
@@ -424,11 +424,11 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 1,
-      "fmax_mhz": 1169.590576171875,
+      "fmax_mhz": 1036.2694091796875,
       "luts": 1,
       "pnr_seconds": 7.09
     },
@@ -437,11 +437,11 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 1,
-      "fmax_mhz": 1176.4705810546875,
+      "fmax_mhz": 1067.23583984375,
       "luts": 1,
       "pnr_seconds": 7.16
     },
@@ -450,11 +450,11 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 1,
-      "fmax_mhz": 1169.590576171875,
+      "fmax_mhz": 1036.2694091796875,
       "luts": 1,
       "pnr_seconds": 8.16
     },
@@ -463,11 +463,11 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 1,
-      "fmax_mhz": 1169.590576171875,
+      "fmax_mhz": 1036.2694091796875,
       "luts": 1,
       "pnr_seconds": 8.41
     },
@@ -476,11 +476,11 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 1,
-      "fmax_mhz": 1169.590576171875,
+      "fmax_mhz": 1036.2694091796875,
       "luts": 1,
       "pnr_seconds": 6.52
     },
@@ -489,11 +489,11 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 1,
-      "fmax_mhz": 1176.4705810546875,
+      "fmax_mhz": 1067.23583984375,
       "luts": 1,
       "pnr_seconds": 9.88
     },
@@ -502,11 +502,11 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 1,
-      "fmax_mhz": 1176.4705810546875,
+      "fmax_mhz": 1298.7012939453125,
       "luts": 1,
       "pnr_seconds": 8.71
     },
@@ -515,11 +515,11 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 1,
-      "fmax_mhz": 1176.4705810546875,
+      "fmax_mhz": 1067.23583984375,
       "luts": 1,
       "pnr_seconds": 4.17
     },
@@ -528,11 +528,11 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 1,
-      "fmax_mhz": 1176.4705810546875,
+      "fmax_mhz": 1067.23583984375,
       "luts": 1,
       "pnr_seconds": 3.37
     },
@@ -541,11 +541,11 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 1,
-      "fmax_mhz": 1176.4705810546875,
+      "fmax_mhz": 1067.23583984375,
       "luts": 1,
       "pnr_seconds": 2.53
     },
@@ -554,11 +554,11 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 1,
-      "fmax_mhz": 1176.4705810546875,
+      "fmax_mhz": 1067.23583984375,
       "luts": 1,
       "pnr_seconds": 3.18
     },
@@ -567,11 +567,11 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 1,
-      "fmax_mhz": 1053.74072265625,
+      "fmax_mhz": 963.3911743164062,
       "luts": 1,
       "pnr_seconds": 2.73
     },
@@ -580,11 +580,11 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 1,
-      "fmax_mhz": 1053.74072265625,
+      "fmax_mhz": 963.3911743164062,
       "luts": 1,
       "pnr_seconds": 2.59
     },
@@ -593,11 +593,11 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 1,
-      "fmax_mhz": 1043.84130859375,
+      "fmax_mhz": 950.5703125,
       "luts": 1,
       "pnr_seconds": 2.21
     },
@@ -606,11 +606,11 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 1,
-      "fmax_mhz": 1043.84130859375,
+      "fmax_mhz": 963.3911743164062,
       "luts": 1,
       "pnr_seconds": 2.15
     },
@@ -619,11 +619,11 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 1,
-      "fmax_mhz": 1043.84130859375,
+      "fmax_mhz": 963.3911743164062,
       "luts": 1,
       "pnr_seconds": 1.74
     },
@@ -632,11 +632,11 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 1,
-      "fmax_mhz": 1043.84130859375,
+      "fmax_mhz": 950.5703125,
       "luts": 1,
       "pnr_seconds": 2.96
     },
@@ -645,11 +645,11 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 1,
-      "fmax_mhz": 1043.84130859375,
+      "fmax_mhz": 950.5703125,
       "luts": 1,
       "pnr_seconds": 2.98
     },
@@ -658,11 +658,11 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 1,
-      "fmax_mhz": 1024.5902099609375,
+      "fmax_mhz": 950.5703125,
       "luts": 1,
       "pnr_seconds": 2.67
     },
@@ -671,11 +671,11 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 1,
-      "fmax_mhz": 1053.74072265625,
+      "fmax_mhz": 963.3911743164062,
       "luts": 1,
       "pnr_seconds": 3.02
     },
@@ -684,11 +684,11 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 1,
-      "fmax_mhz": 1053.74072265625,
+      "fmax_mhz": 963.3911743164062,
       "luts": 1,
       "pnr_seconds": 2.9
     },
@@ -697,11 +697,11 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 1,
-      "fmax_mhz": 1043.84130859375,
+      "fmax_mhz": 950.5703125,
       "luts": 1,
       "pnr_seconds": 1.55
     },
@@ -710,11 +710,11 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 1,
-      "fmax_mhz": 1043.84130859375,
+      "fmax_mhz": 950.5703125,
       "luts": 1,
       "pnr_seconds": 1.37
     },
@@ -723,11 +723,11 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 1,
-      "fmax_mhz": 1043.84130859375,
+      "fmax_mhz": 950.5703125,
       "luts": 1,
       "pnr_seconds": 2.54
     },
@@ -736,11 +736,11 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 1,
-      "fmax_mhz": 1043.84130859375,
+      "fmax_mhz": 950.5703125,
       "luts": 1,
       "pnr_seconds": 1.91
     },
@@ -749,11 +749,11 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 1,
-      "fmax_mhz": 1043.84130859375,
+      "fmax_mhz": 950.5703125,
       "luts": 1,
       "pnr_seconds": 4.43
     },
@@ -762,11 +762,11 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 1,
-      "fmax_mhz": 1024.5902099609375,
+      "fmax_mhz": 950.5703125,
       "luts": 1,
       "pnr_seconds": 5.39
     },
@@ -775,11 +775,11 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 1,
-      "fmax_mhz": 1024.5902099609375,
+      "fmax_mhz": 950.5703125,
       "luts": 1,
       "pnr_seconds": 4.75
     },
@@ -788,11 +788,11 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 1,
-      "fmax_mhz": 1024.5902099609375,
+      "fmax_mhz": 1261.0340576171875,
       "luts": 1,
       "pnr_seconds": 4.93
     },
@@ -801,11 +801,11 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 1,
-      "fmax_mhz": 1024.5902099609375,
+      "fmax_mhz": 1261.0340576171875,
       "luts": 1,
       "pnr_seconds": 4.85
     },
@@ -814,11 +814,11 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 1,
-      "fmax_mhz": 1024.5902099609375,
+      "fmax_mhz": 1261.0340576171875,
       "luts": 1,
       "pnr_seconds": 4.67
     },
@@ -827,11 +827,11 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 1,
-      "fmax_mhz": 1024.5902099609375,
+      "fmax_mhz": 1261.0340576171875,
       "luts": 1,
       "pnr_seconds": 4.89
     },
@@ -840,11 +840,11 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 1,
-      "fmax_mhz": 1024.5902099609375,
+      "fmax_mhz": 1261.0340576171875,
       "luts": 1,
       "pnr_seconds": 6.43
     },
@@ -853,11 +853,11 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 1,
-      "fmax_mhz": 1024.5902099609375,
+      "fmax_mhz": 1261.0340576171875,
       "luts": 1,
       "pnr_seconds": 5.13
     },
@@ -866,11 +866,11 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 1,
-      "fmax_mhz": 1024.5902099609375,
+      "fmax_mhz": 1261.0340576171875,
       "luts": 1,
       "pnr_seconds": 4.5
     },
@@ -879,11 +879,11 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 1,
-      "fmax_mhz": 1024.5902099609375,
+      "fmax_mhz": 1261.0340576171875,
       "luts": 1,
       "pnr_seconds": 4.91
     },
@@ -892,11 +892,11 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 1,
-      "fmax_mhz": 1024.5902099609375,
+      "fmax_mhz": 1262.626220703125,
       "luts": 1,
       "pnr_seconds": 15.83
     },
@@ -905,11 +905,11 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 1,
-      "fmax_mhz": 1024.5902099609375,
+      "fmax_mhz": 1262.626220703125,
       "luts": 1,
       "pnr_seconds": 15.26
     },
@@ -918,11 +918,11 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 1,
-      "fmax_mhz": 1024.5902099609375,
+      "fmax_mhz": 1262.626220703125,
       "luts": 1,
       "pnr_seconds": 13.35
     },
@@ -931,11 +931,11 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 1,
-      "fmax_mhz": 1024.5902099609375,
+      "fmax_mhz": 1262.626220703125,
       "luts": 1,
       "pnr_seconds": 11.64
     },
@@ -944,11 +944,11 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 1,
-      "fmax_mhz": 1024.5902099609375,
+      "fmax_mhz": 1262.626220703125,
       "luts": 1,
       "pnr_seconds": 11.89
     },
@@ -957,11 +957,11 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 1,
-      "fmax_mhz": 1024.5902099609375,
+      "fmax_mhz": 1262.626220703125,
       "luts": 1,
       "pnr_seconds": 13.0
     },
@@ -970,11 +970,11 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 1,
-      "fmax_mhz": 1024.5902099609375,
+      "fmax_mhz": 1262.626220703125,
       "luts": 1,
       "pnr_seconds": 11.38
     },
@@ -983,11 +983,11 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 1,
-      "fmax_mhz": 1024.5902099609375,
+      "fmax_mhz": 1262.626220703125,
       "luts": 1,
       "pnr_seconds": 11.59
     },
@@ -996,11 +996,11 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 1,
-      "fmax_mhz": 1024.5902099609375,
+      "fmax_mhz": 1262.626220703125,
       "luts": 1,
       "pnr_seconds": 11.55
     },
@@ -1009,11 +1009,11 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 1,
-      "fmax_mhz": 1024.5902099609375,
+      "fmax_mhz": 1262.626220703125,
       "luts": 1,
       "pnr_seconds": 18.28
     },
@@ -1022,11 +1022,11 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 1,
-      "fmax_mhz": 1024.5902099609375,
+      "fmax_mhz": 1262.626220703125,
       "luts": 1,
       "pnr_seconds": 13.67
     },
@@ -1035,11 +1035,11 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 1,
-      "fmax_mhz": 1024.5902099609375,
+      "fmax_mhz": 1262.626220703125,
       "luts": 1,
       "pnr_seconds": 14.43
     },
@@ -1048,11 +1048,11 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 1,
-      "fmax_mhz": 1043.84130859375,
+      "fmax_mhz": 1264.2225341796875,
       "luts": 1,
       "pnr_seconds": 17.37
     },
@@ -1061,11 +1061,11 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 1,
-      "fmax_mhz": 1024.5902099609375,
+      "fmax_mhz": 1264.2225341796875,
       "luts": 1,
       "pnr_seconds": 17.96
     },
@@ -1074,11 +1074,11 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 1,
-      "fmax_mhz": 1043.84130859375,
+      "fmax_mhz": 1264.2225341796875,
       "luts": 1,
       "pnr_seconds": 15.3
     },
@@ -1087,11 +1087,11 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 1,
-      "fmax_mhz": 1024.5902099609375,
+      "fmax_mhz": 1264.2225341796875,
       "luts": 1,
       "pnr_seconds": 14.82
     }
@@ -1102,12 +1102,12 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 25,
-      "fmax_mhz": 408.16326904296875,
-      "luts": 56,
+      "fmax_mhz": 400.6410217285156,
+      "luts": 28,
       "pnr_seconds": 3.0
     }
   },
@@ -1117,12 +1117,12 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 25,
-      "fmax_mhz": 387.596923828125,
-      "luts": 56,
+      "fmax_mhz": 373.6920471191406,
+      "luts": 28,
       "pnr_seconds": 2.67
     }
   },
@@ -1132,12 +1132,12 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 25,
-      "fmax_mhz": 416.3197326660156,
-      "luts": 56,
+      "fmax_mhz": 436.4906311035156,
+      "luts": 28,
       "pnr_seconds": 8.98
     }
   },
@@ -1147,12 +1147,12 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 25,
-      "fmax_mhz": 387.596923828125,
-      "luts": 56,
+      "fmax_mhz": 394.1663513183594,
+      "luts": 28,
       "pnr_seconds": 2.11
     }
   },
@@ -1162,12 +1162,12 @@
       "brams": 0,
       "dsps": 1,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 96,
-      "fmax_mhz": 290.7822265625,
-      "luts": 214,
+      "fmax_mhz": 288.51702880859375,
+      "luts": 114,
       "pnr_seconds": 4.4
     }
   },
@@ -1177,7 +1177,7 @@
       "brams": 0,
       "dsps": 1,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 0,
@@ -1192,7 +1192,7 @@
       "brams": 0,
       "dsps": 1,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 0,
@@ -1207,7 +1207,7 @@
       "brams": 0,
       "dsps": 1,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 0,
@@ -1222,12 +1222,12 @@
       "brams": 0,
       "dsps": 1,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 36,
-      "fmax_mhz": 429.1845703125,
-      "luts": 81,
+      "fmax_mhz": 399.04229736328125,
+      "luts": 41,
       "pnr_seconds": 3.34
     }
   },
@@ -1237,12 +1237,12 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 257,
-      "fmax_mhz": 461.46746826171875,
-      "luts": 333,
+      "fmax_mhz": 279.4857482910156,
+      "luts": 232,
       "pnr_seconds": 3.7
     }
   },
@@ -1252,12 +1252,12 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 13,
-      "fmax_mhz": 541.7117919921875,
-      "luts": 29,
+      "fmax_mhz": 448.43048095703125,
+      "luts": 17,
       "pnr_seconds": 3.3
     }
   },
@@ -1267,12 +1267,12 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 9,
-      "fmax_mhz": 599.1611938476562,
-      "luts": 17,
+      "fmax_mhz": 515.4639282226562,
+      "luts": 9,
       "pnr_seconds": 3.52
     }
   },
@@ -1282,12 +1282,12 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 9,
-      "fmax_mhz": 599.1611938476562,
-      "luts": 17,
+      "fmax_mhz": 515.4639282226562,
+      "luts": 9,
       "pnr_seconds": 3.02
     }
   },
@@ -1297,12 +1297,12 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 22,
-      "fmax_mhz": 434.5936279296875,
-      "luts": 9,
+      "fmax_mhz": 338.8681945800781,
+      "luts": 8,
       "pnr_seconds": 2.74
     }
   },
@@ -1312,12 +1312,12 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 24,
-      "fmax_mhz": 419.2872009277344,
-      "luts": 48,
+      "fmax_mhz": 363.6363525390625,
+      "luts": 24,
       "pnr_seconds": 8.78
     }
   },
@@ -1327,12 +1327,12 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 24,
-      "fmax_mhz": 429.36883544921875,
-      "luts": 48,
+      "fmax_mhz": 363.6363525390625,
+      "luts": 24,
       "pnr_seconds": 9.37
     }
   },
@@ -1342,12 +1342,12 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 28,
-      "fmax_mhz": 599.1611938476562,
-      "luts": 48,
+      "fmax_mhz": 473.036865234375,
+      "luts": 32,
       "pnr_seconds": 2.96
     }
   },
@@ -1357,12 +1357,12 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 26,
-      "fmax_mhz": 372.5782470703125,
-      "luts": 56,
+      "fmax_mhz": 359.71221923828125,
+      "luts": 28,
       "pnr_seconds": 9.79
     }
   },
@@ -1372,11 +1372,11 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 1,
-      "fmax_mhz": 1043.84130859375,
+      "fmax_mhz": 963.3911743164062,
       "luts": 1,
       "pnr_seconds": 2.76
     }
@@ -1387,12 +1387,12 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 22,
-      "fmax_mhz": 398.88311767578125,
-      "luts": 49,
+      "fmax_mhz": 378.3579406738281,
+      "luts": 25,
       "pnr_seconds": 2.69
     }
   },
@@ -1402,12 +1402,12 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 24,
-      "fmax_mhz": 398.88311767578125,
-      "luts": 49,
+      "fmax_mhz": 378.6444396972656,
+      "luts": 25,
       "pnr_seconds": 5.02
     }
   },
@@ -1417,12 +1417,12 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 40,
-      "fmax_mhz": 262.4671936035156,
-      "luts": 37,
+      "fmax_mhz": 354.107666015625,
+      "luts": 29,
       "pnr_seconds": 4.4
     }
   },
@@ -1432,12 +1432,12 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 31,
-      "fmax_mhz": 377.64349365234375,
-      "luts": 64,
+      "fmax_mhz": 275.3304138183594,
+      "luts": 36,
       "pnr_seconds": 2.96
     }
   },
@@ -1447,12 +1447,12 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 24,
-      "fmax_mhz": 420.6983337402344,
-      "luts": 48,
+      "fmax_mhz": 378.6444396972656,
+      "luts": 24,
       "pnr_seconds": 2.92
     }
   },
@@ -1462,11 +1462,11 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 0,
-      "fmax_mhz": 509.6839904785156,
+      "fmax_mhz": 518.1347045898438,
       "luts": 1,
       "pnr_seconds": 3.01
     }
@@ -1477,11 +1477,11 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 0,
-      "fmax_mhz": 482.8584899902344,
+      "fmax_mhz": 488.2812194824219,
       "luts": 4,
       "pnr_seconds": 2.79
     }
@@ -1492,11 +1492,11 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 0,
-      "fmax_mhz": 482.8584899902344,
+      "fmax_mhz": 488.2812194824219,
       "luts": 8,
       "pnr_seconds": 3.01
     }
@@ -1507,12 +1507,12 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 24,
-      "fmax_mhz": 398.88311767578125,
-      "luts": 49,
+      "fmax_mhz": 407.0003967285156,
+      "luts": 25,
       "pnr_seconds": 2.78
     }
   },
@@ -1522,12 +1522,12 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 24,
-      "fmax_mhz": 398.88311767578125,
-      "luts": 48,
+      "fmax_mhz": 409.50042724609375,
+      "luts": 24,
       "pnr_seconds": 3.49
     }
   },
@@ -1537,12 +1537,12 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 38,
-      "fmax_mhz": 425.71307373046875,
-      "luts": 26,
+      "fmax_mhz": 301.7501525878906,
+      "luts": 18,
       "pnr_seconds": 3.39
     }
   },
@@ -1552,12 +1552,12 @@
       "brams": 2,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 20,
-      "fmax_mhz": 506.0728759765625,
-      "luts": 58,
+      "fmax_mhz": 472.5898132324219,
+      "luts": 36,
       "pnr_seconds": 5.85
     }
   },
@@ -1567,12 +1567,12 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 28,
-      "fmax_mhz": 391.5426940917969,
-      "luts": 56,
+      "fmax_mhz": 359.97119140625,
+      "luts": 28,
       "pnr_seconds": 6.23
     }
   },
@@ -1582,11 +1582,11 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 2,
-      "fmax_mhz": 1043.84130859375,
+      "fmax_mhz": 1261.0340576171875,
       "luts": 1,
       "pnr_seconds": 5.03
     }
@@ -1597,11 +1597,11 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 65,
-      "fmax_mhz": 866.5510864257812,
+      "fmax_mhz": 910.7467651367188,
       "luts": 2,
       "pnr_seconds": 5.19
     }
@@ -1612,12 +1612,12 @@
       "brams": 0,
       "dsps": 0,
       "env": {
-        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 7077312a)",
+        "nextpnr": "\"nextpnr-xilinx\" -- Next Generation Place and Route (Version 431d1b4b)",
         "yosys": "Yosys 0.71+77 (git sha1 11d972c20, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
       },
       "ffs": 24,
-      "fmax_mhz": 420.6983337402344,
-      "luts": 48,
+      "fmax_mhz": 531.0674438476562,
+      "luts": 24,
       "pnr_seconds": 19.54
     }
   }

@@ -77,6 +77,18 @@
 # (a design that uses a GTP or the PCIe block of this die stops in
 # nextpnr). It only adds: with the same generator, the chipdb of every
 # other die is byte-identical to the one of 0c3504f.
+# master of 2026-12-16 (8d6875c) adds the rows the I/O and primitive fixes
+# of nextpnr 8f0c4902 write: LVDS_25.DIFF_TERM and DNA_PORT.IN_USE in every
+# family (db#49, db#51, db#53), GTGREFCLK0_USED (db#50), the XADC of artix7
+# (db#52), the DCI, LVDS.DIFF_TERM and output rows of the kintex7 and zynq7
+# HP banks (db#54, db#55, db#59), SSTL18, HSTL and TMDS_33 on HR banks
+# (db#60), and the required_features.fasm of the other zynq7 parts (db#61).
+# For artix7, the BUFMRCE and PHASER_IN rows and route-throughs of the CMT
+# column (db#46, db#48). db#62 and db#63 add the fabric of the xc7s15 and
+# xc7s6, which are not in the manifest; db#56, db#57 and db#58 are virtex7
+# only. With the same generator the chipdb of xc7a50t, xc7a100t and xc7a200t
+# change, and those of the other twelve dies are byte-identical to the ones
+# of 76db1a7.
 let
   source = (builtins.fromJSON (builtins.readFile ./revisions.json)).prjxray-db;
 in

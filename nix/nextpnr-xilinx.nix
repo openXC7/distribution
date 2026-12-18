@@ -10,14 +10,14 @@ let
   # binary, the chipdb generator and the Windows cross see one tree.
   upstream = fetchFromGitHub {
     inherit (source) owner repo rev hash;
-    # himbaechel/uarch/xilinx/meta (openXC7/nextpnr-xilinx-meta 6a354586)
+    # himbaechel/uarch/xilinx/meta (openXC7/nextpnr-xilinx-meta 0e64ad3c)
     # is what the chipdb generator reads the site and wire metadata from.
     fetchSubmodules = source.submodules;
   };
 in
 stdenv.mkDerivation rec {
   pname = "nextpnr-xilinx";
-  version = "1.0.0-unstable-2026-11-26";
+  version = "1.0.0-unstable-2026-12-17";
 
   # The himbaechel xilinx uarch of openXC7/nextpnr (apio#1070): the engine
   # the package moves to from the nextpnr-xilinx fork. The revision in
@@ -261,6 +261,49 @@ stdenv.mkDerivation rec {
   # (#238), adding the four Zynq HP IOLOGIC site types so an ODDR/IDDR on
   # a Zynq HP bank builds: the chipdb of xc7z030, xc7z045 and xc7z100
   # changes (+177033 bytes each); the generator and constids do not change.
+  # Since 7077312a (8f0c4902, merged 2026-12-17):
+  # Timing. Interconnect is timed as Vivado times it: X-Ray's site pin
+  # delays, the R and C of the nodes, the load of each pip, and a table per
+  # speed grade where Vivado gives the factor (#318). The report used to be
+  # 15 to 63 percent above what Vivado gives the same route and is now
+  # within 2 to 14; by Vivado the new routes are not slower. So the fmax of
+  # nearly every design changes, most of them down (the median of the
+  # regression suite is -7.7 %), and a design whose create_clock it only
+  # met on paper now stops.
+  # Utilisation. --report counts the LUTs that hold a cell, not the LUT
+  # cells (#290), about half as many in a design of carry chains, and the
+  # limit of the part is checked on that number (#299).
+  # I/O, each checked against Vivado: the pulls given as PULLUP TRUE
+  # (#246), DCI on HP banks (#291, #296), the VREF of each SSTL standard
+  # (#293), DIFF_TERM and IBUF_LOW_PWR only when asked (#295, #307, #309),
+  # drive and slew of HP outputs (#297, #312), the tristate of an HP pad,
+  # which came out inverted (#301), IOSTANDARD, DRIVE and SLEW given as
+  # parameters of the buffer (#305), STEPDOWN (#306), the bank bits of LVDS
+  # and TMDS_33 (#308, #314) and IS_D_INVERTED of an IDDR (#302). SSTL18,
+  # HSTL, HSUL and the _R standards are configured, and a standard the
+  # writer does not know is an error instead of a pad without its bits
+  # (#304). #294, #303 and #313 are virtex7 only.
+  # Primitives: XADC, DNA_PORT and the GTGREFCLK of a GTPE2_COMMON (#248,
+  # #273), ICAPE2 (#255, #276), BUFH in its clock region (#275), the MMCM's
+  # dynamic fine phase shift (#277), BUFMR to BUFR and BUFIO on artix7
+  # (#283) and the clock region of a regional clock (#282, #320, #327).
+  # An open carry input is tied low (#298), the slice check no longer
+  # passes a LUT whose O5 leaves through a used output mux (#292), and an
+  # instantiated CARRY4 keeps its BEL (#332).
+  # XDC: values in braces or quotes (#279), set_clock_groups and
+  # set_false_path between clocks (#323) and lines continued with a
+  # backslash (#324).
+  # hold-fix (only with -o hold-fix): hold violations it leaves fail the run
+  # (#328), and it finds sites and detours it gave up on (#334, #337).
+  # New options, all off unless given: replicate, sweep, sparse-refine,
+  # macro-region, arc-delays, place-metrics, the pr-* windows (#256, #258,
+  # #266, #267, #268), carry-both-slices (#339), and --placer-heap-seed,
+  # --placer-heap-legalise-only and --placer-heap-legalise-effort (#257).
+  # #329 and #341 act on dies with measured clock delays only (xc7vx485t,
+  # not in the manifest). The rest is CI, docs, tests and style.
+  # The generator (#259, #318) and three new constids change every chipdb,
+  # about 2 MB more each, and the meta submodule moves from 6a354586 to
+  # 0e64ad3c (the XADC and BUFMRCE site types of artix7).
   #
   # It installs as bin/nextpnr-xilinx, the name apio runs (the engine is
   # named in XILINX-PARTS-INDEX.json, not by the executable), and it
