@@ -72,6 +72,12 @@ stdenv.mkDerivation rec {
   # master 2026-12-18 (f1b73ae7): xc7frames2bit takes --configrate and
   # --spi_buswidth (#115), Vivado's CONFIGRATE and SPI_BUSWIDTH, for a
   # faster boot from SPI flash. Without them the bitstream does not change.
+  # master 2026-12-23 (4d53ff2a): xc7frames2bit takes --compress (#148),
+  # Vivado's BITSTREAM.GENERAL.COMPRESS: equal frames are sent once. Without
+  # it the bitstream does not change. bitread, bit2fasm and xc7patch read
+  # such a bitstream, Vivado's too, instead of leaving the copied frames out
+  # without a word, and a use of MFWR they do not know is an error (#149).
+  # The rest is fuzzers, segprint and CI (#150, #151, #152).
   src = fetchFromGitHub {
     inherit (source) owner repo rev hash;
     fetchSubmodules = source.submodules;

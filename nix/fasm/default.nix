@@ -14,6 +14,13 @@
 
 let
   # The revision and its hash: nix/revisions.json.
+  # master 2026-12-23 (c72ea55b), over 2f57ccb1: the ANTLR parser reports
+  # input it cannot take (not UTF-8, an address or a width beyond 32 bits, a
+  # value that does not fit its address) as an error, where it aborted,
+  # returned None or cut the number (#3); it reads a decimal value from 2^32
+  # up whole (#4); and it builds with setuptools 84 (#2). The Windows
+  # package uses the textX parser. The FASM that nextpnr writes reads the
+  # same.
   source = (builtins.fromJSON (builtins.readFile ../revisions.json)).fasm;
 in
 buildPythonPackage rec {

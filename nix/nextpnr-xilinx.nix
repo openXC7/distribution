@@ -17,7 +17,7 @@ let
 in
 stdenv.mkDerivation rec {
   pname = "nextpnr-xilinx";
-  version = "1.0.0-unstable-2026-12-17";
+  version = "1.0.0-unstable-2026-12-23";
 
   # The himbaechel xilinx uarch of openXC7/nextpnr (apio#1070): the engine
   # the package moves to from the nextpnr-xilinx fork. The revision in
@@ -304,6 +304,32 @@ stdenv.mkDerivation rec {
   # The generator (#259, #318) and three new constids change every chipdb,
   # about 2 MB more each, and the meta submodule moves from 6a354586 to
   # 0e64ad3c (the XADC and BUFMRCE site types of artix7).
+  # Since 8f0c4902 (fbefa69e, merged 2026-12-23): the first three steps of
+  # catching up with YosysHQ/nextpnr, and four fixes of the FASM writer and
+  # the packer.
+  # #343: the other architectures and the Himbaechel framework, with
+  # YosysHQ/nextpnr#2010, which stores equal blocks of a chipdb once: the 15
+  # chipdb files of this package go from 680 to 207 MB. The generator
+  # changes, so every chipdb does; the constids and the meta submodule do
+  # not. The FASM of a design does not change.
+  # #344: the static placer (not the default of this uarch) and predictDelay
+  # from locations; the FASM does not change. boost::thread is gone, and
+  # with it libboost_thread from the Linux and macOS packages. The estimate
+  # after placement is logged as "Estimated post-place max frequency", so
+  # "Max frequency for clock" is only printed for a routed design.
+  # #345: HeAP, the timing analysis and router2. The one that moves
+  # placement and routes, and so the fmax of a design, most of them up.
+  # With --tmg-ripup, router2 stops after ten timing rounds and logs a line
+  # of its own instead of "tmgfail=". A path between two related clocks is
+  # held to the higher of their two constraints, not the lower: on this
+  # family nextpnr relates two clocks only when one comes out of logic and
+  # reaches its registers without a clock buffer. --no-refine is new, off
+  # unless given.
+  # Primitives, each checked against Vivado 2026.1: an open CEAD, CED or CEP
+  # of a DSP48E1 is tied to VCC, so the register behind it loads (#349), and
+  # AREG or BREG at 1 writes its bit (#351); a GTXE2_COMMON takes its QPLL
+  # parameters (#347) and, without them, the defaults of the primitive
+  # (#350).
   #
   # It installs as bin/nextpnr-xilinx, the name apio runs (the engine is
   # named in XILINX-PARTS-INDEX.json, not by the executable), and it
