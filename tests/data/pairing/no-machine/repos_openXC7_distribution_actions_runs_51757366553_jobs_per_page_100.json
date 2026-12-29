@@ -1,0 +1,126 @@
+{
+ "body": {
+  "jobs": [
+   {
+    "conclusion": "success",
+    "name": "resolve",
+    "runner_id": 1000026086,
+    "steps": [
+     "Set up job",
+     "Run actions/checkout@v7",
+     "Get release and package tags (ecosystem convention)",
+     "Run DATE=\"\"",
+     "Ensure no conflicting release (early, just-check)",
+     "Run DeterminateSystems/nix-installer-action@v22",
+     "Resolve the HEAD of every upstream repository",
+     "Commit the revisions on upstream/<date>",
+     "Run actions/upload-artifact@v7",
+     "Post Run DeterminateSystems/nix-installer-action@v22",
+     "Post Run actions/checkout@v7",
+     "Complete job"
+    ]
+   },
+   {
+    "conclusion": "success",
+    "name": "chipdb / chipdb (generate once, one source for the release)",
+    "runner_id": 1000026087,
+    "steps": [
+     "Set up job",
+     "Run actions/checkout@v7",
+     "Run DeterminateSystems/nix-installer-action@v22",
+     "Resolve the asset date",
+     "Generate the chipdb",
+     "Assert every manifest die is present",
+     "Export the identity stamp",
+     "Write the XILINX-PARTS-INVENTORY document",
+     "Publish the chipdb bins for the platform jobs",
+     "Publish the XILINX-PARTS-INVENTORY document for the platform jobs",
+     "Post Run DeterminateSystems/nix-installer-action@v22",
+     "Post Run actions/checkout@v7",
+     "Complete job"
+    ]
+   },
+   {
+    "conclusion": "success",
+    "name": "linux / build + validate linux-x86-64 (native)",
+    "runner_id": 1000026095,
+    "steps": [
+     "Set up job",
+     "Run actions/checkout@v7",
+     "Check the inputs",
+     "Run DeterminateSystems/nix-installer-action@v22",
+     "Resolve the package date",
+     "Download the verified chipdb bins",
+     "Download the XILINX-PARTS-INVENTORY document",
+     "Cache the oss-cad-suite validation env",
+     "Install oss-cad-suite (the user env, via our own installer)",
+     "Compose BUILD-INFO.json (ecosystem convention)",
+     "Build the openXC7 package",
+     "Validate the package inside the tarball (L1 gate)",
+     "End-to-end run over the manifest (L1 with its E2E)",
+     "Verify the tarball in a container without Nix",
+     "Fetch the locked third-party trees (regress/lock.json)",
+     "Regression suite against the tarball (L2 gate)",
+     "Publish the regression report in the job summary",
+     "Run actions/upload-artifact@v7",
+     "Write the validation record",
+     "Run actions/upload-artifact@v7",
+     "Run actions/upload-artifact@v7",
+     "Post Cache the oss-cad-suite validation env",
+     "Post Run DeterminateSystems/nix-installer-action@v22",
+     "Post Run actions/checkout@v7",
+     "Complete job"
+    ]
+   },
+   {
+    "conclusion": "success",
+    "name": "windows / build + validate windows-amd64 (cross from linux)",
+    "runner_id": 1000026094,
+    "steps": [
+     "Set up job",
+     "Run actions/checkout@v7",
+     "Check the inputs",
+     "Run DeterminateSystems/nix-installer-action@v22",
+     "Download the verified chipdb bins",
+     "Download the XILINX-PARTS-INVENTORY document",
+     "Build the Windows tools tree (flake output)",
+     "Assemble a writable package tree (chipdb + XILINX-PARTS-INVENTORY)",
+     "Cache the oss-cad-suite validation env",
+     "Install oss-cad-suite (the user env, via our own installer)",
+     "Tar with date",
+     "Smoke \u2014 run the .exe under wine + import the python tools",
+     "Download the Windows oss-cad-suite (python3.exe for the launchers)",
+     "E2E \u2014 synth (yosys) -> nextpnr.exe -> fasm2frames -> xc7frames2bit.exe",
+     "Validate the assembled tarball under Wine (L1 gate)",
+     "End-to-end run over the manifest under Wine (L1 with its E2E)",
+     "Fetch the locked third-party trees (regress/lock.json)",
+     "Regression suite against the tarball under wine (L2 gate)",
+     "Publish the regression report in the job summary",
+     "Run actions/upload-artifact@v7",
+     "Write the validation record",
+     "Run actions/upload-artifact@v7",
+     "Run actions/upload-artifact@v7",
+     "Post Cache the oss-cad-suite validation env",
+     "Post Run DeterminateSystems/nix-installer-action@v22",
+     "Post Run actions/checkout@v7",
+     "Complete job"
+    ]
+   },
+   {
+    "conclusion": "cancelled",
+    "name": "darwin / build + validate darwin-arm64 (native)",
+    "runner_id": 0,
+    "steps": []
+   },
+   {
+    "conclusion": "skipped",
+    "name": "pre-release",
+    "runner_id": null,
+    "steps": []
+   }
+  ]
+ },
+ "next": null,
+ "path": "repos/openXC7/distribution/actions/runs/51757366553/jobs?per_page=100",
+ "status": 200
+}

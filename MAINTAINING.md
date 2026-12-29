@@ -272,6 +272,7 @@ noise:
 | `test.yaml` | On every commit: builds nextpnr-xilinx, prjxray and fasm on Linux and macOS, and the Windows tools tree cross-compiled from Linux. Runs the launchers on a real Windows runner. Runs the static checks |
 | `build-pre-release.yaml` | Scheduled every four hours, and on dispatch: pairs with the newest YosysHQ oss-cad-suite release; when there is one to build, the chipdb once, the three platforms in parallel, the launchers on Windows, then the dated pre-release with its `VALIDATION.json`. A `pass` is checked again (`scripts/asset-check.sh --full`) and published as a release, and as latest when it is the newest `pass` |
 | `build-upstream-nightly.yaml` | Every day (scheduled at 02:00 UTC), and on dispatch: the same steps over the newest code of every openXC7 repository, L2 in report mode, then the `upstream-<date>` pre-release |
+| `relaunch-macos.yaml` | Scheduled every hour, and on dispatch (`dry-run` only says what it would do): runs macOS again in the newest run of the two workflows above on `main`, when GitHub had no machine for it ([Schedule](#schedule)) |
 | `chipdb.yml` | Generates the chipdb, one file per die, three at a time under a memory budget. Writes the identity stamp and the parts inventory |
 | `linux-package.yml`, `darwin-package.yml`, `windows-package.yml` | Build one platform's package with those chipdb files inside, then run L1 (plus the container check without Nix on Linux) and L2 (Windows under wine) |
 | `make-pre-release-stable.yaml` | By hand, for a release that was not published by itself (a `warn` a maintainer tried, a date demoted for a rebuild): refuses a release whose verdict is fail, checks it again (`scripts/asset-check.sh --full`) and marks it stable. Also makes it latest when asked, which can move latest back to an older date |
@@ -305,7 +306,8 @@ latest, in the same run ([Stable and latest](#stable-and-latest)).
    stable release, nothing to do. A pre-release `D` from before the pairing
    is replaced.
 4. If two runs on `main` already failed since `D` was published, stop: it
-   is not retried until the next YosysHQ release, or a dispatch.
+   is not retried until the next YosysHQ release, or a dispatch. A run that
+   only lacked a machine does not count ([Schedule](#schedule)).
 5. Otherwise, build `D`.
 
 It carries seven assets: the three tarballs, `XILINX-PARTS-INVENTORY.json`,
@@ -334,7 +336,21 @@ the date that the next release replaced 1.6 hours later. Most runs find
 nothing to build and end in about a minute.
 
 A date that fails twice is not retried: on a bad day that is two full
-builds and then a minute every four hours.
+builds and then a minute every four hours. A run that failed only because
+GitHub had no machine for a job is not counted: its date is built again
+until it comes out or YosysHQ publishes the next one.
+
+GitHub sometimes has no arm64 macOS machine. It cancels the job after about
+15 minutes, before its first step (`runner_id` 0 in the API), and the run
+ends red with Linux and Windows built. `relaunch-macos` looks every hour at
+the newest run on `main` of the dated line and of the upstream line, and
+runs only that job and the ones after it again
+(`gh run rerun <id> --failed`), up to 12 attempts in the 24 hours after the
+run was created. It leaves the run alone when anything else failed, when
+somebody cancelled it, when another run of that workflow is running or
+waiting, when `main` has moved since, or when its release exists.
+`scripts/relaunch-macos.py --dry-run` says what it would do now, and why.
+Runs on other branches are relaunched by hand.
 
 ### Lowering a verdict
 

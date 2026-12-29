@@ -1,0 +1,43 @@
+# Run macOS again when GitHub had no machine for it.
+#
+# GitHub cancels a job that gets no arm64 macOS machine in about 15 minutes.
+# The run ends red and publishes nothing, with Linux and Windows built.
+# Once an hour this workflow looks at the newest run on main of
+# build-pre-release and of build-upstream-nightly, and reruns the failed job
+# of a run that only lacked a machine. scripts/relaunch-macos.py decides, and
+# its text says when it does not.
+#
+# On a schedule and not on workflow_run: that one would try again the moment
+# a run ends, when there is still no machine, and GitHub stops a chain of
+# workflows after three levels.
+name: relaunch-macos
+
+on:
+  schedule:
+    - cron: "47 * * * *"     # GitHub starts fewer, and late (MAINTAINING.md, Schedule)
+  workflow_dispatch:
+    inputs:
+      dry-run:
+        description: "Only say what it would do"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  actions: write     # gh run rerun
+  contents: read
+
+concurrency:
+  group: relaunch-macos
+  cancel-in-progress: false
+
+jobs:
+  relaunch:
+    runs-on: ubuntu-22.04            # ecosystem runner version (apio hit issues on 24.04; see apio build-linux-x86-64.yaml)
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Relaunch the runs that only lacked a machine
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/relaunch-macos.py ${{ inputs.dry-run && '--dry-run' || '' }}

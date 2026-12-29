@@ -4,7 +4,8 @@ Every case replays answers recorded from the GitHub API on 2026-12-11
 (tests/data/pairing/<case>/, written by `yosys-pairing.py choose --record`,
 reduced to the fields the script reads) at the time the case names: what
 the script would have decided then, with what YosysHQ and this repository
-had published by that time.
+had published by that time. The jobs of the failed runs (failed-twice,
+no-machine) were recorded on 2026-12-29.
 """
 
 import importlib.util
@@ -99,6 +100,33 @@ class Choose(unittest.TestCase):
                                          pairing.parse_time("2026-12-09T15:00:00Z"))
         # the 8 Dec run (12:56Z) and the 9 Dec one (14:28Z); not 10 or 11 Dec
         self.assertEqual(failed, [48324310528, 48064837317])
+
+    def test_a_run_that_only_lacked_a_machine_is_not_a_failed_attempt(self):
+        # The nightlies of 22, 23 and 25 Dec ended red because GitHub had no
+        # macOS machine (22 and 23 Dec twice: each was relaunched once); in
+        # the one of 29 Dec the chipdb job failed.
+        api = pairing.Api(replay=DATA / "no-machine")
+        since = pairing.parse_time("2026-12-22T00:00:00Z")
+
+        def failed(now):
+            return pairing.failed_attempts(api, "openXC7/distribution", "build-upstream-nightly.yaml",
+                                           since, pairing.parse_time(now))
+        self.assertEqual(failed("2026-12-26T00:00:00Z"), [])
+        self.assertEqual(failed("2026-12-29T15:00:00Z"), [52489113293])
+        # with two of them since D was published, D is still built
+        at = pairing.parse_time("2026-12-11T04:00:00Z")
+        release = pairing.suite_release(pairing.Api(replay=DATA / "failed-twice"), "2026-12-10", at)
+        decision, _ = pairing.decide(release, None, failed("2026-12-24T00:00:00Z"), at, "schedule", MAIN)
+        self.assertEqual((decision["build"], decision["attempts"]), ("true", "0"))
+
+    def test_every_sign_of_a_missing_machine_is_needed(self):
+        lacked = {"name": "darwin", "conclusion": "cancelled", "runner_id": 0, "steps": []}
+        built = {"name": "linux", "conclusion": "success", "runner_id": 1000026095, "steps": ["Set up job"]}
+        self.assertTrue(pairing.only_no_runner([built, lacked]))
+        self.assertFalse(pairing.only_no_runner([built]))
+        for other in ({"conclusion": "failure"}, {"conclusion": None}, {"steps": ["Set up job"]},
+                      {"runner_id": 1000026163}, {"runner_id": None}):
+            self.assertFalse(pairing.only_no_runner([built, {**lacked, **other}]), other)
 
     def test_a_dispatch_always_builds_and_a_branch_never_publishes(self):
         decision, reason = run("published", "2026-11-27T20:00:00Z", event="workflow_dispatch",

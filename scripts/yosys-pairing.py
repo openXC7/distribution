@@ -23,7 +23,7 @@ a one-line reason on stderr. The rule, for a scheduled run on main:
    line before the pairing (no VALIDATION.json) is replaced.
 4. Two runs of this workflow on main already failed since D was
    published (MAX_ATTEMPTS): stop retrying; a maintainer dispatches by
-   hand.
+   hand. A run that only lacked a machine (only_no_runner) does not count.
 5. Otherwise, build D.
 
 A dispatch always builds: the newest D, or the date it names (which must be
@@ -68,6 +68,7 @@ DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
 RELEASE_FIELDS = ("tag_name", "draft", "prerelease", "published_at")
 ASSET_FIELDS = ("name", "state", "created_at")
 RUN_FIELDS = ("id", "event", "head_branch", "status", "conclusion", "created_at")
+JOB_FIELDS = ("name", "conclusion", "runner_id")
 
 
 def reduce(body):
@@ -76,6 +77,9 @@ def reduce(body):
     if "workflow_runs" in body:
         return {"total_count": body.get("total_count"),
                 "workflow_runs": [{k: run.get(k) for k in RUN_FIELDS} for run in body["workflow_runs"]]}
+    if "jobs" in body:
+        return {"jobs": [{**{k: job.get(k) for k in JOB_FIELDS},
+                          "steps": [step["name"] for step in job["steps"]]} for job in body["jobs"]]}
     if "tag_name" in body:
         return {**{k: body.get(k) for k in RELEASE_FIELDS},
                 "assets": [{k: a.get(k) for k in ASSET_FIELDS} for a in body.get("assets", [])]}
@@ -170,10 +174,28 @@ def ours(api, repo, date, now):
     return "unpaired" if body.get("prerelease") else "stable"
 
 
+def run_jobs(api, repo, run_id):
+    """The jobs of the last attempt of a run (never near 100)."""
+    _, body, _ = api.get(f"repos/{repo}/actions/runs/{run_id}/jobs?per_page=100")
+    return (body or {}).get("jobs", [])
+
+
+def only_no_runner(jobs):
+    """True when all that went wrong is that GitHub had no machine for a
+    job: it gives up after about 15 minutes and cancels the job, with
+    runner_id 0 and no step. The run then ends `failure`; one that somebody
+    cancels ends `cancelled`, and its started jobs have steps."""
+    bad = [job for job in jobs if job["conclusion"] not in ("success", "skipped")]
+    return bool(bad) and all(job["conclusion"] == "cancelled" and job["runner_id"] == 0
+                             and not job["steps"] for job in bad)
+
+
 def failed_attempts(api, repo, workflow, since, now, current_run=None):
     """Runs of `workflow` on main created between `since` and `now` that
     failed: each one was a build of the newest D of its time, and D has been
-    the newest since `since` (its publication)."""
+    the newest since `since` (its publication). A run that only lacked a
+    machine is not one of them. A relaunched run is one run, and counts by
+    its last attempt."""
     query = urllib.parse.urlencode({
         "branch": "main", "per_page": 100,
         "created": ">=" + since.strftime("%Y-%m-%dT%H:%M:%SZ")})
@@ -184,7 +206,8 @@ def failed_attempts(api, repo, workflow, since, now, current_run=None):
         for run in (body or {}).get("workflow_runs", []):
             if str(run.get("id")) == str(current_run) or parse_time(run["created_at"]) > now:
                 continue
-            if run.get("status") == "completed" and run.get("conclusion") in FAILED:
+            if (run.get("status") == "completed" and run.get("conclusion") in FAILED
+                    and not only_no_runner(run_jobs(api, repo, run["id"]))):
                 failed.append(run["id"])
     return failed
 

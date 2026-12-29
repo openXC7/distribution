@@ -1,0 +1,72 @@
+{
+ "body": {
+  "jobs": [
+   {
+    "conclusion": "success",
+    "name": "resolve",
+    "runner_id": 1000027890,
+    "steps": [
+     "Set up job",
+     "Run actions/checkout@v7",
+     "Get release and package tags (ecosystem convention)",
+     "Run DATE=\"\"",
+     "Ensure no conflicting release (early, just-check)",
+     "Run DeterminateSystems/nix-installer-action@v22",
+     "Resolve the HEAD of every upstream repository",
+     "Commit the revisions on upstream/<date>",
+     "Run actions/upload-artifact@v7",
+     "Post Run DeterminateSystems/nix-installer-action@v22",
+     "Post Run actions/checkout@v7",
+     "Complete job"
+    ]
+   },
+   {
+    "conclusion": "failure",
+    "name": "chipdb / chipdb (generate once, one source for the release)",
+    "runner_id": 1000027891,
+    "steps": [
+     "Set up job",
+     "Run actions/checkout@v7",
+     "Run DeterminateSystems/nix-installer-action@v22",
+     "Resolve the asset date",
+     "Generate the chipdb",
+     "Assert every manifest die is present",
+     "Export the identity stamp",
+     "Write the XILINX-PARTS-INVENTORY document",
+     "Publish the chipdb bins for the platform jobs",
+     "Publish the XILINX-PARTS-INVENTORY document for the platform jobs",
+     "Post Run DeterminateSystems/nix-installer-action@v22",
+     "Post Run actions/checkout@v7",
+     "Complete job"
+    ]
+   },
+   {
+    "conclusion": "skipped",
+    "name": "linux",
+    "runner_id": null,
+    "steps": []
+   },
+   {
+    "conclusion": "skipped",
+    "name": "windows",
+    "runner_id": null,
+    "steps": []
+   },
+   {
+    "conclusion": "skipped",
+    "name": "darwin",
+    "runner_id": null,
+    "steps": []
+   },
+   {
+    "conclusion": "skipped",
+    "name": "pre-release",
+    "runner_id": null,
+    "steps": []
+   }
+  ]
+ },
+ "next": null,
+ "path": "repos/openXC7/distribution/actions/runs/52489113293/jobs?per_page=100",
+ "status": 200
+}
