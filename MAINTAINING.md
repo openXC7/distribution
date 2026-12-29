@@ -60,6 +60,9 @@ generator, then `bbasm`:
 - The generator is `himbaechel/uarch/xilinx/gen/xilinx_gen.py`, from the
   same nextpnr source the package is built from. The packaging shell
   exports its path as `NEXTPNR_XILINX_CHIPDB_GEN`.
+- It reads the whole prjxray-db, the one `nextpnr-xilinx` installs, not the
+  package's copy. That copy has only the families of the manifest, and the
+  generator takes the timings of `kintex7` from `artix7` and `virtex7`.
 - Its peak memory per die runs from about 1 GiB (`xc7s25`) to about
   12 GiB (`xc7z100`). `pack/chipdb.py` holds the table, in MiB.
 

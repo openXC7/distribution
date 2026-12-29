@@ -365,8 +365,9 @@ def run_phase3_nextpnr_xilinx():
     # -- <nextpnr-xilinx>/share/nextpnr/external/prjxray-db/<family>/
     # -- ---> dist/share/nextpnr/external/prjxray-db/<family>/
     # -- One copy per family present in the manifest. It is what apio's
-    # -- PRJXRAY_DB_DIR points at (fasm2frames and xc7frames2bit read it)
-    # -- and what the chipdb files are generated from. The himbaechel
+    # -- PRJXRAY_DB_DIR points at (fasm2frames and xc7frames2bit read it).
+    # -- The chipdb files are generated from the whole database, not from
+    # -- this copy (pack.chipdb.source_database). The himbaechel
     # -- engine needs nothing else at run time: its chipdb carries the
     # -- constids and the site metadata, so there is no python/, no
     # -- constids.inc and no nextpnr-xilinx-meta to ship any more.

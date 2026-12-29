@@ -286,11 +286,30 @@ def _run_measured(cmd: list) -> tuple:
     return proc.returncode, text, time.monotonic() - started, peak
 
 
+def source_database(family: str) -> Path:
+    """The family's directory in the prjxray-db nextpnr-xilinx installs.
+
+    That database is whole. The package's copy in dist/ has only the
+    families of the manifest, and the generator also reads the directories
+    next to its own: kintex7 has no timings/, so it takes those of artix7
+    and virtex7.
+    """
+    nextpnr = shutil.which("nextpnr-xilinx")
+    if not nextpnr:
+        raise SystemExit("❌ nextpnr-xilinx no esta en el PATH: ejecuta el "
+                         "packer dentro de `nix develop .#pack`")
+    database = (Path(nextpnr).parent.parent
+                / "share/nextpnr/external/prjxray-db" / family)
+    if not database.is_dir():
+        raise SystemExit(f"❌ falta la base de datos del chipdb: {database}")
+    return database
+
+
 def build_chipdb_die(family: str, die: str) -> str:
     """Generate (or reuse) <chipdb dir>/chipdb-<die>.bin. Returns the log.
 
     The generator of the packaged nextpnr's own source tree writes the
-    .bba from the packaged prjxray-db, and bbasm assembles it. Both steps
+    .bba from source_database(), and bbasm assembles it. Both steps
     write to a .tmp and rename on completion: an interrupted process (OOM,
     Ctrl-C, full disk) never leaves a truncated .bba/.bin that a rerun
     could take as good and package.
@@ -306,7 +325,7 @@ def build_chipdb_die(family: str, die: str) -> str:
             "❌ NEXTPNR_XILINX_CHIPDB_GEN no apunta al generador del chipdb "
             f"({generator or 'sin definir'}): ejecuta el packer dentro de "
             "`nix develop .#pack`")
-    database = Path.cwd() / f"dist/share/nextpnr/external/prjxray-db/{family}"
+    database = source_database(family)
     bba_file = chipdb_dir / f"chipdb-{die}.bba"
     tmp_bba = bba_file.with_suffix(".bba.tmp")
     tmp_bin = bin_file.with_suffix(".bin.tmp")

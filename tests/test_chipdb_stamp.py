@@ -97,8 +97,8 @@ class TestChipdbIdentity(unittest.TestCase):
             chipdb_identity()
 
     def test_the_database_revision_is_part_of_the_identity(self):
-        """Every chipdb is generated from the packaged prjxray-db, which has
-        its own derivation since the himbaechel engine does not vendor it:
+        """Every chipdb is generated from prjxray-db, which has its own
+        derivation since the himbaechel engine does not vendor it:
         a database bump must invalidate the bins (and every seed)."""
         before = chipdb_identity()
         (self.root / "nix" / "prjxray-db.nix").write_text(

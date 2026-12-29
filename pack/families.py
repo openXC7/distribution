@@ -28,7 +28,7 @@ _DEVICE = re.compile(
 # -- <family>/mapping/devices.yaml maps them to a fabric: an xc7a35t is an
 # -- xc7a50t die, and it routes on the xc7a50t chipdb. flake.nix carries
 # -- the only other copy of this table (dieOf); pack/chipdb.py checks it
-# -- against the database the chipdb files are generated from.
+# -- against the packaged database.
 DIE_ALIASES = {
     "xc7a35t": "xc7a50t",
     "xc7s75": "xc7s100",

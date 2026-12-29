@@ -1,7 +1,7 @@
 """Tests for the per-die chipdb generation of pack.chipdb.
 
-One chipdb file per die of the manifest, generated within a memory budget,
-and a die rule the packaged database must agree with.
+One chipdb file per die of the manifest, generated within a memory budget
+from the whole database, and a die rule the packaged one must agree with.
 """
 
 import io
@@ -13,8 +13,10 @@ import time
 import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
+from unittest import mock
 
 from pack import chipdb
+from pack.components import run_phase3_nextpnr_xilinx
 from pack.families import CHIPDB_PARTS_FILE
 
 
@@ -75,6 +77,78 @@ class GenerateDiesTests(unittest.TestCase):
         dies = [("artix7", die) for die in ("xc7a50t", "xc7s25", "xc7z010")]
         with self.assertRaises(SystemExit):
             self.run_fake(dies, 1, 1e9, fail="xc7a50t")
+
+
+# What xilinx_gen.py does for kintex7: a timing file of the family next door.
+FAKE_GENERATOR = """\
+import sys
+from pathlib import Path
+args = dict(zip(sys.argv[1::2], sys.argv[2::2]))
+sibling = Path(args["--xray"].replace("kintex7", "virtex7"))
+Path(args["--bba"]).write_text((sibling / "timings/slicel.sdf").read_text())
+"""
+
+
+class SourceDatabaseTests(unittest.TestCase):
+    """build_chipdb_die: generated from the database nextpnr installs."""
+
+    DATABASE = "share/nextpnr/external/prjxray-db"
+
+    def setUp(self):
+        self._old_cwd = Path.cwd()
+        self._tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self._tmp.name)
+        os.chdir(self.root)
+        Path(CHIPDB_PARTS_FILE).write_text(
+            json.dumps({"kintex7": ["xc7k70tfbg484"]}), encoding="utf-8")
+
+        # A nextpnr-xilinx prefix with the whole database: two families,
+        # one of them not in the manifest.
+        prefix = self.root / "nextpnr"
+        self.database = prefix / self.DATABASE
+        (self.database / "kintex7").mkdir(parents=True)
+        (self.database / "virtex7/timings").mkdir(parents=True)
+        (self.database / "virtex7/timings/slicel.sdf").write_text("virtex7 timings")
+        (prefix / "bin").mkdir()
+        for name, script in (("nextpnr-xilinx", "exit 1"),
+                             ("bbasm", 'cp "$2" "$3"')):
+            tool = prefix / "bin" / name
+            tool.write_text(f"#!/bin/sh\n{script}\n")
+            tool.chmod(0o755)
+        generator = self.root / "generator.py"
+        generator.write_text(FAKE_GENERATOR)
+        env = mock.patch.dict(os.environ, {
+            "PATH": f"{prefix / 'bin'}{os.pathsep}{os.environ['PATH']}",
+            "NEXTPNR_XILINX_CHIPDB_GEN": str(generator)})
+        env.start()
+        self.addCleanup(env.stop)
+
+        self.chipdb_dir = self.root / chipdb.DIST_CHIPDB
+        self.chipdb_dir.mkdir(parents=True)
+        with redirect_stdout(io.StringIO()):
+            run_phase3_nextpnr_xilinx()
+
+    def tearDown(self):
+        os.chdir(self._old_cwd)
+        self._tmp.cleanup()
+
+    def test_the_generator_sees_a_family_the_package_does_not_carry(self):
+        chipdb.build_chipdb_die("kintex7", "xc7k70t")
+        self.assertEqual((self.chipdb_dir / "chipdb-xc7k70t.bin").read_text(),
+                         "virtex7 timings")
+        packaged = self.root / "dist" / self.DATABASE
+        self.assertEqual([path.name for path in packaged.iterdir()], ["kintex7"])
+
+    def test_a_missing_database_is_named(self):
+        (self.database / "kintex7").rmdir()
+        with self.assertRaisesRegex(SystemExit, "falta la base de datos.*"
+                                    "nextpnr/external/prjxray-db/kintex7"):
+            chipdb.build_chipdb_die("kintex7", "xc7k70t")
+
+    def test_no_nextpnr_on_the_path_is_named(self):
+        with mock.patch.dict(os.environ, {"PATH": "/nonexistent"}):
+            with self.assertRaisesRegex(SystemExit, "nextpnr-xilinx no esta"):
+                chipdb.build_chipdb_die("kintex7", "xc7k70t")
 
 
 class DieCheckTests(unittest.TestCase):
