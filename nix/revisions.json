@@ -3,15 +3,15 @@
     "owner": "openXC7",
     "repo": "nextpnr",
     "submodules": true,
-    "rev": "fbefa69ef5073a5d6bbb72d16bdd25b6a95a7a17",
-    "hash": "sha256-dsJ5tlqQhXWG+zlEfPq0OphdjDFMZlw8IJz9Ey0HMGg="
+    "rev": "3ceb33b9e69cef0a5a1ea92fa7c14d792c265419",
+    "hash": "sha256-G+os7OBjrZvoMXb5K5PhhjLfLyQOzyzGESgPgerZdi8="
   },
   "prjxray-db": {
     "owner": "openXC7",
     "repo": "prjxray-db",
     "submodules": false,
-    "rev": "8d6875ce04dbc9917aae791811e2fa4a72217ab4",
-    "hash": "sha256-sL50GGoyVCiep4nVN+pQzUaysLrsNgKoaoPYseNM8g8="
+    "rev": "50b40e3080cbfecf8aaefda49e73617c5d50f18b",
+    "hash": "sha256-Zqam5bbLVf+jS4H/4io33Z8loveR6/1ZT/r0v+MHYpo="
   },
   "prjxray": {
     "owner": "openXC7",
