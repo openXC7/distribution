@@ -78,6 +78,14 @@ stdenv.mkDerivation rec {
   # such a bitstream, Vivado's too, instead of leaving the copied frames out
   # without a word, and a use of MFWR they do not know is an error (#149).
   # The rest is fuzzers, segprint and CI (#150, #151, #152).
+  # master 2026-12-30 (1c07cbb2): fasm2frames no longer writes bits outside
+  # a *_SING tile, whose rows are those of a tile of two pads (#155). A
+  # feature that sets one is left out with a warning, or is an error with the
+  # new --strict. xc7frames2bit takes --enable_fallback, --timer_cfg, --wbstar
+  # and --enable_crc (#153), for MultiBoot with fallback, the watchdog and the
+  # CRC check of the configuration. Without them the bitstream does not
+  # change. The rest is fuzzers, xjson and docs (#104, #105, #109, #121,
+  # #154).
   src = fetchFromGitHub {
     inherit (source) owner repo rev hash;
     fetchSubmodules = source.submodules;

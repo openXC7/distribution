@@ -17,7 +17,7 @@ let
 in
 stdenv.mkDerivation rec {
   pname = "nextpnr-xilinx";
-  version = "1.0.0-unstable-2026-12-23";
+  version = "1.0.0-unstable-2026-12-30";
 
   # The himbaechel xilinx uarch of openXC7/nextpnr (apio#1070): the engine
   # the package moves to from the nextpnr-xilinx fork. The revision in
@@ -330,6 +330,45 @@ stdenv.mkDerivation rec {
   # AREG or BREG at 1 writes its bit (#351); a GTXE2_COMMON takes its QPLL
   # parameters (#347) and, without them, the defaults of the primitive
   # (#350).
+  # Since fbefa69e (23853bb4, merged 2026-12-30): one change of the timing
+  # model, and fixes of the packer, the FASM writer and router2.
+  # #359: the delay of the output mux, AMUX to DMUX, which a 5LUT, a 5FF,
+  # F7/F8, a carry output and the Q31 of an SRL leave the slice through. It
+  # was 20 ps and is now the figure of X-Ray, about 0.2 ns on an artix7 -1.
+  # The report was optimistic by that much, so the fmax of many designs
+  # goes down for the same routes, and one that met its create_clock only on
+  # paper now stops. The placer sees the delay too.
+  # #385: the clock to output of a block RAM port with its register on, and
+  # the setup and hold of bit 14 of the upper address of a RAMB36E1.
+  # Clocks. A PLL or an MMCM whose CLKFBIN is open or tied runs on its
+  # internal feedback, and its outputs get their constraint (#388): it had
+  # no feedback, and its clocks were timed at 12 MHz. With a COMPENSATION
+  # other than INTERNAL an open CLKFBIN is now an error. A net with the
+  # attribute untimed_clock is left out of the warning of a clock with no
+  # constraint (#391). A global clock enables only the rebuffers it
+  # passes (#364), and does not reach the I/O clock inputs through the fabric
+  # (#373). Each IODELAY_GROUP gets its own IDELAYCTRL, a delay in a group
+  # with none is an error, and kintex7, spartan7 and zynq7 route a BUFR and a
+  # BUFMRCE (#386, with the rows of prjxray-db#67).
+  # I/O. The pad at the top of an I/O column (a _SING tile): the clock of its
+  # IDDR or ISERDESE2 was never written (#380), and a clock from the fabric
+  # did not route to its ODDR (#389). An IDDR with R and S open no longer
+  # stays in reset (#387), and one with either tied low is packed (#365). An
+  # ISERDESE2 that does not use OCLK writes no polarity for it (#371). A
+  # delayed input of an HP bank keeps its delay (#382). An IDELAYE2 fed from
+  # the fabric is placed (#384).
+  # Slices. An open CE of an SRL16E, SRLC16E or SRLC32E is tied low, as in
+  # Vivado: it read as high. An open CE or WE is not mixed with a connected
+  # one in a slice (#381). The unused half of the INIT of a lone 5LUT is
+  # clear (#363).
+  # The inputs of a PCIE_2_1 take their input delay (#383,
+  # -o pcie-input-delay=off). router2 restarts its congestion weight after
+  # ten iterations without progress (#370). #390 is the static placer, not
+  # the default of this uarch. #369 and #372 are CI.
+  # The generator (#359, #385, #386, #389) changes every chipdb, 207 to 226 MB
+  # in the same 15 files, and the meta submodule moves from 0e64ad3c to
+  # 97fecc0c (#386).
+  # The parts, the file names and the --device names do not change.
   #
   # It installs as bin/nextpnr-xilinx, the name apio runs (the engine is
   # named in XILINX-PARTS-INDEX.json, not by the executable), and it

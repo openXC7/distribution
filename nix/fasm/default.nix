@@ -21,6 +21,10 @@ let
   # up whole (#4); and it builds with setuptools 84 (#2). The Windows
   # package uses the textX parser. The FASM that nextpnr writes reads the
   # same.
+  # master 2026-12-30 (f178800f): the ANTLR parser reads a number with spaces
+  # between its base and its digits (8'h 2a) as the textX one does; it took
+  # the space for a digit (#5). nextpnr writes none there, so its FASM reads
+  # the same. #6 is CI.
   source = (builtins.fromJSON (builtins.readFile ../revisions.json)).fasm;
 in
 buildPythonPackage rec {

@@ -89,6 +89,13 @@
 # only. With the same generator the chipdb of xc7a50t, xc7a100t and xc7a200t
 # change, and those of the other twelve dies are byte-identical to the ones
 # of 76db1a7.
+# master of 2026-12-29 (50b40e30): the IMUX31 clock of the OCLKM of the I/O
+# tiles that lacked it, in artix7, kintex7, spartan7 and zynq7 (db#66); the
+# BUFMRCE rows of kintex7, spartan7 and zynq7, those of artix7 with the bits
+# they missed, and what a BUFR of an HP bank needs in HCLK_IOI (db#67); and
+# the CLKFBOUT2IN row of a PLL, which asked for the bits of another mux to be
+# clear, so bit2fasm did not show an internal feedback (db#68). With the same
+# generator the chipdb of the 15 dies change, none in size.
 let
   source = (builtins.fromJSON (builtins.readFile ./revisions.json)).prjxray-db;
 in
