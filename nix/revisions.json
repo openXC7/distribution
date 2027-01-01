@@ -3,8 +3,8 @@
     "owner": "openXC7",
     "repo": "nextpnr",
     "submodules": true,
-    "rev": "23853bb4f521e697292321932de495ddeb5db716",
-    "hash": "sha256-IU0fa7MFL/ciBpLv9u8QF+/mUYMT9y4CgD7gezghdoU="
+    "rev": "94f97db166bd2e9a5ca69a5e8227f9a043b41320",
+    "hash": "sha256-GnkeyTewczy4yGOVCYhufTVpXV5M4wvJFBySH3hYOjo="
   },
   "prjxray-db": {
     "owner": "openXC7",
